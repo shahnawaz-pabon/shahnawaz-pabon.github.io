@@ -1,8 +1,15 @@
 import React from "react";
 
-import LottieAnimation from "../components/LottieAnimation";
+/*
+ * `SocialLinks` is imported before `LottieAnimation` on purpose. Its stylesheet
+ * reaches every page through the footer, so it lands in the shared CSS chunk;
+ * importing it here first keeps the same relative order on this page and stops
+ * webpack reporting a conflicting CSS order between this page and the 404 page
+ * (which also pulls in `LottieAnimation`). Nothing overlaps visually either way.
+ */
 import Seo from "../components/Seo";
 import SocialLinks from "../components/SocialLinks";
+import LottieAnimation from "../components/LottieAnimation";
 import config from "../data/config";
 import telegramAnimation from "../../static/assets/lottie/telegram.json";
 import "../styles/contact.css";
