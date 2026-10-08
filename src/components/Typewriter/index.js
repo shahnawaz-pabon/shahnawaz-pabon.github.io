@@ -65,12 +65,31 @@ export default function Typewriter({
 
   const visible = isReduced ? (strings[0] ?? "") : text;
 
+  /**
+   * The longest title, used purely to reserve space. The typewriter grows and
+   * shrinks by design, so on a narrow screen a long title wraps to a second
+   * line and the text below it jumps while the title is typed and deleted.
+   * An invisible copy of the longest title holds that height steady.
+   */
+  const longest = strings.reduce(
+    (longestSoFar, next) =>
+      next.length > longestSoFar.length ? next : longestSoFar,
+    "",
+  );
+
   return (
     <span className="typewriter">
-      {/* The animation is decorative; assistive tech gets the stable title
-          below rather than every intermediate frame. */}
-      <span aria-hidden="true">{visible}</span>
-      <span aria-hidden="true" className="typewriter__caret" />
+      <span aria-hidden="true" className="typewriter__sizer">
+        {longest}
+      </span>
+
+      <span className="typewriter__line">
+        {/* The animation is decorative; assistive tech gets the stable title
+            below rather than every intermediate frame. */}
+        <span aria-hidden="true">{visible}</span>
+        <span aria-hidden="true" className="typewriter__caret" />
+      </span>
+
       <span className="visually-hidden">{strings[0]}</span>
     </span>
   );

@@ -1,13 +1,32 @@
+/*
+ * The sizer and the live text share a single grid cell: the sizer is invisible
+ * but still laid out, so it fixes the block's height (and wrapping) to the
+ * longest title while the animated text is painted on top of it. Without it a
+ * long title wraps to a second line mid-animation and shoves the rest of the
+ * page down on narrow screens.
+ *
+ * The third child (the screen-reader copy) is absolutely positioned by
+ * `.visually-hidden`, so it is out of flow and does not add a second row.
+ */
 .typewriter {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 2px;
+  display: inline-grid;
+}
+
+.typewriter__sizer,
+.typewriter__line {
+  grid-area: 1 / 1;
+}
+
+.typewriter__sizer {
+  /* Occupies space, paints nothing, and stays out of the a11y tree. */
+  visibility: hidden;
 }
 
 .typewriter__caret {
   display: inline-block;
   width: 2px;
   height: 1em;
+  margin-left: 2px;
   background: var(--accent);
   transform: translateY(1px);
   animation: typewriter-blink 1s steps(2, start) infinite;
