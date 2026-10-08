@@ -162,9 +162,13 @@ export default function PostExplorer({
         )}
       </div>
 
+      {/* The explorer only appears on the posts and archive pages, where it
+          follows the page's <h1> directly — so the cards are <h2>s here,
+          unlike the home page where they sit under an <h2> already. */}
       <PostListing
         posts={results}
         emptyMessage="No posts match your filters."
+        titleLevel={2}
       />
 
       {facets.tags.length > 0 && showFacets && (

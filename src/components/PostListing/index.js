@@ -43,11 +43,18 @@ export const postCardFields = graphql`
  * `posts` is the normalised shape produced by `toPostCard`
  * (src/utilities/post.js): category and tags are always arrays, and
  * `featuredImage` is either a sharp node or null.
+ *
+ * `titleLevel` exists because the card title's heading level depends on where
+ * the list is used: on the home page it sits under an `<h2>`, on the archive
+ * pages it comes straight after the page's `<h1>`. Emitting `<h3>` in both
+ * places would skip a level and give screen-reader users a broken outline.
  */
-export default function PostListing({ posts, emptyMessage }) {
+export default function PostListing({ posts, emptyMessage, titleLevel = 3 }) {
   if (!posts || posts.length === 0) {
     return <p className="post-list__empty">{emptyMessage}</p>;
   }
+
+  const Title = `h${titleLevel}`;
 
   return (
     <ul className="post-list">
@@ -84,7 +91,7 @@ export default function PostListing({ posts, emptyMessage }) {
                   <span>{post.timeToRead} min read</span>
                 </span>
 
-                <h3 className="post-card__title">{post.title}</h3>
+                <Title className="post-card__title">{post.title}</Title>
 
                 {post.excerpt && (
                   <span className="post-card__excerpt">{post.excerpt}</span>
