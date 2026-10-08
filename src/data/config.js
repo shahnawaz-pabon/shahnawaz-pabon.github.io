@@ -83,14 +83,19 @@ const config = {
    *      `data-repo-id` / `data-category-id` values into `repoId` and
    *      `categoryId` below.
    *
+   * Configured below: the category is the repository's "Comments" category.
+   * giscus works best with a category of the *announcement* type, where only
+   * maintainers can open new discussions — visitors add replies to the thread
+   * giscus creates for each page rather than starting their own.
+   *
    * While `repoId` is empty the comments section renders a short placeholder
    * instead of an iframe, so the site never shows a half-loaded widget.
    */
   giscus: {
     repo: "shahnawaz-pabon/shahnawaz-pabon.github.io",
-    repoId: "",
+    repoId: "MDEwOlJlcG9zaXRvcnkyMjk0MTQ3MzA=",
     category: "Comments",
-    categoryId: "",
+    categoryId: "DIC_kwDODayXSs4DHVt5",
     mapping: "pathname",
     reactionsEnabled: "1",
     inputPosition: "top",
