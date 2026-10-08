@@ -87,7 +87,6 @@ export const personJsonLd = () => ({
   name: config.author,
   jobTitle: config.authorRole,
   url: config.siteUrl,
-  email: `mailto:${config.email}`,
   sameAs: config.socials.map((social) => social.url),
 });
 

@@ -24,7 +24,12 @@ const config = {
 
   author: "Shahnawaz Hossan",
   authorRole: "Full-Stack Software Engineer",
-  email: "s.pabon93@gmail.com",
+  /*
+   * Deliberately no `email` here. It used to be in this file, printed on
+   * /contact/ and emitted in the home page's JSON-LD, which put it in front of
+   * every address harvester that reads either. Contact now runs through the
+   * social profiles below, all of which have a messaging or issue route.
+   */
 
   menuLinks: [
     { name: "Home", link: "/" },

@@ -27,17 +27,19 @@ export default function Contact() {
         <h1>Get in touch</h1>
         <p className="contact__lede">
           Whether it is a question about something I wrote, a bug you spotted,
-          or an opportunity you want to talk about — my inbox is open.
+          or an opportunity you want to talk about — I would be glad to hear
+          from you.
         </p>
       </header>
 
-      <a className="contact__email" href={`mailto:${config.email}`}>
-        <span className="contact__email-label">Email</span>
-        <span className="contact__email-value">{config.email}</span>
-      </a>
-
+      {/*
+        No address is printed here on purpose: published addresses get
+        harvested. Every profile below has a way to reach me, and LinkedIn
+        takes a direct message, so there is nothing this page needs to spell
+        out.
+      */}
       <section className="contact__socials" aria-labelledby="elsewhere-heading">
-        <h2 id="elsewhere-heading">Elsewhere</h2>
+        <h2 id="elsewhere-heading">Find me on</h2>
         <SocialLinks socials={config.socials} withLabels />
       </section>
     </div>
