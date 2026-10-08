@@ -8,12 +8,18 @@ import "./typewriter.css";
  * Replaces `typed.js`: the effect is a single timeout chain, so there is no
  * extra dependency, it stops cleanly on unmount, and it honours
  * `prefers-reduced-motion` by settling on the first title instead of animating.
+ *
+ * The speeds are deliberately unhurried. At the original 65ms per character the
+ * longest title was on screen for under three seconds and arrived faster than
+ * it could comfortably be read, so the point of the sentence was lost. 90ms
+ * types at roughly twelve characters a second, and the pause on a completed
+ * title is long enough to actually read it.
  */
 export default function Typewriter({
   strings,
-  typeSpeed = 65,
-  deleteSpeed = 32,
-  holdTime = 1800,
+  typeSpeed = 90,
+  deleteSpeed = 42,
+  holdTime = 2300,
 }) {
   const [text, setText] = useState("");
   const [index, setIndex] = useState(0);
