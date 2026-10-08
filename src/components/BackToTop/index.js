@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowUp } from "@fortawesome/free-solid-svg-icons";
 
+import Icon from "../Icon";
 import "./back-to-top.css";
 
 /** Appears once the reader is a screen or so down the page. */
@@ -25,7 +24,7 @@ export default function BackToTop() {
       title="Back to top"
       tabIndex={isVisible ? 0 : -1}
     >
-      <FontAwesomeIcon icon={faArrowUp} />
+      <Icon name="arrow-up" />
     </button>
   );
 }

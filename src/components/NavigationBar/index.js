@@ -1,9 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "gatsby";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBars, faTimes } from "@fortawesome/free-solid-svg-icons";
 
 import config from "../../data/config";
+import Icon from "../Icon";
 import SocialLinks from "../SocialLinks";
 import ThemeToggle from "../ThemeToggle";
 import bookReader from "../../../static/logos/book-reader.png";
@@ -110,7 +109,7 @@ export default function NavigationBar({ pathname = "/" }) {
             aria-controls="mobile-nav"
             aria-label={isOpen ? "Close menu" : "Open menu"}
           >
-            <FontAwesomeIcon icon={isOpen ? faTimes : faBars} />
+            <Icon name={isOpen ? "times" : "bars"} />
           </button>
         </div>
       </nav>

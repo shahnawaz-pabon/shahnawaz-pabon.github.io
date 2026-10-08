@@ -1,8 +1,7 @@
 import React from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faHeart } from "@fortawesome/free-solid-svg-icons";
 
 import config from "../../data/config";
+import Icon from "../Icon";
 import SocialLinks from "../SocialLinks";
 import "./Footer.css";
 
@@ -24,7 +23,7 @@ export default function Footer() {
         <SocialLinks socials={config.socials} />
 
         <p className="footer__note">
-          <FontAwesomeIcon icon={faHeart} className="footer__heart" />{" "}
+          <Icon name="heart" className="footer__heart" />{" "}
           <span>
             {START_YEAR}–{currentYear} {config.author}. Built with Gatsby.
           </span>

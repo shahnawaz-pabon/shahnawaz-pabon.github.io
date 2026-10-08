@@ -1,14 +1,4 @@
 import React from "react";
-import { config as fontAwesomeConfig } from "@fortawesome/fontawesome-svg-core";
-
-/**
- * Font Awesome normally injects its stylesheet at runtime, which happens after
- * hydration and makes icons pop in. Importing the stylesheet instead keeps the
- * glyph rules in the extracted CSS. The stylesheet import must be a static
- * import alongside the others (see the note below), so `autoAddCss` is switched
- * off after the import block.
- */
-import "@fortawesome/fontawesome-svg-core/styles.css";
 
 /**
  * Self-hosted webfonts. Previously these came from a Google Fonts `@import`,
@@ -27,10 +17,6 @@ import Layout from "./src/layout";
 import "./src/styles/tokens.css";
 import "./src/styles/global.css";
 import "./src/styles/syntax-highlighter.css";
-
-// Every static import has to sit above this: ESLint's `import/first` rule runs
-// as part of `gatsby develop` and fails the build otherwise.
-fontAwesomeConfig.autoAddCss = false;
 
 export const wrapRootElement = ({ element }) => (
   <ThemeProvider>{element}</ThemeProvider>

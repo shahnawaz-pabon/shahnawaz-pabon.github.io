@@ -1,0 +1,16 @@
+/*
+ * Sizing copied deliberately from Font Awesome's own base rule
+ * (`.svg-inline--fa`) so swapping the icons over moves nothing: the SVG takes
+ * the surrounding font size, sits slightly below the text baseline, and draws
+ * in the current text colour.
+ *
+ * `overflow: visible` matters — a few glyphs (the star, notably) reach outside
+ * their viewBox on purpose.
+ */
+.icon {
+  display: inline-block;
+  height: 1em;
+  overflow: visible;
+  vertical-align: -0.125em;
+  fill: currentColor;
+}

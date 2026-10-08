@@ -1,8 +1,7 @@
 import React, { useDeferredValue, useMemo, useState } from "react";
 import { Link } from "gatsby";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMagnifyingGlass, faXmark } from "@fortawesome/free-solid-svg-icons";
 
+import Icon from "../Icon";
 import PostListing from "../PostListing";
 import slugify from "../../utilities/slugify";
 import "./post-explorer.css";
@@ -83,11 +82,7 @@ export default function PostExplorer({
       {showFacets && (
         <div className="explorer__controls">
           <div className="explorer__search">
-            <FontAwesomeIcon
-              icon={faMagnifyingGlass}
-              className="explorer__search-icon"
-              aria-hidden="true"
-            />
+            <Icon name="search" className="explorer__search-icon" />
             <input
               type="search"
               value={query}
@@ -157,7 +152,7 @@ export default function PostExplorer({
 
         {hasFilters && (
           <button type="button" className="explorer__clear" onClick={clearAll}>
-            <FontAwesomeIcon icon={faXmark} aria-hidden="true" /> Clear
+            <Icon name="xmark" /> Clear
           </button>
         )}
       </div>

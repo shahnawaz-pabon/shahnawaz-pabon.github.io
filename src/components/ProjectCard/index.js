@@ -1,12 +1,6 @@
 import React from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faBook,
-  faCode,
-  faCodeBranch,
-  faExternalLinkAlt,
-  faStar,
-} from "@fortawesome/free-solid-svg-icons";
+
+import Icon from "../Icon";
 
 const formatCount = (value) =>
   value >= 1000 ? `${(value / 1000).toFixed(1)}k` : String(value);
@@ -42,7 +36,7 @@ export default function ProjectCard({ project, stats }) {
               rel="noopener noreferrer"
               title={`${stats.stars} stars`}
             >
-              <FontAwesomeIcon icon={faStar} aria-hidden="true" />
+              <Icon name="star" />
               {formatCount(stats.stars)}
             </a>
             <a
@@ -51,7 +45,7 @@ export default function ProjectCard({ project, stats }) {
               rel="noopener noreferrer"
               title={`${stats.forks} forks`}
             >
-              <FontAwesomeIcon icon={faCodeBranch} aria-hidden="true" />
+              <Icon name="code-branch" />
               {formatCount(stats.forks)}
             </a>
           </p>
@@ -86,7 +80,7 @@ export default function ProjectCard({ project, stats }) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <FontAwesomeIcon icon={faCode} aria-hidden="true" />
+          <Icon name="code" />
           Source
         </a>
 
@@ -97,7 +91,7 @@ export default function ProjectCard({ project, stats }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <FontAwesomeIcon icon={faExternalLinkAlt} aria-hidden="true" />
+            <Icon name="external-link" />
             Demo
           </a>
         )}
@@ -109,7 +103,7 @@ export default function ProjectCard({ project, stats }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <FontAwesomeIcon icon={faBook} aria-hidden="true" />
+            <Icon name="book" />
             Guide
           </a>
         )}

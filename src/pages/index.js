@@ -1,9 +1,8 @@
 import React from "react";
 import { graphql, Link } from "gatsby";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 
 import Seo, { personJsonLd } from "../components/Seo";
+import Icon from "../components/Icon";
 import PostListing from "../components/PostListing";
 import SocialLinks from "../components/SocialLinks";
 import Typewriter from "../components/Typewriter";
@@ -38,7 +37,7 @@ export default function Home({ data }) {
           <div className="hero__actions">
             <Link className="button button--primary" to="/projects/">
               View projects
-              <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
+              <Icon name="arrow-right" />
             </Link>
             <Link className="button button--ghost" to="/posts/">
               Read the blog
@@ -79,7 +78,7 @@ export default function Home({ data }) {
 
               <span className="featured-card__cta">
                 Read the post
-                <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
+                <Icon name="arrow-right" />
               </span>
             </Link>
           </section>

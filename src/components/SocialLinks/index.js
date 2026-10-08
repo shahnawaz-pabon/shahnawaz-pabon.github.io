@@ -1,20 +1,14 @@
 import React from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faBloggerB,
-  faGithub,
-  faLinkedinIn,
-  faStackOverflow,
-} from "@fortawesome/free-brands-svg-icons";
 
+import Icon from "../Icon";
 import "./social-links.css";
 
-/** Maps the `icon` names in src/data/config.js to icons. */
-const ICONS = {
-  github: faGithub,
-  linkedin: faLinkedinIn,
-  stackoverflow: faStackOverflow,
-  blogger: faBloggerB,
+/** Maps the `icon` names in src/data/config.js to icons in the local set. */
+const ICON_NAMES = {
+  github: "github",
+  linkedin: "linkedin",
+  stackoverflow: "stack-overflow",
+  blogger: "blogger",
 };
 
 /**
@@ -33,7 +27,7 @@ export default function SocialLinks({ socials, withLabels = false }) {
             rel="me noopener noreferrer"
             title={social.name}
           >
-            <FontAwesomeIcon icon={ICONS[social.icon] || faGithub} />
+            <Icon name={ICON_NAMES[social.icon] || "github"} />
             {withLabels ? (
               <span className="social-links__label">{social.name}</span>
             ) : (
