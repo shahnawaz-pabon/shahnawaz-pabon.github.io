@@ -3,13 +3,27 @@
   inset: 0 0 auto 0;
   z-index: 1000;
   height: var(--nav-height);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--speed) var(--ease);
+}
+
+/*
+ * The translucent, blurred background sits on a pseudo-element rather than on
+ * `.navbar` itself. A `backdrop-filter` makes its element the containing block
+ * for `position: fixed` descendants — and the drawer and scrim are children of
+ * `.navbar`. That collapsed both to the navbar's own 64px height, so opening
+ * the menu showed bare links with no background and no dimming behind them.
+ * `::before` has no descendants, so it can carry the filter safely.
+ */
+.navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: var(--nav-bg);
   backdrop-filter: saturate(160%) blur(12px);
   -webkit-backdrop-filter: saturate(160%) blur(12px);
-  border-bottom: 1px solid transparent;
-  transition:
-    border-color var(--speed) var(--ease),
-    background-color var(--speed) var(--ease);
+  transition: background-color var(--speed) var(--ease);
 }
 
 /* The border only appears once the page has moved, so the bar reads as
