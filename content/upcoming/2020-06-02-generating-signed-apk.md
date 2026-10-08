@@ -14,7 +14,7 @@ tags:
 
 We need to generate a signed release apk in order to distribute our android application through **[Google Play Store](https://play.google.com/store)**. So we will see the process in 4 steps.
 
-<h3 style="color: #1abc9c">#:aerial_tramway: Generating a Signing Key</h3>
+<h3 class="prose-accent">#:aerial_tramway: Generating a Signing Key</h3>
 
 By using **`keytool`**, we can generate a private signing key in this way:
 
@@ -24,7 +24,7 @@ $ keytool -genkey -v -keystore my-release-key.keystore -alias my-key-alias -keya
 
 So it will prompt you for passwords for the keystore and key. After that it will generate **`my-release-key.keystore`** file in your current directory.
 
-<h3 style="color: #1abc9c">#:aerial_tramway: Setting up Gradle Variables</h3>
+<h3 class="prose-accent">#:aerial_tramway: Setting up Gradle Variables</h3>
 
 Fistly, we need to place **`my-release-key.keystore`** file in **`android/app`** directory.
 Secondly, we need to edit the **`android/gradle.properties`** and add the following which are going to be global gradle variables.
@@ -37,7 +37,7 @@ MYAPP_RELEASE_KEY_PASSWORD=*****
 ```
 
 
-<h3 style="color: #1abc9c">#:aerial_tramway: Adding signing config to the app's gradle config</h3>
+<h3 class="prose-accent">#:aerial_tramway: Adding signing config to the app's gradle config</h3>
 
 We need to edit **`android/app/build.gradle`** this file and add the following
 
@@ -64,6 +64,6 @@ android {
 ...
 ```
 
-<h3 style="color: #1abc9c">#:aerial_tramway: Generating the release APK</h3>
+<h3 class="prose-accent">#:aerial_tramway: Generating the release APK</h3>
 
 

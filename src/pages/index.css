@@ -69,7 +69,7 @@
 
 .hero__eyebrow {
   margin: 0 0 0.5rem;
-  color: var(--hero-aurora-1);
+  color: var(--hero-accent);
   font-size: var(--step--1);
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -106,9 +106,12 @@
   margin-top: 2rem;
 }
 
+/* The hero is dark in both themes, but `--accent` is not: in light mode it is
+   the darker #0f766e, where dark button text would only reach 3:1. Let the
+   token decide the foreground (white in light, near-black in dark). */
 .hero .button--primary {
   background: var(--accent);
-  color: #06231f;
+  color: var(--accent-contrast);
 }
 
 .hero .button--ghost {
@@ -117,9 +120,11 @@
   color: var(--hero-text);
 }
 
+/* `--accent` on the dark hero is only ~3.4:1 in light mode, so the hover state
+   uses the same opaque teal as the eyebrow. */
 .hero .button--ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--hero-accent);
+  color: var(--hero-accent);
 }
 
 .hero__socials {
@@ -133,8 +138,8 @@
 }
 
 .hero .social-links a:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--hero-accent);
+  border-color: var(--hero-accent);
 }
 
 /* ---------------------------------------------------------------------------

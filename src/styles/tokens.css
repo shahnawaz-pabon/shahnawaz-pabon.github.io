@@ -28,10 +28,14 @@
   --border: rgba(15, 23, 42, 0.1);
   --border-strong: rgba(15, 23, 42, 0.18);
 
-  /* Text */
+  /* Text
+     `--text-faint` carries small eyebrow/meta text (dates, "Latest post",
+     "3 min read"), so it has to clear the 4.5:1 AA floor for normal-size text
+     rather than just read as "quiet" — the previous #8a93a1 only reached
+     3.1:1 on white. */
   --text: #16181d;
   --text-muted: #5b6472;
-  --text-faint: #8a93a1;
+  --text-faint: #6b7280;
 
   /* Effects */
   --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
@@ -47,6 +51,10 @@
   --hero-text: #f8fafc;
   --hero-muted: rgba(248, 250, 252, 0.72);
   --hero-border: rgba(255, 255, 255, 0.12);
+  /* An opaque teal for hero *text*. The aurora colours below are translucent
+     washes meant for backgrounds — used as text they can land on top of a blob
+     of their own colour and vanish. */
+  --hero-accent: #5eead4;
   --hero-aurora-1: rgba(45, 212, 191, 0.45);
   --hero-aurora-2: rgba(56, 189, 248, 0.32);
   --hero-aurora-3: rgba(147, 112, 219, 0.34);
@@ -98,7 +106,9 @@
 
   --text: #e6edf3;
   --text-muted: #9aa4b2;
-  --text-faint: #6e7781;
+  /* #6e7781 measured 3.8:1 on the raised surface and 4.16:1 on the page
+     background; this clears AA on both. */
+  --text-faint: #8b949e;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);

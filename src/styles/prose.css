@@ -48,6 +48,16 @@
   color: var(--accent);
 }
 
+/*
+ * A handful of posts write their section headings as raw HTML so they can carry
+ * an id and a colour. That colour used to be an inline `#1abc9c`, which only
+ * reached 2.4:1 on white; as a class it follows the theme token instead, so it
+ * passes AA in light mode and stays on-brand in dark.
+ */
+.prose .prose-accent {
+  color: var(--accent);
+}
+
 /* ---------------------------------------------------------------------------
    Text
    --------------------------------------------------------------------------- */

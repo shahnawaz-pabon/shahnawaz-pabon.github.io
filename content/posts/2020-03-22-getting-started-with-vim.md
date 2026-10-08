@@ -24,7 +24,7 @@ tags:
 &nbsp;&nbsp;&nbsp;&nbsp; #:beginner: &nbsp; **[Visual Mode](#visual-mode)** <br/>
 &nbsp;&nbsp;&nbsp;&nbsp; #:beginner: &nbsp; **[Practice](#practice)** <br/>
 
-<h3 id="introduction" style="color: #1abc9c">#:beginner: Introduction</h3>
+<h3 id="introduction" class="prose-accent">#:beginner: Introduction</h3>
 
 **`Vim`** is one of the most powerful text editors I have ever used in CLI(Command Line Interface). There are so many files which need to be opened or edited. **`Vim`** can be the best choice because **`Vim`** is more than an editor. #:sunglasses:
 
@@ -42,7 +42,7 @@ $ sudo apt update
 $ sudo apt install vim
 ```
 
-<h3 id="modes" style="color: #1abc9c">#:beginner: Modes</h3>
+<h3 id="modes" class="prose-accent">#:beginner: Modes</h3>
 
 There are two basic modes in **`Vim`**.
 - **`insert` mode (`In this mode you can edit texts in your own way`**).
@@ -52,7 +52,7 @@ There are two basic modes in **`Vim`**.
 
 There is another mode in vim called **`visual mode`**. It is described **[here](#visual-mode)**.
 
-<h3 id="movements" style="color: #1abc9c">#:beginner: Movements</h3>
+<h3 id="movements" class="prose-accent">#:beginner: Movements</h3>
 
 #### #:walking: Basic Movements
 
@@ -73,7 +73,7 @@ Movement between words is possible via these keys:
 
 **Use `number` before these keys for moving fast e.g. `3w` or `3W` means cursor will move to the beginning of the `3rd next word`**.
 
-<h3 id="insert" style="color: #1abc9c">#:beginner: Insert</h3>
+<h3 id="insert" class="prose-accent">#:beginner: Insert</h3>
 
 #### #:pencil: Insert Text Repeatedly
 
@@ -89,7 +89,7 @@ You will see that **`yes`** has been written 30 times consecutively.
 
 **By pressing `o` or `O`, a new line will be inserted and `vim` will be switched to `insert` mode as well**.
 
-<h3 id="find" style="color: #1abc9c">#:beginner: Find</h3>
+<h3 id="find" class="prose-accent">#:beginner: Find</h3>
 
 #### #:eyeglasses: Find a Character.
 
@@ -103,7 +103,7 @@ You will see that **`yes`** has been written 30 times consecutively.
 - **Press `*` to find the next occurrence of the word under current cursor**.
 - **Press `#` to find the previous occurrence of the word under current cursor**.
 
-<h3 id="goto" style="color: #1abc9c">#:beginner: Go to</h3>
+<h3 id="goto" class="prose-accent">#:beginner: Go to</h3>
 
 - **Go to matching parentheses (`(), {}, []`) by simply pressing `%`**.
 - **Press `0` to go to the start of the line**.
@@ -112,7 +112,7 @@ You will see that **`yes`** has been written 30 times consecutively.
 - **Press `G` to go to the end of the file**.
 - **Press `G` with `number before` to go to the specific line `e.g.` press `3G` to go to the `3rd line`**.
 
-<h3 id="search" style="color: #1abc9c">#:beginner: Search</h3>
+<h3 id="search" class="prose-accent">#:beginner: Search</h3>
 
 You can search a specific text in a file i.e. for searching **`text`** in your file, steps will be as follows:
 
@@ -120,7 +120,7 @@ You can search a specific text in a file i.e. for searching **`text`** in your f
 - **After that press `n`, it will find the next `text` from the file and so on**.
 - **Press `N`, it will find the previous `text` from the file and so on**.
 
-<h3 id="remove-delete" style="color: #1abc9c">#:beginner: Remove and Delete</h3>
+<h3 id="remove-delete" class="prose-accent">#:beginner: Remove and Delete</h3>
 
 #### #:scissors: Removing a Character
 
@@ -133,7 +133,7 @@ The delete key is **`d`**. You can use it with **`movements' keys`**.
 
 **`E.g.` `dw` will delete the first word on the right side of the cursor**. It also copies the deleted content so that you can paste it to another location by pressing **`p`**.
 
-<h3 id="replace-repetition" style="color: #1abc9c">#:beginner: Replace and Repetition</h3>
+<h3 id="replace-repetition" class="prose-accent">#:beginner: Replace and Repetition</h3>
 
 #### #:tractor: Replace
 
@@ -150,7 +150,7 @@ Repeat the previous command by pressing simply **`.`**
 - **`d2w` will delete next two words of current cursor**.
 - **After that if you press `.`, the previous command i.e. next two words will also be deleted and so on**.
 
-<h3 id="visual-mode" style="color: #1abc9c">#:beginner: Visual Mode</h3>
+<h3 id="visual-mode" class="prose-accent">#:beginner: Visual Mode</h3>
 
 To switch to **`visual mode`**, just press **`v`**. In this mode you can select a text via **[movement keys](#movements)**.
 
@@ -159,7 +159,7 @@ To switch to **`visual mode`**, just press **`v`**. In this mode you can select 
 - **Press `v` and then `e` to select a word**.
 - **After that press `d` to delete that word**.
 
-<h3 id="practice" style="color: #1abc9c">#:beginner: Practice</h3>
+<h3 id="practice" class="prose-accent">#:beginner: Practice</h3>
 
 When you change the file in vim you have to know these commands as well:
 
