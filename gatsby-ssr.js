@@ -3,6 +3,17 @@ import React from "react";
 import { ThemeProvider } from "./src/components/ThemeContext";
 import Layout from "./src/layout";
 
+/*
+ * Above-the-fold webfonts are deliberately NOT `<link rel="preload">`ed.
+ *
+ * Preloading them was tried: it did pull the first paint forward (FCP ~1.8s to
+ * ~1.1s) but pushed Largest Contentful Paint and Time to Interactive back by
+ * roughly as much, because the font bytes compete with the scripts the page
+ * needs. Net Lighthouse score went down, and the *observed* timings — before
+ * any throttling simulation — were unchanged at ~110ms either way. The fallback
+ * swap is not worth buying off with a worse critical path.
+ */
+
 export const wrapRootElement = ({ element }) => (
   <ThemeProvider>{element}</ThemeProvider>
 );
