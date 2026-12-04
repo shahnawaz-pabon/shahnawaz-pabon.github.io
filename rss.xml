@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Shahnawaz Hossan — Posts]]></title><description><![CDATA[I write up the problems I hit while building software — what went wrong, and what actually fixed it.]]></description><link>https://shahnawaz-pabon.github.io</link><generator>GatsbyJS</generator><lastBuildDate>Wed, 16 Sep 2026 17:29:19 GMT</lastBuildDate><item><title><![CDATA[Getting Started with Vim]]></title><description><![CDATA[Table of Contents      🔰   Introduction 
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[Shahnawaz Hossan — Posts]]></title><description><![CDATA[Six years shipping production backends; now securing Kubernetes at TU Darmstadt's System Security Lab while studying High Integrity Systems.]]></description><link>https://shahnawaz-pabon.github.io</link><generator>GatsbyJS</generator><lastBuildDate>Fri, 04 Dec 2026 23:26:10 GMT</lastBuildDate><item><title><![CDATA[Getting Started with Vim]]></title><description><![CDATA[Table of Contents      🔰   Introduction 
      🔰   Modes 
      🔰   Movements 
      🔰   Insert 
@@ -15,7 +15,7 @@
      🔰   &lt;strong&gt;&lt;a href=&quot;#replace-repetition&quot;&gt;Replace and Repetition&lt;/a&gt;&lt;/strong&gt; &lt;br/&gt;
      🔰   &lt;strong&gt;&lt;a href=&quot;#visual-mode&quot;&gt;Visual Mode&lt;/a&gt;&lt;/strong&gt; &lt;br/&gt;
      🔰   &lt;strong&gt;&lt;a href=&quot;#practice&quot;&gt;Practice&lt;/a&gt;&lt;/strong&gt; &lt;br/&gt;&lt;/p&gt;
-&lt;h3 id=&quot;introduction&quot; style=&quot;color: #1abc9c&quot;&gt;🔰 Introduction&lt;/h3&gt;
+&lt;h3 id=&quot;introduction&quot; class=&quot;prose-accent&quot;&gt;🔰 Introduction&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;&lt;code&gt;Vim&lt;/code&gt;&lt;/strong&gt; is one of the most powerful text editors I have ever used in CLI(Command Line Interface). There are so many files which need to be opened or edited. &lt;strong&gt;&lt;code&gt;Vim&lt;/code&gt;&lt;/strong&gt; can be the best choice because &lt;strong&gt;&lt;code&gt;Vim&lt;/code&gt;&lt;/strong&gt; is more than an editor. 😎&lt;/p&gt;
 &lt;p&gt;Installation commands on &lt;strong&gt;&lt;code&gt;Ubuntu&lt;/code&gt;:&lt;/strong&gt;&lt;/p&gt;
 &lt;div class=fakeMenu&gt;
@@ -25,7 +25,7 @@
 &lt;/div&gt;
 &lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt&lt;/span&gt; update
 $ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;install&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;vim&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-&lt;h3 id=&quot;modes&quot; style=&quot;color: #1abc9c&quot;&gt;🔰 Modes&lt;/h3&gt;
+&lt;h3 id=&quot;modes&quot; class=&quot;prose-accent&quot;&gt;🔰 Modes&lt;/h3&gt;
 &lt;p&gt;There are two basic modes in &lt;strong&gt;&lt;code&gt;Vim&lt;/code&gt;&lt;/strong&gt;.&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;insert&lt;/code&gt; mode (&lt;code&gt;In this mode you can edit texts in your own way&lt;/code&gt;&lt;/strong&gt;).&lt;/li&gt;
@@ -33,7 +33,7 @@ $ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;&lt;code&gt;To switch between these modes&lt;/code&gt; you need to use &lt;code&gt;Esc&lt;/code&gt; for &lt;code&gt;normal&lt;/code&gt; mode and &lt;code&gt;i&lt;/code&gt; for &lt;code&gt;insert&lt;/code&gt; mode&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;There is another mode in vim called &lt;strong&gt;&lt;code&gt;visual mode&lt;/code&gt;&lt;/strong&gt;. It is described &lt;strong&gt;&lt;a href=&quot;#visual-mode&quot;&gt;here&lt;/a&gt;&lt;/strong&gt;.&lt;/p&gt;
-&lt;h3 id=&quot;movements&quot; style=&quot;color: #1abc9c&quot;&gt;🔰 Movements&lt;/h3&gt;
+&lt;h3 id=&quot;movements&quot; class=&quot;prose-accent&quot;&gt;🔰 Movements&lt;/h3&gt;
 &lt;h4 id=&quot;-basic-movements&quot;&gt;🚶 Basic Movements&lt;/h4&gt;
 &lt;p&gt;You can move the cursor using following keys instead of uding arrow keys:&lt;/p&gt;
 &lt;ul&gt;
@@ -50,7 +50,7 @@ $ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;e&lt;/code&gt; or &lt;code&gt;E&lt;/code&gt; for moving to the end of the next word from current cursor and will continue&lt;/strong&gt;.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;Use &lt;code&gt;number&lt;/code&gt; before these keys for moving fast e.g. &lt;code&gt;3w&lt;/code&gt; or &lt;code&gt;3W&lt;/code&gt; means cursor will move to the beginning of the &lt;code&gt;3rd next word&lt;/code&gt;&lt;/strong&gt;.&lt;/p&gt;
-&lt;h3 id=&quot;insert&quot; style=&quot;color: #1abc9c&quot;&gt;🔰 Insert&lt;/h3&gt;
+&lt;h3 id=&quot;insert&quot; class=&quot;prose-accent&quot;&gt;🔰 Insert&lt;/h3&gt;
 &lt;h4 id=&quot;-insert-text-repeatedly&quot;&gt;📝 Insert Text Repeatedly&lt;/h4&gt;
 &lt;p&gt;Suppose you want to insert &lt;strong&gt;&lt;code&gt;yes&lt;/code&gt;&lt;/strong&gt; 30 times consecutively. Steps will be as follows:&lt;/p&gt;
 &lt;ul&gt;
@@ -61,7 +61,7 @@ $ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=
 &lt;p&gt;You will see that &lt;strong&gt;&lt;code&gt;yes&lt;/code&gt;&lt;/strong&gt; has been written 30 times consecutively.&lt;/p&gt;
 &lt;h4 id=&quot;-insert-new-line&quot;&gt;📝 Insert New Line&lt;/h4&gt;
 &lt;p&gt;&lt;strong&gt;By pressing &lt;code&gt;o&lt;/code&gt; or &lt;code&gt;O&lt;/code&gt;, a new line will be inserted and &lt;code&gt;vim&lt;/code&gt; will be switched to &lt;code&gt;insert&lt;/code&gt; mode as well&lt;/strong&gt;.&lt;/p&gt;
-&lt;h3 id=&quot;find&quot; style=&quot;color: #1abc9c&quot;&gt;🔰 Find&lt;/h3&gt;
+&lt;h3 id=&quot;find&quot; class=&quot;prose-accent&quot;&gt;🔰 Find&lt;/h3&gt;
 &lt;h4 id=&quot;-find-a-character&quot;&gt;👓 Find a Character.&lt;/h4&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Press &lt;code&gt;fq&lt;/code&gt; to find next &lt;code&gt;q&lt;/code&gt;&lt;/strong&gt;.&lt;/li&gt;
@@ -74,7 +74,7 @@ $ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=
 &lt;li&gt;&lt;strong&gt;Press &lt;code&gt;*&lt;/code&gt; to find the next occurrence of the word under current cursor&lt;/strong&gt;.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Press &lt;code&gt;#&lt;/code&gt; to find the previous occurrence of the word under current cursor&lt;/strong&gt;.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id=&quot;goto&quot; style=&quot;color: #1abc9c&quot;&gt;🔰 Go to&lt;/h3&gt;
+&lt;h3 id=&quot;goto&quot; class=&quot;prose-accent&quot;&gt;🔰 Go to&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Go to matching parentheses (&lt;code&gt;(), {}, []&lt;/code&gt;) by simply pressing &lt;code&gt;%&lt;/code&gt;&lt;/strong&gt;.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Press &lt;code&gt;0&lt;/code&gt; to go to the start of the line&lt;/strong&gt;.&lt;/li&gt;
@@ -83,14 +83,14 @@ $ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=
 &lt;li&gt;&lt;strong&gt;Press &lt;code&gt;G&lt;/code&gt; to go to the end of the file&lt;/strong&gt;.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Press &lt;code&gt;G&lt;/code&gt; with &lt;code&gt;number before&lt;/code&gt; to go to the specific line &lt;code&gt;e.g.&lt;/code&gt; press &lt;code&gt;3G&lt;/code&gt; to go to the &lt;code&gt;3rd line&lt;/code&gt;&lt;/strong&gt;.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id=&quot;search&quot; style=&quot;color: #1abc9c&quot;&gt;🔰 Search&lt;/h3&gt;
+&lt;h3 id=&quot;search&quot; class=&quot;prose-accent&quot;&gt;🔰 Search&lt;/h3&gt;
 &lt;p&gt;You can search a specific text in a file i.e. for searching &lt;strong&gt;&lt;code&gt;text&lt;/code&gt;&lt;/strong&gt; in your file, steps will be as follows:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Write &lt;code&gt;/text&lt;/code&gt; and then hit &lt;code&gt;Enter&lt;/code&gt; button&lt;/strong&gt;.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;After that press &lt;code&gt;n&lt;/code&gt;, it will find the next &lt;code&gt;text&lt;/code&gt; from the file and so on&lt;/strong&gt;.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Press &lt;code&gt;N&lt;/code&gt;, it will find the previous &lt;code&gt;text&lt;/code&gt; from the file and so on&lt;/strong&gt;.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id=&quot;remove-delete&quot; style=&quot;color: #1abc9c&quot;&gt;🔰 Remove and Delete&lt;/h3&gt;
+&lt;h3 id=&quot;remove-delete&quot; class=&quot;prose-accent&quot;&gt;🔰 Remove and Delete&lt;/h3&gt;
 &lt;h4 id=&quot;️-removing-a-character&quot;&gt;✂️ Removing a Character&lt;/h4&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;By pressing &lt;code&gt;x&lt;/code&gt;, the character under the cursor will be removed&lt;/strong&gt;.&lt;/li&gt;
@@ -99,7 +99,7 @@ $ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=
 &lt;h4 id=&quot;️-deleting&quot;&gt;✂️ Deleting&lt;/h4&gt;
 &lt;p&gt;The delete key is &lt;strong&gt;&lt;code&gt;d&lt;/code&gt;&lt;/strong&gt;. You can use it with &lt;strong&gt;&lt;code&gt;movements&apos; keys&lt;/code&gt;&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;&lt;code&gt;E.g.&lt;/code&gt; &lt;code&gt;dw&lt;/code&gt; will delete the first word on the right side of the cursor&lt;/strong&gt;. It also copies the deleted content so that you can paste it to another location by pressing &lt;strong&gt;&lt;code&gt;p&lt;/code&gt;&lt;/strong&gt;.&lt;/p&gt;
-&lt;h3 id=&quot;replace-repetition&quot; style=&quot;color: #1abc9c&quot;&gt;🔰 Replace and Repetition&lt;/h3&gt;
+&lt;h3 id=&quot;replace-repetition&quot; class=&quot;prose-accent&quot;&gt;🔰 Replace and Repetition&lt;/h3&gt;
 &lt;h4 id=&quot;-replace&quot;&gt;🚜 Replace&lt;/h4&gt;
 &lt;p&gt;For replacing a letter under cursor:&lt;/p&gt;
 &lt;ul&gt;
@@ -112,14 +112,14 @@ $ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;d2w&lt;/code&gt; will delete next two words of current cursor&lt;/strong&gt;.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;After that if you press &lt;code&gt;.&lt;/code&gt;, the previous command i.e. next two words will also be deleted and so on&lt;/strong&gt;.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id=&quot;visual-mode&quot; style=&quot;color: #1abc9c&quot;&gt;🔰 Visual Mode&lt;/h3&gt;
+&lt;h3 id=&quot;visual-mode&quot; class=&quot;prose-accent&quot;&gt;🔰 Visual Mode&lt;/h3&gt;
 &lt;p&gt;To switch to &lt;strong&gt;&lt;code&gt;visual mode&lt;/code&gt;&lt;/strong&gt;, just press &lt;strong&gt;&lt;code&gt;v&lt;/code&gt;&lt;/strong&gt;. In this mode you can select a text via &lt;strong&gt;&lt;a href=&quot;#movements&quot;&gt;movement keys&lt;/a&gt;&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;&lt;code&gt;E.g.&lt;/code&gt;&lt;/strong&gt;&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Press &lt;code&gt;v&lt;/code&gt; and then &lt;code&gt;e&lt;/code&gt; to select a word&lt;/strong&gt;.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;After that press &lt;code&gt;d&lt;/code&gt; to delete that word&lt;/strong&gt;.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id=&quot;practice&quot; style=&quot;color: #1abc9c&quot;&gt;🔰 Practice&lt;/h3&gt;
+&lt;h3 id=&quot;practice&quot; class=&quot;prose-accent&quot;&gt;🔰 Practice&lt;/h3&gt;
 &lt;p&gt;When you change the file in vim you have to know these commands as well:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;:w&lt;/code&gt; (save)&lt;/strong&gt;&lt;/li&gt;
