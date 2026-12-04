@@ -12,18 +12,25 @@ import "./lottie.css";
  *
  * Loading it through a dynamic `import()` inside an effect keeps it in a
  * client-only chunk that the server never evaluates.
+ *
+ * `media` is an optional media query. When it does not match, the library is
+ * never fetched — for an animation that CSS hides on small screens, so phones
+ * do not download a player for something they will not show.
  */
 export default function LottieAnimation({
   animationData,
   loop = true,
   className = "",
   label,
+  media,
 }) {
   const containerRef = useRef(null);
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return undefined;
+
+    if (media && !window.matchMedia(media).matches) return undefined;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let animation = null;
@@ -56,7 +63,7 @@ export default function LottieAnimation({
       isCancelled = true;
       if (animation) animation.destroy();
     };
-  }, [animationData, loop]);
+  }, [animationData, loop, media]);
 
   return (
     <div
