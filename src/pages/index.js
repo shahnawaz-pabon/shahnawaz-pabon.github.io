@@ -7,9 +7,11 @@ import LottieAnimation from "../components/LottieAnimation";
 import NowSpotlight from "../components/NowSpotlight";
 import PostListing from "../components/PostListing";
 import SocialLinks from "../components/SocialLinks";
+import StackShowcase from "../components/StackShowcase";
 import Typewriter from "../components/Typewriter";
 import config from "../data/config";
 import experience from "../data/experience";
+import stack from "../data/stack";
 import toPostCard from "../utilities/post";
 import orbitAnimation from "../../static/assets/lottie/security-orbit.json";
 import "./index.css";
@@ -116,6 +118,8 @@ export default function Home({ data }) {
 
         <NowSpotlight job={currentJob} study={currentStudy} />
       </div>
+
+      <StackShowcase groups={stack} />
 
       <div className="container">
         {latest && (

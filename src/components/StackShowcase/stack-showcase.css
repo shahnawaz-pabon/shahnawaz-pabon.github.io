@@ -1,0 +1,225 @@
+/*
+ * A dark band in both themes, using the hero's palette, so the home page
+ * alternates light and dark sections.
+ */
+.stack {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3.5rem, 8vw, 5.5rem) 0;
+  background: var(--hero-bg);
+  color: var(--hero-text);
+  isolation: isolate;
+}
+
+/* Two washes of the aurora colours in opposite corners. */
+.stack::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      ellipse 60% 50% at 0% 0%,
+      var(--hero-aurora-1),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 50% at 100% 100%,
+      var(--hero-aurora-3),
+      transparent 70%
+    );
+  opacity: 0.55;
+}
+
+.stack__inner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.stack__eyebrow {
+  margin: 0;
+  color: var(--hero-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.stack__title {
+  max-width: 24ch;
+  margin: 0.5rem 0 0;
+  color: var(--hero-text);
+  font-size: var(--step-4);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.stack__lede {
+  max-width: 60ch;
+  margin: 0.85rem 0 0;
+  color: var(--hero-muted);
+}
+
+/* ---------------------------------------------------------------------------
+   Marquee
+   --------------------------------------------------------------------------- */
+
+.stack__marquee {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 2.5rem 0;
+  /* Fade both ends so pills slide in and out rather than being cut off. */
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
+  );
+}
+
+.stack__track {
+  display: flex;
+  gap: 0.75rem;
+  width: max-content;
+  animation: stack-scroll 60s linear infinite;
+}
+
+.stack__track--reverse {
+  animation-direction: reverse;
+  animation-duration: 70s;
+}
+
+/* Hovering anywhere on the band pauses it, so a pill can be read. */
+.stack__marquee:hover .stack__track {
+  animation-play-state: paused;
+}
+
+@keyframes stack-scroll {
+  to {
+    /* Each row holds its list twice; moving by half (plus half a gap) lands
+       the second copy exactly where the first started. */
+    transform: translateX(calc(-50% - 0.375rem));
+  }
+}
+
+.stack__pill {
+  flex: none;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--hero-border);
+  border-radius: 999px;
+  background: var(--hero-bg-raised);
+  color: var(--hero-text);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  white-space: nowrap;
+}
+
+.stack__track:nth-child(1) .stack__pill:nth-child(3n + 1),
+.stack__track:nth-child(2) .stack__pill:nth-child(3n + 2) {
+  border-color: rgba(103, 232, 249, 0.4);
+  color: var(--hero-accent);
+}
+
+.stack__track:nth-child(1) .stack__pill:nth-child(4n + 2),
+.stack__track:nth-child(2) .stack__pill:nth-child(4n + 3) {
+  border-color: rgba(196, 181, 253, 0.4);
+  color: var(--hero-accent-2);
+}
+
+/* Reduced motion: the global rule in tokens.css would freeze the track at its
+   end frame; showing a wrapped, static cloud instead reads better. */
+@media (prefers-reduced-motion: reduce) {
+  .stack__marquee {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Grouped cards
+   --------------------------------------------------------------------------- */
+
+.stack__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack-card {
+  position: relative;
+  padding: 1.4rem;
+  border: 1px solid var(--hero-border);
+  border-radius: var(--radius);
+  background: var(--hero-bg-raised);
+  backdrop-filter: blur(8px);
+  transition:
+    transform var(--speed) var(--ease),
+    border-color var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease);
+}
+
+/* A gradient hairline across the top edge that lights up on hover. */
+.stack-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 1.4rem;
+  right: 1.4rem;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--spotlight-gradient);
+  opacity: 0.45;
+  transition: opacity var(--speed) var(--ease);
+}
+
+.stack-card:hover {
+  transform: translateY(var(--card-hover-lift));
+  border-color: rgba(165, 180, 252, 0.45);
+  box-shadow: 0 16px 40px -18px rgba(129, 140, 248, 0.6);
+}
+
+.stack-card:hover::before {
+  opacity: 1;
+}
+
+.stack-card__title {
+  margin: 0;
+  color: var(--hero-text);
+  font-size: var(--step-1);
+}
+
+.stack-card__blurb {
+  margin: 0.3rem 0 0;
+  color: var(--hero-muted);
+  font-size: var(--step--1);
+}
+
+.stack-card__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack-card__items li {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--hero-border);
+  border-radius: 999px;
+  color: var(--hero-text);
+  font-size: 0.8125rem;
+  transition:
+    border-color var(--speed) var(--ease),
+    color var(--speed) var(--ease);
+}
+
+.stack-card__items li:hover {
+  border-color: var(--hero-accent);
+  color: var(--hero-accent);
+}
