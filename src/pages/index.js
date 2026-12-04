@@ -3,16 +3,25 @@ import { graphql, Link } from "gatsby";
 
 import Seo, { personJsonLd } from "../components/Seo";
 import Icon from "../components/Icon";
+import LottieAnimation from "../components/LottieAnimation";
 import PostListing from "../components/PostListing";
 import SocialLinks from "../components/SocialLinks";
 import Typewriter from "../components/Typewriter";
 import config from "../data/config";
+import experience from "../data/experience";
 import toPostCard from "../utilities/post";
+import orbitAnimation from "../../static/assets/lottie/security-orbit.json";
 import "./index.css";
+
+/* The hero's animation only shows beside the text; below this width CSS hides
+   it, and the player is not even downloaded. */
+const HERO_VISUAL_MEDIA = "(min-width: 900px)";
 
 export default function Home({ data }) {
   const posts = data.allMarkdownRemark.nodes.map(toPostCard);
   const [latest, ...rest] = posts;
+  const currentJob = experience.work.find((job) => job.current);
+  const currentStudy = experience.education.find((entry) => entry.current);
 
   return (
     <>
@@ -24,28 +33,60 @@ export default function Home({ data }) {
         </div>
 
         <div className="hero__inner">
-          <p className="hero__eyebrow">Hello, I&rsquo;m</p>
+          <div className="hero__copy">
+            <p className="hero__eyebrow">Hello, I&rsquo;m</p>
 
-          <h1 className="hero__title">{config.author}</h1>
+            <h1 className="hero__title">{config.author}</h1>
 
-          <p className="hero__role">
-            <Typewriter strings={config.roles} />
-          </p>
+            <p className="hero__headline">{config.authorRole}</p>
 
-          <p className="hero__lede">{config.siteDescription}</p>
+            <p className="hero__role">
+              <Typewriter strings={config.roles} />
+            </p>
 
-          <div className="hero__actions">
-            <Link className="button button--primary" to="/projects/">
-              View projects
-              <Icon name="arrow-right" />
-            </Link>
-            <Link className="button button--ghost" to="/posts/">
-              Read the blog
-            </Link>
+            <p className="hero__lede">{config.siteDescription}</p>
+
+            <ul className="hero__now" aria-label="Right now">
+              {currentJob && (
+                <li>
+                  <span className="hero__now-dot" aria-hidden="true" />
+                  <span>
+                    <strong>{currentJob.company}</strong>
+                    {" · "}Security research
+                  </span>
+                </li>
+              )}
+              {currentStudy && (
+                <li>
+                  <span className="hero__now-dot" aria-hidden="true" />
+                  <span>
+                    <strong>{currentStudy.qualification}</strong>
+                    {" · "}Frankfurt UAS
+                  </span>
+                </li>
+              )}
+            </ul>
+
+            <div className="hero__actions">
+              <Link className="button button--primary" to="/experience/">
+                See my experience
+                <Icon name="arrow-right" />
+              </Link>
+              <Link className="button button--ghost" to="/projects/">
+                View projects
+              </Link>
+            </div>
+
+            <div className="hero__socials">
+              <SocialLinks socials={config.socials} />
+            </div>
           </div>
 
-          <div className="hero__socials">
-            <SocialLinks socials={config.socials} />
+          <div className="hero__visual">
+            <LottieAnimation
+              animationData={orbitAnimation}
+              media={HERO_VISUAL_MEDIA}
+            />
           </div>
         </div>
       </section>

@@ -89,9 +89,56 @@
 }
 
 .hero__inner {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
   max-width: var(--container-width);
   margin: 0 auto;
   padding: 0 var(--gutter);
+}
+
+/*
+ * The animation sits beside the copy on wide screens only. Below that it is
+ * hidden — and LottieAnimation's `media` prop keeps the player from loading.
+ * The box is sized up front so nothing shifts when the SVG arrives.
+ */
+.hero__visual {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+
+  .hero__visual {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 1;
+    justify-self: end;
+  }
+
+  /* A soft halo so the shield reads as lit from behind. */
+  .hero__visual::before {
+    content: "";
+    position: absolute;
+    inset: 18%;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(129, 140, 248, 0.35),
+      transparent 70%
+    );
+    filter: blur(20px);
+  }
+
+  .hero__visual .lottie {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
 }
 
 .hero__eyebrow {
@@ -119,12 +166,34 @@
   letter-spacing: -0.03em;
 }
 
-.hero__role {
-  min-height: 1.6em;
-  margin: 0.75rem 0 0;
+.hero__headline {
+  margin: 0.85rem 0 0;
   color: var(--hero-text);
-  font-size: var(--step-2);
-  font-weight: 500;
+  font-size: var(--step-3);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.hero__role {
+  /* Two lines reserved, so a long typewriter line wrapping on a phone does
+     not push the content below it up and down. */
+  min-height: 3.2em;
+  margin: 0.5rem 0 0;
+  color: var(--hero-accent);
+  font-family: var(--font-mono);
+  font-size: var(--step-1);
+}
+
+@media (min-width: 640px) {
+  .hero__role {
+    min-height: 1.6em;
+  }
+}
+
+.hero__role::before {
+  content: "> ";
+  color: var(--hero-accent-2);
 }
 
 .hero__lede {
@@ -132,6 +201,65 @@
   margin: 1.25rem 0 0;
   color: var(--hero-muted);
   font-size: var(--step-1);
+}
+
+/* "Right now": the current role and degree, as two live-status pills. */
+.hero__now {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero__now li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--hero-border);
+  border-radius: 999px;
+  background: var(--hero-bg-raised);
+  color: var(--hero-muted);
+  font-size: var(--step--1);
+  backdrop-filter: blur(6px);
+}
+
+.hero__now strong {
+  color: var(--hero-text);
+  font-weight: 500;
+}
+
+.hero__now-dot {
+  position: relative;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hero-accent);
+}
+
+.hero__now li + li .hero__now-dot {
+  background: var(--hero-accent-2);
+}
+
+/* A ping ring radiating from the dot: the "live" signal. */
+.hero__now-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: ping 2s var(--ease) infinite;
+}
+
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
 }
 
 .hero__actions {
