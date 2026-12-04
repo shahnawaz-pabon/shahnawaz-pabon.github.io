@@ -8,6 +8,14 @@
  */
 const projects = [
   {
+    title: "Open Docs",
+    description:
+      "An open-source documentation template for TypeScript projects: runtime MDX, ⌘K fuzzy search, dark mode and WCAG AA, with no framework lock-in.",
+    repo: "shahnawaz-pabon/open-docs",
+    demo: "https://shahnawaz-pabon.github.io/open-docs/",
+    tags: ["Next.js", "TypeScript", "MDX", "Tailwind CSS"],
+  },
+  {
     title: "shahnawaz-pabon.github.io",
     description:
       "This site: a Gatsby portfolio and blog with a hand-rolled design system, dark mode, and build-time GitHub stats.",
