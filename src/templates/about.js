@@ -5,7 +5,7 @@ import Icon from "../components/Icon";
 import Seo from "../components/Seo";
 import SocialLinks from "../components/SocialLinks";
 import config from "../data/config";
-import experience from "../data/experience";
+import experience, { totals } from "../data/experience";
 import "../styles/prose.css";
 import "../styles/about.css";
 
@@ -38,8 +38,8 @@ export default function About({ data }) {
     },
     {
       label: "Experience",
-      value: "6 years in industry",
-      note: "+ security research since 2024",
+      value: `${totals.years} years in total`,
+      note: `(${totals.inGermany} years in Germany)`,
     },
     {
       label: "Based in",

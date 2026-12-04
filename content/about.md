@@ -1,22 +1,16 @@
 ---
 template: about
 title: "About Me"
-lead: "I build backend systems that hold up under load — and these days I spend a lot of my time attacking them, so they hold up under attack too."
+lead: "I have spent 8+ years building software — 2+ of them in Germany — from backends and GIS platforms to mobile apps, and today security research at TU Darmstadt."
 ---
 
 ## Who I am
 
-I'm **Shahnawaz Hossan**, a backend and cloud security engineer based in Germany. I work as a student assistant at the **System Security Lab at TU Darmstadt**, where I exploit real vulnerabilities in Kubernetes and IoT environments to train machine-learning threat detection on what genuine attacks look like. Alongside that, I'm studying for an **M.Sc. in High Integrity Systems at Frankfurt University of Applied Sciences** — a degree about building software that is not allowed to fail.
+I'm **Shahnawaz Hossan**, a software engineer and security researcher based in Germany, with **8+ years of experience in total (2+ in Germany)**.
 
-## How I got here
+I work as a student assistant at the **System Security Lab at TU Darmstadt** — a university ranked **#73 worldwide and #5 in Germany for Computer Science** (Times Higher Education World University Rankings 2025). There I built the **Hack the Silicon** site, which hosts security challenges, and dashboards with their backend that show statistics of bugs found in different AI models. I also work on EU-funded research, attacking Kubernetes and IoT testbeds so that ML-based threat detection learns from real attacks.
 
-Before Germany, I spent six years in Dhaka shipping production software across very different domains:
-
-- **Real-time communication** at Byte Trek — WebRTC video and chat, an SMS gateway, mobile apps in React Native and Ionic, and early work with chatbots and NLP.
-- **Digital health at scale** at Maya — the backend for medicine delivery and a push-notification system that sends millions of notifications, built on FastAPI, Celery, MQTT and Go.
-- **Geospatial platforms for government** at Ethics Advance Technology — a GIS platform and a report builder spanning 13 national education modules, on Spring Boot, PostGIS and a self-hosted GeoServer, OSRM and OpenStreetMap stack.
-
-Each move pulled me closer to the same question: what happens when this system meets someone who wants it to fail? That question is why I moved into security research and high-integrity systems.
+Alongside that, I'm studying for an **M.Sc. in High Integrity Systems at Frankfurt University of Applied Sciences**, with coursework in cloud computing, data analysis, data mining, learning from data and machine learning.
 
 ## What I care about
 
