@@ -151,6 +151,7 @@
 /* A quiet credential line under the employer, e.g. the university ranking. */
 .timeline__badge {
   display: inline-flex;
+  width: fit-content;
   align-items: center;
   gap: 0.4rem;
   justify-self: start;
