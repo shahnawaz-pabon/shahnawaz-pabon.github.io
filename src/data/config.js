@@ -15,7 +15,7 @@ const config = {
    * read well in a search result too — keep it under about 150 characters.
    */
   siteDescription:
-    "Six years shipping production backends; now securing Kubernetes at TU Darmstadt's System Security Lab while studying High Integrity Systems.",
+    "8+ years building software, 2+ of them in Germany — now doing security research at TU Darmstadt's System Security Lab.",
   siteUrl: "https://shahnawaz-pabon.github.io",
   siteLanguage: "en",
 
@@ -24,12 +24,12 @@ const config = {
 
   author: "Shahnawaz Hossan",
   /**
-   * The one-line professional identity: used in the footer, page titles and
-   * JSON-LD `jobTitle`. Chosen over "Full-Stack Software Engineer" because the
-   * work history is backend-heavy and the current role is security research —
-   * this names the overlap, which is the distinctive part.
+   * The one-line professional identity: used in the hero, footer, page titles
+   * and JSON-LD `jobTitle`. It names both halves of the work — years of
+   * building software, and the security research of the current role —
+   * without narrowing either to one stack.
    */
-  authorRole: "Backend & Cloud Security Engineer",
+  authorRole: "Software Engineer & Security Researcher",
   /*
    * Deliberately no `email` here. It used to be in this file, printed on
    * /contact/ and emitted in the home page's JSON-LD, which put it in front of
@@ -76,11 +76,12 @@ const config = {
    * degree, and the breadth of the stack, not just adjectives.
    */
   roles: [
-    "Securing Kubernetes at TU Darmstadt",
-    "Building backends that push millions of notifications",
-    "Building GIS platforms for national education data",
+    "Security research at TU Darmstadt",
+    "Building platforms for security challenges",
+    "Turning AI bug data into dashboards",
+    "Backends that push millions of notifications",
+    "GIS platforms for national education data",
     "Studying High Integrity Systems in Frankfurt",
-    "Breaking things on purpose, so they hold up for real",
   ],
 
   /**
