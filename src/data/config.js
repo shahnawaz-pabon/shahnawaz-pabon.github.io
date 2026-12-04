@@ -15,7 +15,7 @@ const config = {
    * read well in a search result too — keep it under about 150 characters.
    */
   siteDescription:
-    "I write up the problems I hit while building software — what went wrong, and what actually fixed it.",
+    "Backend & cloud security engineer. Six years shipping production systems; now securing Kubernetes at TU Darmstadt's System Security Lab.",
   siteUrl: "https://shahnawaz-pabon.github.io",
   siteLanguage: "en",
 
@@ -23,7 +23,13 @@ const config = {
   pathPrefix: "/",
 
   author: "Shahnawaz Hossan",
-  authorRole: "Full-Stack Software Engineer",
+  /**
+   * The one-line professional identity: used in the footer, page titles and
+   * JSON-LD `jobTitle`. Chosen over "Full-Stack Software Engineer" because the
+   * work history is backend-heavy and the current role is security research —
+   * this names the overlap, which is the distinctive part.
+   */
+  authorRole: "Backend & Cloud Security Engineer",
   /*
    * Deliberately no `email` here. It used to be in this file, printed on
    * /contact/ and emitted in the home page's JSON-LD, which put it in front of
@@ -65,17 +71,16 @@ const config = {
   ],
 
   /**
-   * Cycled by the hero typewriter.
-   *
-   * Deliberately about approach rather than naming technologies: a stack list
-   * dates quickly, says nothing a visitor cannot read off the projects page,
-   * and repeats the job title already in `siteDescription`.
+   * Cycled by the hero typewriter. Each line is a concrete, checkable thing —
+   * a recruiter skimming the hero should come away with the current role, the
+   * degree, and the breadth of the stack, not just adjectives.
    */
   roles: [
-    "Turning hard problems into simple solutions",
-    "Building software that gets out of the way",
-    "Sweating the details most people never notice",
-    "Always curious, always building",
+    "Securing Kubernetes at TU Darmstadt",
+    "Building backends that push millions of notifications",
+    "Building GIS platforms for national education data",
+    "Studying High Integrity Systems in Frankfurt",
+    "Breaking things on purpose, so they hold up for real",
   ],
 
   /**
