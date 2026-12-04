@@ -13,7 +13,7 @@ import config from "../data/config";
 import experience, { totals } from "../data/experience";
 import stack from "../data/stack";
 import toPostCard from "../utilities/post";
-import orbitAnimation from "../../static/assets/lottie/security-orbit.json";
+import editorAnimation from "../../static/assets/lottie/code-editor.json";
 import "./index.css";
 
 /* The hero's animation only shows beside the text; below this width CSS hides
@@ -49,12 +49,6 @@ export default function Home({ data }) {
   return (
     <>
       <section className="hero">
-        <div className="hero__aurora" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
-
         <div className="hero__inner">
           <div className="hero__copy">
             <p className="hero__eyebrow">Hello, I&rsquo;m</p>
@@ -108,7 +102,7 @@ export default function Home({ data }) {
 
           <div className="hero__visual">
             <LottieAnimation
-              animationData={orbitAnimation}
+              animationData={editorAnimation}
               media={HERO_VISUAL_MEDIA}
             />
           </div>

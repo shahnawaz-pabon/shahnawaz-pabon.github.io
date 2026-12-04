@@ -1,91 +1,18 @@
+/*
+ * The hero: a still, soft wash of colour that follows the theme — lavender,
+ * mint and peach over near-white in light mode, a calm navy with one gentle
+ * glow in dark mode. Nothing in the background moves.
+ */
 .hero {
   position: relative;
-  overflow: hidden;
-  padding: clamp(3.5rem, 10vw, 6.5rem) 0 clamp(3rem, 8vw, 5.5rem);
-  background: var(--hero-bg);
-  color: var(--hero-text);
-  isolation: isolate;
-}
-
-/*
- * A faint dot grid over the aurora, faded out towards the edges with a mask —
- * a "circuit board" texture that reads as technical without competing with the
- * text. Pure CSS, so it costs no request.
- */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(
-    rgba(165, 180, 252, 0.22) 1px,
-    transparent 1.4px
-  );
-  background-size: 26px 26px;
-  mask-image: radial-gradient(ellipse at 70% 40%, #000 10%, transparent 70%);
-}
-
-/*
- * Aurora backdrop: three blurred colour fields drifting on a long, slow loop.
- * `filter: blur()` on a container this large is offloaded to the compositor,
- * and prefers-reduced-motion freezes the drift (see tokens.css).
- */
-.hero__aurora {
-  position: absolute;
-  inset: -30% -15%;
-  z-index: -1;
-  filter: blur(70px);
-}
-
-.hero__aurora span {
-  position: absolute;
-  border-radius: 50%;
-  animation: aurora-drift 22s var(--ease) infinite alternate;
-}
-
-.hero__aurora span:nth-child(1) {
-  width: 42%;
-  aspect-ratio: 1;
-  top: -6%;
-  left: 2%;
-  background: var(--hero-aurora-1);
-}
-
-.hero__aurora span:nth-child(2) {
-  width: 34%;
-  aspect-ratio: 1;
-  top: 12%;
-  right: 4%;
-  background: var(--hero-aurora-2);
-  animation-duration: 26s;
-  animation-direction: alternate-reverse;
-}
-
-.hero__aurora span:nth-child(3) {
-  width: 30%;
-  aspect-ratio: 1;
-  bottom: -4%;
-  left: 38%;
-  background: var(--hero-aurora-3);
-  animation-duration: 30s;
-}
-
-@keyframes gradient-pan {
-  from {
-    background-position: 0% 50%;
-  }
-  to {
-    background-position: 100% 50%;
-  }
-}
-
-@keyframes aurora-drift {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(7%, 5%, 0) scale(1.18);
-  }
+  padding: clamp(3.5rem, 9vw, 6rem) 0 clamp(3rem, 7vw, 5rem);
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(60% 70% at 12% 8%, var(--home-wash-1), transparent 70%),
+    radial-gradient(50% 60% at 92% 28%, var(--home-wash-2), transparent 70%),
+    radial-gradient(55% 60% at 55% 105%, var(--home-wash-3), transparent 70%),
+    var(--home-hero-bg);
+  color: var(--text);
 }
 
 .hero__inner {
@@ -100,7 +27,7 @@
 /*
  * The animation sits beside the copy on wide screens only. Below that it is
  * hidden — and LottieAnimation's `media` prop keeps the player from loading.
- * The box is sized up front so nothing shifts when the SVG arrives.
+ * The box is sized up front (the animation is 4:3) so nothing shifts.
  */
 .hero__visual {
   display: none;
@@ -108,34 +35,20 @@
 
 @media (min-width: 900px) {
   .hero__inner {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   }
 
   .hero__visual {
-    position: relative;
     display: block;
     width: 100%;
-    max-width: 420px;
-    aspect-ratio: 1;
+    max-width: 340px;
+    aspect-ratio: 4 / 3;
     justify-self: end;
-  }
-
-  /* A soft halo so the shield reads as lit from behind. */
-  .hero__visual::before {
-    content: "";
-    position: absolute;
-    inset: 18%;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      rgba(129, 140, 248, 0.35),
-      transparent 70%
-    );
-    filter: blur(20px);
+    /* The editor is drawn dark; a soft shadow seats it on the light wash. */
+    filter: drop-shadow(0 18px 30px rgba(15, 23, 42, 0.18));
   }
 
   .hero__visual .lottie {
-    position: relative;
     width: 100%;
     height: 100%;
   }
@@ -143,7 +56,7 @@
 
 .hero__eyebrow {
   margin: 0 0 0.5rem;
-  color: var(--hero-accent);
+  color: var(--spotlight-text);
   font-size: var(--step--1);
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -152,23 +65,21 @@
 
 .hero__title {
   margin: 0;
-  color: var(--hero-text);
-  /* The name carries the palette's gradient; `color` above stays as the
-     fallback for browsers without background-clip: text. */
-  background: var(--spotlight-gradient);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: gradient-pan 8s linear infinite alternate;
+  color: var(--text);
   font-size: var(--step-5);
   line-height: 1.05;
   letter-spacing: -0.03em;
+  /* The name carries the theme-aware text gradient; `color` above stays as
+     the fallback for browsers without background-clip: text. */
+  background: var(--spotlight-text-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .hero__headline {
   margin: 0.85rem 0 0;
-  color: var(--hero-text);
+  color: var(--text);
   font-size: var(--step-3);
   font-weight: 700;
   line-height: 1.2;
@@ -180,7 +91,7 @@
      not push the content below it up and down. */
   min-height: 3.2em;
   margin: 0.5rem 0 0;
-  color: var(--hero-accent);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: var(--step-1);
 }
@@ -193,17 +104,17 @@
 
 .hero__role::before {
   content: "> ";
-  color: var(--hero-accent-2);
+  color: var(--accent);
 }
 
 .hero__lede {
-  max-width: 52ch;
-  margin: 1.25rem 0 0;
-  color: var(--hero-muted);
+  max-width: 54ch;
+  margin: 1.1rem 0 0;
+  color: var(--text-muted);
   font-size: var(--step-1);
 }
 
-/* "Right now": the current role and degree, as two live-status pills. */
+/* Current role and degree, as two quiet status pills. */
 .hero__now {
   display: flex;
   flex-wrap: wrap;
@@ -218,16 +129,16 @@
   align-items: center;
   gap: 0.55rem;
   padding: 0.4rem 0.85rem;
-  border: 1px solid var(--hero-border);
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: var(--hero-bg-raised);
-  color: var(--hero-muted);
+  background: var(--surface);
+  color: var(--text-muted);
   font-size: var(--step--1);
-  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-sm);
 }
 
 .hero__now strong {
-  color: var(--hero-text);
+  color: var(--text);
   font-weight: 500;
 }
 
@@ -237,27 +148,27 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--hero-accent);
+  background: var(--accent);
 }
 
 .hero__now li + li .hero__now-dot {
-  background: var(--hero-accent-2);
+  background: var(--spotlight-text);
 }
 
-/* A ping ring radiating from the dot: the "live" signal. */
-.hero__now-dot::after {
+/* A soft ping from the first dot only: the "currently here" signal. */
+.hero__now li:first-child .hero__now-dot::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: 50%;
   background: inherit;
-  animation: ping 2s var(--ease) infinite;
+  animation: ping 2.4s var(--ease) infinite;
 }
 
 @keyframes ping {
   75%,
   100% {
-    transform: scale(2.6);
+    transform: scale(2.4);
     opacity: 0;
   }
 }
@@ -269,51 +180,8 @@
   margin-top: 2rem;
 }
 
-/* The hero has its own palette, independent of the theme: the primary button
-   wears the spotlight gradient with near-black text, which clears 9:1 on every
-   stop of the gradient. */
-.hero .button--primary {
-  background: var(--spotlight-gradient);
-  border-color: transparent;
-  color: var(--spotlight-contrast);
-  font-weight: 700;
-  transition:
-    transform var(--speed) var(--ease),
-    box-shadow var(--speed) var(--ease);
-}
-
-.hero .button--primary:hover {
-  background: var(--spotlight-gradient);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px -8px rgba(129, 140, 248, 0.7);
-  color: var(--spotlight-contrast);
-}
-
-.hero .button--ghost {
-  background: transparent;
-  border-color: var(--hero-border);
-  color: var(--hero-text);
-}
-
-/* The hover state uses the same opaque cyan as the eyebrow. */
-.hero .button--ghost:hover {
-  border-color: var(--hero-accent);
-  color: var(--hero-accent);
-}
-
 .hero__socials {
   margin-top: 2rem;
-}
-
-.hero .social-links a {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: var(--hero-border);
-  color: var(--hero-muted);
-}
-
-.hero .social-links a:hover {
-  color: var(--hero-accent);
-  border-color: var(--hero-accent);
 }
 
 /* ---------------------------------------------------------------------------

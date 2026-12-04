@@ -78,6 +78,13 @@
 
   /* Spotlight text on the page's own (theme-dependent) background: indigo-700
      is 7.6:1 on white; the dark theme swaps in a light indigo. */
+  /* Home hero: a still, soft wash over an almost-white base. Unlike the old
+     dark hero these follow the theme. */
+  --home-hero-bg: #fcfbff;
+  --home-wash-1: rgba(167, 139, 250, 0.2);
+  --home-wash-2: rgba(110, 231, 183, 0.18);
+  --home-wash-3: rgba(253, 186, 116, 0.14);
+
   --spotlight-text: #4338ca;
   --spotlight-soft: rgba(99, 102, 241, 0.08);
   /* The gradient, for *text* on the page background: the -700 shades keep
@@ -145,6 +152,12 @@
   --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
   --glow:
     0 0 0 1px rgba(45, 212, 191, 0.25), 0 8px 32px rgba(45, 212, 191, 0.18);
+
+  /* Dark: a calm navy with one gentle indigo glow and a faint teal one. */
+  --home-hero-bg: #0e1322;
+  --home-wash-1: rgba(99, 102, 241, 0.16);
+  --home-wash-2: rgba(45, 212, 191, 0.07);
+  --home-wash-3: transparent;
 
   --spotlight-text: #a5b4fc;
   --spotlight-soft: rgba(129, 140, 248, 0.12);
