@@ -44,25 +44,21 @@
   --glow:
     0 0 0 1px rgba(15, 118, 110, 0.2), 0 8px 32px rgba(15, 118, 110, 0.16);
 
-  /* Hero and home-page spotlight -------------------------------------------
-     The home page has its own palette: midnight indigo with a cyan → indigo →
-     orchid gradient. Its dark panels are dark in both themes, so these
-     deliberately do not change with the theme. The site-wide teal `--accent`
-     above is untouched; the home page's light sections borrow only the
-     gradient, for borders and highlights. */
+  /* About header and the spotlight gradient ------------------------------
+     The About page header is a dark panel in both themes, so the `--hero-*`
+     values deliberately do not change with the theme. The home hero now uses
+     the theme-aware `--home-*` wash below instead. The site-wide teal
+     `--accent` above is untouched. */
   --hero-bg: #070b1f;
-  --hero-bg-raised: rgba(255, 255, 255, 0.04);
   --hero-text: #f8fafc;
   --hero-muted: rgba(226, 232, 255, 0.76);
   --hero-border: rgba(165, 180, 252, 0.2);
-  /* Opaque colours for hero *text*. The aurora colours below are translucent
+  /* An opaque colour for hero *text*. The aurora colours below are translucent
      washes meant for backgrounds — used as text they can land on top of a blob
-     of their own colour and vanish. Both clear 10:1 on --hero-bg. */
+     of their own colour and vanish. It clears 10:1 on --hero-bg. */
   --hero-accent: #67e8f9;
-  --hero-accent-2: #c4b5fd;
   --hero-aurora-1: rgba(99, 102, 241, 0.5);
   --hero-aurora-2: rgba(34, 211, 238, 0.3);
-  --hero-aurora-3: rgba(217, 70, 239, 0.3);
   --spotlight-gradient: linear-gradient(
     110deg,
     #67e8f9 0%,
