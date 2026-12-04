@@ -44,20 +44,37 @@
   --glow:
     0 0 0 1px rgba(15, 118, 110, 0.2), 0 8px 32px rgba(15, 118, 110, 0.16);
 
-  /* Hero -----------------------------------------------------------------
-     The hero is a dark panel in both themes, so these deliberately do not
-     change with the theme. */
-  --hero-bg: #0b1220;
+  /* Hero and home-page spotlight -------------------------------------------
+     The home page has its own palette: midnight indigo with a cyan → indigo →
+     orchid gradient. Its dark panels are dark in both themes, so these
+     deliberately do not change with the theme. The site-wide teal `--accent`
+     above is untouched; the home page's light sections borrow only the
+     gradient, for borders and highlights. */
+  --hero-bg: #070b1f;
+  --hero-bg-raised: rgba(255, 255, 255, 0.04);
   --hero-text: #f8fafc;
-  --hero-muted: rgba(248, 250, 252, 0.72);
-  --hero-border: rgba(255, 255, 255, 0.12);
-  /* An opaque teal for hero *text*. The aurora colours below are translucent
+  --hero-muted: rgba(226, 232, 255, 0.76);
+  --hero-border: rgba(165, 180, 252, 0.2);
+  /* Opaque colours for hero *text*. The aurora colours below are translucent
      washes meant for backgrounds — used as text they can land on top of a blob
-     of their own colour and vanish. */
-  --hero-accent: #5eead4;
-  --hero-aurora-1: rgba(45, 212, 191, 0.45);
-  --hero-aurora-2: rgba(56, 189, 248, 0.32);
-  --hero-aurora-3: rgba(147, 112, 219, 0.34);
+     of their own colour and vanish. Both clear 10:1 on --hero-bg. */
+  --hero-accent: #67e8f9;
+  --hero-accent-2: #c4b5fd;
+  --hero-aurora-1: rgba(99, 102, 241, 0.5);
+  --hero-aurora-2: rgba(34, 211, 238, 0.3);
+  --hero-aurora-3: rgba(217, 70, 239, 0.3);
+  --spotlight-gradient: linear-gradient(
+    110deg,
+    #67e8f9 0%,
+    #a5b4fc 45%,
+    #f0abfc 100%
+  );
+  /* Text placed on --spotlight-gradient (the hero's primary button). */
+  --spotlight-contrast: #070b1f;
+  /* The gradient's three stops, for conic borders and glows. */
+  --spotlight-1: #22d3ee;
+  --spotlight-2: #818cf8;
+  --spotlight-3: #e879f9;
 
   /* Specialised surfaces */
   --code-bg: #f3f5f7;

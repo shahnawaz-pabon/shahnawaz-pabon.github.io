@@ -8,6 +8,24 @@
 }
 
 /*
+ * A faint dot grid over the aurora, faded out towards the edges with a mask —
+ * a "circuit board" texture that reads as technical without competing with the
+ * text. Pure CSS, so it costs no request.
+ */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(
+    rgba(165, 180, 252, 0.22) 1px,
+    transparent 1.4px
+  );
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 10%, transparent 70%);
+}
+
+/*
  * Aurora backdrop: three blurred colour fields drifting on a long, slow loop.
  * `filter: blur()` on a container this large is offloaded to the compositor,
  * and prefers-reduced-motion freezes the drift (see tokens.css).
@@ -52,6 +70,15 @@
   animation-duration: 30s;
 }
 
+@keyframes gradient-pan {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
 @keyframes aurora-drift {
   from {
     transform: translate3d(0, 0, 0) scale(1);
@@ -79,6 +106,14 @@
 .hero__title {
   margin: 0;
   color: var(--hero-text);
+  /* The name carries the palette's gradient; `color` above stays as the
+     fallback for browsers without background-clip: text. */
+  background: var(--spotlight-gradient);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-pan 8s linear infinite alternate;
   font-size: var(--step-5);
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -106,12 +141,24 @@
   margin-top: 2rem;
 }
 
-/* The hero is dark in both themes, but `--accent` is not: in light mode it is
-   the darker #0f766e, where dark button text would only reach 3:1. Let the
-   token decide the foreground (white in light, near-black in dark). */
+/* The hero has its own palette, independent of the theme: the primary button
+   wears the spotlight gradient with near-black text, which clears 9:1 on every
+   stop of the gradient. */
 .hero .button--primary {
-  background: var(--accent);
-  color: var(--accent-contrast);
+  background: var(--spotlight-gradient);
+  border-color: transparent;
+  color: var(--spotlight-contrast);
+  font-weight: 700;
+  transition:
+    transform var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease);
+}
+
+.hero .button--primary:hover {
+  background: var(--spotlight-gradient);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -8px rgba(129, 140, 248, 0.7);
+  color: var(--spotlight-contrast);
 }
 
 .hero .button--ghost {
@@ -120,8 +167,7 @@
   color: var(--hero-text);
 }
 
-/* `--accent` on the dark hero is only ~3.4:1 in light mode, so the hover state
-   uses the same opaque teal as the eyebrow. */
+/* The hover state uses the same opaque cyan as the eyebrow. */
 .hero .button--ghost:hover {
   border-color: var(--hero-accent);
   color: var(--hero-accent);
