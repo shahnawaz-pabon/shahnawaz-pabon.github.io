@@ -148,6 +148,21 @@
   font-weight: 400;
 }
 
+/* A quiet credential line under the employer, e.g. the university ranking. */
+.timeline__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  justify-self: start;
+  margin: 0.5rem 0 0;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
 .timeline__note {
   margin: 0.6rem 0 0;
   color: var(--text-muted);
@@ -211,6 +226,7 @@
 
   .timeline__title,
   .timeline__subtitle,
+  .timeline__badge,
   .timeline__note,
   .timeline__points,
   .timeline__chips {

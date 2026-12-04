@@ -14,6 +14,7 @@
  *   role         (required) job title — the heading
  *   company      (required) employer — shown in the accent colour
  *   companyUrl   (optional) link on the company name
+ *   companyNote  (optional) one quiet line under the company, e.g. a ranking
  *   location     (optional) shown quietly next to the company
  *   period       (required) e.g. "Mar 2022 – Present"
  *   current      (optional) true for the job you are in now; marks its dot
@@ -37,18 +38,42 @@
  * A plain ES module rather than CommonJS like `config.js` and `projects.js`:
  * only page components import it, so nothing requires it at build time.
  */
+/**
+ * Total experience, shown on the home page, About and /experience/.
+ * Full-time Mar 2018 – Mar 2024 (6 years) plus TU Darmstadt since Sep 2024.
+ * Update `years` and `inGermany` as time passes.
+ */
+export const totals = {
+  years: "8+",
+  inGermany: "2+",
+};
+
 const experience = {
   work: [
     {
-      role: "Student Assistant — Security Research",
+      role: "Student Assistant",
       company: "System Security Lab, TU Darmstadt",
       companyUrl: "https://www.informatik.tu-darmstadt.de/systemsecurity/",
+      companyNote:
+        "TU Darmstadt Computer Science: #73 worldwide, #5 in Germany (THE World University Rankings 2025)",
       location: "Darmstadt, Germany · Hybrid",
       period: "Sep 2024 – Present",
       current: true,
       summary:
-        "Offensive security research on EU-funded edge-cloud and IoT projects: breaking Kubernetes so that ML-based threat detection learns what real attacks look like.",
+        "Security research and platform engineering across EU-funded projects — from attacking Kubernetes and IoT testbeds to building the platforms and dashboards around the lab's security work.",
       projects: [
+        {
+          name: "Hack the Silicon — security challenge platform",
+          points: [
+            "Built the Hack the Silicon site, which hosts the lab's security challenges.",
+          ],
+        },
+        {
+          name: "AI bug statistics dashboards",
+          points: [
+            "Built dashboards, together with their backend, that show statistics of the bugs found in different AI models.",
+          ],
+        },
         {
           name: "ACES — EU-funded secure edge-cloud infrastructure",
           points: [
@@ -167,11 +192,13 @@ const experience = {
       period: "In progress",
       current: true,
       detail:
-        "A master's in building software that must not fail — safety- and security-critical systems, where correctness is argued, not assumed.",
+        "Coursework across cloud computing, data analysis, data mining, learning from data and machine learning.",
       focus: [
-        "Security engineering",
-        "Safety-critical systems",
-        "Software verification",
+        "Cloud Computing",
+        "Data Analysis",
+        "Data Mining",
+        "Learning from Data",
+        "Machine Learning",
       ],
     },
   ],

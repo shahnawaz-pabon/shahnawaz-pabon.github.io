@@ -2,7 +2,7 @@ import React from "react";
 
 import Seo from "../components/Seo";
 import config from "../data/config";
-import experience from "../data/experience";
+import experience, { totals } from "../data/experience";
 import "../styles/experience.css";
 
 /**
@@ -18,6 +18,7 @@ function TimelineEntry({
   subtitle,
   subtitleUrl,
   meta,
+  badge,
   note,
   points,
   groups,
@@ -45,6 +46,8 @@ function TimelineEntry({
           {meta && <span className="timeline__meta">{meta}</span>}
         </p>
       )}
+
+      {badge && <p className="timeline__badge">{badge}</p>}
 
       {note && <p className="timeline__note">{note}</p>}
 
@@ -94,8 +97,9 @@ export default function Experience() {
       <div className="section-heading">
         <h1>Experience</h1>
         <p className="experience__intro">
-          Eight years across backend, geospatial, mobile and security work
-          — most recent first.
+          {totals.years} years of experience ({totals.inGermany} in Germany)
+          across backend, geospatial, mobile and security work — most recent
+          first.
         </p>
       </div>
 
@@ -111,6 +115,7 @@ export default function Experience() {
                 subtitle={entry.company}
                 subtitleUrl={entry.companyUrl}
                 meta={entry.location}
+                badge={entry.companyNote}
                 note={entry.summary}
                 points={entry.highlights}
                 groups={entry.projects}
