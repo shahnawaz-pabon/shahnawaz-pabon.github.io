@@ -76,6 +76,19 @@
   --spotlight-2: #818cf8;
   --spotlight-3: #e879f9;
 
+  /* Spotlight text on the page's own (theme-dependent) background: indigo-700
+     is 7.6:1 on white; the dark theme swaps in a light indigo. */
+  --spotlight-text: #4338ca;
+  --spotlight-soft: rgba(99, 102, 241, 0.08);
+  /* The gradient, for *text* on the page background: the -700 shades keep
+     every stop above 4.5:1 on white. */
+  --spotlight-text-gradient: linear-gradient(
+    110deg,
+    #0e7490,
+    #4338ca 50%,
+    #a21caf
+  );
+
   /* Specialised surfaces */
   --code-bg: #f3f5f7;
   --card-hover-lift: -4px;
@@ -132,6 +145,15 @@
   --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
   --glow:
     0 0 0 1px rgba(45, 212, 191, 0.25), 0 8px 32px rgba(45, 212, 191, 0.18);
+
+  --spotlight-text: #a5b4fc;
+  --spotlight-soft: rgba(129, 140, 248, 0.12);
+  --spotlight-text-gradient: linear-gradient(
+    110deg,
+    #67e8f9,
+    #a5b4fc 50%,
+    #f0abfc
+  );
 
   --code-bg: #0b0f14;
   --card-hover-lift: -4px;

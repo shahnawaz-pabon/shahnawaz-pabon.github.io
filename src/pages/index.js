@@ -4,6 +4,7 @@ import { graphql, Link } from "gatsby";
 import Seo, { personJsonLd } from "../components/Seo";
 import Icon from "../components/Icon";
 import LottieAnimation from "../components/LottieAnimation";
+import NowSpotlight from "../components/NowSpotlight";
 import PostListing from "../components/PostListing";
 import SocialLinks from "../components/SocialLinks";
 import Typewriter from "../components/Typewriter";
@@ -16,6 +17,15 @@ import "./index.css";
 /* The hero's animation only shows beside the text; below this width CSS hides
    it, and the player is not even downloaded. */
 const HERO_VISUAL_MEDIA = "(min-width: 900px)";
+
+/* Headline numbers under the hero. Each is backed by experience.js or
+   about.md; update them together. */
+const STATS = [
+  { value: "6", unit: "yrs", label: "shipping production software" },
+  { value: "2+", unit: "yrs", label: "in offensive security research" },
+  { value: "4", unit: "", label: "teams across two countries" },
+  { value: "1,000+", unit: "", label: "algorithm problems solved" },
+];
 
 export default function Home({ data }) {
   const posts = data.allMarkdownRemark.nodes.map(toPostCard);
@@ -90,6 +100,22 @@ export default function Home({ data }) {
           </div>
         </div>
       </section>
+
+      <div className="container">
+        <ul className="stats reveal" aria-label="At a glance">
+          {STATS.map((stat) => (
+            <li className="stats__item" key={stat.label}>
+              <span className="stats__value">
+                {stat.value}
+                {stat.unit && <small>{stat.unit}</small>}
+              </span>
+              <span className="stats__label">{stat.label}</span>
+            </li>
+          ))}
+        </ul>
+
+        <NowSpotlight job={currentJob} study={currentStudy} />
+      </div>
 
       <div className="container">
         {latest && (
