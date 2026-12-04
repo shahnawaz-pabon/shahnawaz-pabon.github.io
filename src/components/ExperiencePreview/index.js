@@ -33,6 +33,9 @@ export default function ExperiencePreview({ work }) {
                 {job.current && <span className="career__now">Now</span>}
               </h3>
               <p className="career__company">{job.company}</p>
+              {job.companyNote && (
+                <p className="career__note">{job.companyNote}</p>
+              )}
               {job.stack?.length > 0 && (
                 <ul className="career__chips">
                   {job.stack.slice(0, CHIPS_PER_ROLE).map((item) => (

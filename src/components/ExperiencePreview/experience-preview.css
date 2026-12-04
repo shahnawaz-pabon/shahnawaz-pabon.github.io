@@ -103,6 +103,17 @@
   font-weight: 500;
 }
 
+.career__note {
+  justify-self: start;
+  margin: 0.4rem 0 0;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--spotlight-soft);
+  color: var(--spotlight-text);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
 .career__chips {
   display: flex;
   flex-wrap: wrap;
