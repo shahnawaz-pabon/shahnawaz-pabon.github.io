@@ -5,13 +5,12 @@ import Seo, { personJsonLd } from "../components/Seo";
 import ExperiencePreview from "../components/ExperiencePreview";
 import Icon from "../components/Icon";
 import LottieAnimation from "../components/LottieAnimation";
-import NowSpotlight from "../components/NowSpotlight";
 import PostListing from "../components/PostListing";
 import SocialLinks from "../components/SocialLinks";
 import StackShowcase from "../components/StackShowcase";
 import Typewriter from "../components/Typewriter";
 import config from "../data/config";
-import experience from "../data/experience";
+import experience, { totals } from "../data/experience";
 import stack from "../data/stack";
 import toPostCard from "../utilities/post";
 import orbitAnimation from "../../static/assets/lottie/security-orbit.json";
@@ -21,12 +20,23 @@ import "./index.css";
    it, and the player is not even downloaded. */
 const HERO_VISUAL_MEDIA = "(min-width: 900px)";
 
-/* Headline numbers under the hero. Each is backed by experience.js or
-   about.md; update them together. */
+/* Every technology named in stack.js, counted once. */
+const TECH_COUNT = new Set(stack.flatMap((group) => group.items)).size;
+
+/* Headline numbers under the hero. Each is backed by experience.js, stack.js
+   or about.md; update them together. */
 const STATS = [
-  { value: "6", unit: "yrs", label: "shipping production software" },
-  { value: "2+", unit: "yrs", label: "in offensive security research" },
+  {
+    value: totals.years,
+    unit: "yrs",
+    label: `of experience in total (${totals.inGermany} in Germany)`,
+  },
   { value: "4", unit: "", label: "teams across two countries" },
+  {
+    value: String(TECH_COUNT),
+    unit: "",
+    label: "technologies used in production and research",
+  },
   { value: "1,000+", unit: "", label: "algorithm problems solved" },
 ];
 
@@ -59,13 +69,14 @@ export default function Home({ data }) {
 
             <p className="hero__lede">{config.siteDescription}</p>
 
-            <ul className="hero__now" aria-label="Right now">
+            <ul className="hero__now" aria-label="Currently">
               {currentJob && (
                 <li>
                   <span className="hero__now-dot" aria-hidden="true" />
                   <span>
                     <strong>{currentJob.company}</strong>
-                    {" · "}Security research
+                    {" · "}
+                    {currentJob.role}
                   </span>
                 </li>
               )}
@@ -116,8 +127,6 @@ export default function Home({ data }) {
             </li>
           ))}
         </ul>
-
-        <NowSpotlight job={currentJob} study={currentStudy} />
       </div>
 
       <StackShowcase groups={stack} />
