@@ -3,7 +3,7 @@ import React from "react";
 import "./stack-showcase.css";
 
 /**
- * The home page's technology section: a full-width dark band with two
+ * The home page's technology section: a full-width soft band with two
  * marquee rows of every technology, over a grid of grouped cards.
  *
  * The marquee is decorative and hidden from assistive technology — the cards

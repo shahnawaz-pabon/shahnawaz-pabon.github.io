@@ -1,34 +1,17 @@
 /*
- * A dark band in both themes, using the hero's palette, so the home page
- * alternates light and dark sections.
+ * A full-width band in the same still, soft wash as the hero, so the home page
+ * reads as one calm surface in either theme.
  */
 .stack {
   position: relative;
   overflow: hidden;
   padding: clamp(3.5rem, 8vw, 5.5rem) 0;
-  background: var(--hero-bg);
-  color: var(--hero-text);
-  isolation: isolate;
-}
-
-/* Two washes of the aurora colours in opposite corners. */
-.stack::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+  border-block: 1px solid var(--border);
   background:
-    radial-gradient(
-      ellipse 60% 50% at 0% 0%,
-      var(--hero-aurora-1),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 50% 50% at 100% 100%,
-      var(--hero-aurora-3),
-      transparent 70%
-    );
-  opacity: 0.55;
+    radial-gradient(50% 60% at 0% 0%, var(--home-wash-2), transparent 70%),
+    radial-gradient(50% 60% at 100% 100%, var(--home-wash-1), transparent 70%),
+    var(--bg-subtle);
+  color: var(--text);
 }
 
 .stack__inner {
@@ -39,7 +22,7 @@
 
 .stack__eyebrow {
   margin: 0;
-  color: var(--hero-accent);
+  color: var(--spotlight-text);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -49,7 +32,7 @@
 .stack__title {
   max-width: 24ch;
   margin: 0.5rem 0 0;
-  color: var(--hero-text);
+  color: var(--text);
   font-size: var(--step-4);
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -58,7 +41,7 @@
 .stack__lede {
   max-width: 60ch;
   margin: 0.85rem 0 0;
-  color: var(--hero-muted);
+  color: var(--text-muted);
 }
 
 /* ---------------------------------------------------------------------------
@@ -108,10 +91,10 @@
 .stack__pill {
   flex: none;
   padding: 0.5rem 1rem;
-  border: 1px solid var(--hero-border);
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: var(--hero-bg-raised);
-  color: var(--hero-text);
+  background: var(--surface);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: var(--step--1);
   white-space: nowrap;
@@ -119,14 +102,12 @@
 
 .stack__track:nth-child(1) .stack__pill:nth-child(3n + 1),
 .stack__track:nth-child(2) .stack__pill:nth-child(3n + 2) {
-  border-color: rgba(103, 232, 249, 0.4);
-  color: var(--hero-accent);
+  color: var(--accent);
 }
 
 .stack__track:nth-child(1) .stack__pill:nth-child(4n + 2),
 .stack__track:nth-child(2) .stack__pill:nth-child(4n + 3) {
-  border-color: rgba(196, 181, 253, 0.4);
-  color: var(--hero-accent-2);
+  color: var(--spotlight-text);
 }
 
 /* Reduced motion: the global rule in tokens.css would freeze the track at its
@@ -153,10 +134,10 @@
 .stack-card {
   position: relative;
   padding: 1.4rem;
-  border: 1px solid var(--hero-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: var(--hero-bg-raised);
-  backdrop-filter: blur(8px);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
   transition:
     transform var(--speed) var(--ease),
     border-color var(--speed) var(--ease),
@@ -179,8 +160,8 @@
 
 .stack-card:hover {
   transform: translateY(var(--card-hover-lift));
-  border-color: rgba(165, 180, 252, 0.45);
-  box-shadow: 0 16px 40px -18px rgba(129, 140, 248, 0.6);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lg);
 }
 
 .stack-card:hover::before {
@@ -189,13 +170,13 @@
 
 .stack-card__title {
   margin: 0;
-  color: var(--hero-text);
+  color: var(--text);
   font-size: var(--step-1);
 }
 
 .stack-card__blurb {
   margin: 0.3rem 0 0;
-  color: var(--hero-muted);
+  color: var(--text-muted);
   font-size: var(--step--1);
 }
 
@@ -210,9 +191,9 @@
 
 .stack-card__items li {
   padding: 0.2rem 0.65rem;
-  border: 1px solid var(--hero-border);
+  border: 1px solid var(--border);
   border-radius: 999px;
-  color: var(--hero-text);
+  color: var(--text-muted);
   font-size: 0.8125rem;
   transition:
     border-color var(--speed) var(--ease),
@@ -220,6 +201,6 @@
 }
 
 .stack-card__items li:hover {
-  border-color: var(--hero-accent);
-  color: var(--hero-accent);
+  border-color: var(--accent);
+  color: var(--accent);
 }
