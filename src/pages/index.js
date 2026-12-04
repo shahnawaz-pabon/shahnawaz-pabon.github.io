@@ -2,6 +2,7 @@ import React from "react";
 import { graphql, Link } from "gatsby";
 
 import Seo, { personJsonLd } from "../components/Seo";
+import ExperiencePreview from "../components/ExperiencePreview";
 import Icon from "../components/Icon";
 import LottieAnimation from "../components/LottieAnimation";
 import NowSpotlight from "../components/NowSpotlight";
@@ -122,6 +123,8 @@ export default function Home({ data }) {
       <StackShowcase groups={stack} />
 
       <div className="container">
+        <ExperiencePreview work={experience.work} />
+
         {latest && (
           <section
             aria-labelledby="featured-heading"
