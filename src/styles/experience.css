@@ -1,0 +1,301 @@
+/*
+ * The /experience/ timeline.
+ *
+ * Everything here comes from tokens, so the page re-themes with the rest of the
+ * site. The rail is the list's own left border and the dot is positioned back
+ * across that border, which keeps the line continuous through the gaps between
+ * entries — a border per entry would break it into segments.
+ */
+
+.experience__intro {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+}
+
+/*
+ * "Work" and "Education" are labels, not headlines. Written as small caps-ish
+ * eyebrows they step back, so the roles themselves carry the page — a large
+ * section heading above a smaller job title reads backwards on a CV.
+ */
+.experience__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 2.75rem 0 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* A short accent bar, to separate the two sections without a rule across the
+   full width. */
+.experience__heading::before {
+  content: "";
+  width: 3px;
+  height: 1em;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  margin: 0;
+  padding: 0 0 0 1.75rem;
+  list-style: none;
+}
+
+/*
+ * The rail is a pseudo-element rather than a left border so that it can be
+ * inset from both ends and lead in with the accent colour at the top, which
+ * stops it looking like a stray rule hanging off the section.
+ */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.75rem;
+  left: 0;
+  width: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to bottom,
+    var(--accent-soft),
+    var(--border) 22%,
+    var(--border)
+  );
+}
+
+.timeline__item {
+  position: relative;
+}
+
+/*
+ * The dot sits on the rail. `left` measures back across the list's padding to
+ * the rail's centre line; the ring is painted in the page colour so the rail
+ * does not show through the dot.
+ */
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  top: 0.3rem;
+  left: calc(-1.75rem - 4px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+/*
+ * The job you are in now: a soft halo that slowly breathes (see the
+ * `now-ring` keyframes below). Reduced motion leaves it as a still halo.
+ */
+.timeline__item.is-current::before {
+  box-shadow:
+    0 0 0 4px var(--bg),
+    0 0 0 8px var(--accent-soft);
+}
+
+.timeline__item.is-current .timeline__period {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.timeline__period {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  /* Keeps the dates in a column optically aligned. */
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline__title {
+  margin: 0.15rem 0 0;
+  font-size: var(--step-2);
+  line-height: 1.25;
+}
+
+.timeline__subtitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0.25rem 0 0;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.timeline__subtitle a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.timeline__subtitle a:hover {
+  color: var(--accent-hover);
+}
+
+.timeline__meta {
+  color: var(--text-faint);
+  font-size: var(--step--1);
+  font-weight: 400;
+}
+
+.timeline__note {
+  margin: 0.6rem 0 0;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  line-height: 1.65;
+}
+
+.timeline__points {
+  margin: 0.6rem 0 0;
+  padding-left: 1.15rem;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  line-height: 1.65;
+}
+
+.timeline__points li + li {
+  margin-top: 0.3rem;
+}
+
+.timeline__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline__chips .chip {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.55rem;
+}
+
+/*
+ * Wide enough for a two-column résumé layout: the period moves into its own
+ * column beside the entry, which is what makes the page read as a CV rather
+ * than a list. Both cells of the first row hold the period and the title, so
+ * the dot stays level with the first line.
+ */
+@media (min-width: 720px) {
+  .timeline {
+    padding-left: 2rem;
+    gap: 2.5rem;
+  }
+
+  .timeline__item {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    column-gap: 1.75rem;
+  }
+
+  .timeline__item::before {
+    top: 0.35rem;
+    left: calc(-2rem - 4px);
+  }
+
+  .timeline__period {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .timeline__title,
+  .timeline__subtitle,
+  .timeline__note,
+  .timeline__points,
+  .timeline__chips {
+    grid-column: 2;
+  }
+
+  .timeline__title {
+    margin-top: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Current role, and roles that span several projects
+   --------------------------------------------------------------------------- */
+
+.timeline__now {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.6rem;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.timeline__now::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: now-pulse 1.8s var(--ease) infinite;
+}
+
+/* The current role's dot breathes, so the eye lands on it first. */
+.timeline__item.is-current::before {
+  animation: now-ring 2.4s var(--ease) infinite;
+}
+
+@keyframes now-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes now-ring {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 4px var(--bg),
+      0 0 0 8px var(--accent-soft);
+  }
+  50% {
+    box-shadow:
+      0 0 0 4px var(--bg),
+      0 0 0 12px var(--accent-soft);
+  }
+}
+
+.timeline__group {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+}
+
+.timeline__group-title {
+  margin: 0;
+  font-size: var(--step-0);
+}
+
+.timeline__group .timeline__points {
+  margin-top: 0.4rem;
+}
+
+@media (min-width: 720px) {
+  .timeline__group {
+    grid-column: 2;
+  }
+}

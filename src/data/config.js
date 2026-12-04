@@ -35,6 +35,7 @@ const config = {
     { name: "Home", link: "/" },
     { name: "Posts", link: "/posts/" },
     { name: "Projects", link: "/projects/" },
+    { name: "Experience", link: "/experience/" },
     { name: "About", link: "/about/" },
     { name: "Contact", link: "/contact/" },
   ],
