@@ -15,7 +15,7 @@ const config = {
    * read well in a search result too — keep it under about 150 characters.
    */
   siteDescription:
-    "Backend & cloud security engineer. Six years shipping production systems; now securing Kubernetes at TU Darmstadt's System Security Lab.",
+    "Six years shipping production backends; now securing Kubernetes at TU Darmstadt's System Security Lab while studying High Integrity Systems.",
   siteUrl: "https://shahnawaz-pabon.github.io",
   siteLanguage: "en",
 
