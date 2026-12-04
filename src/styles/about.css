@@ -1,11 +1,329 @@
-.about__title {
-  margin-bottom: 2rem;
+/*
+ * The About page. The header shares the home hero's palette — dark in both
+ * themes — so the two pages read as one site; the body uses the page tokens.
+ */
+
+/* ---------------------------------------------------------------------------
+   Header
+   --------------------------------------------------------------------------- */
+
+.about-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3rem, 8vw, 5rem) 0;
+  background: var(--hero-bg);
+  color: var(--hero-text);
+  isolation: isolate;
+}
+
+.about-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      ellipse 50% 70% at 10% 20%,
+      var(--hero-aurora-1),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 45% 60% at 90% 90%,
+      var(--hero-aurora-2),
+      transparent 70%
+    );
+  opacity: 0.7;
+}
+
+.about-hero__inner {
+  display: grid;
+  gap: 2rem;
+  max-width: var(--article-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+@media (min-width: 720px) {
+  .about-hero__inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 2.75rem;
+  }
 }
 
 /*
- * content/about.md is written as a series of <h2> sections, so tighten the
- * spacing a little relative to the default prose rhythm.
+ * A monogram inside a slowly spinning gradient ring. The ring is a conic
+ * gradient on the outer box; the inner span masks its centre with the hero
+ * colour, leaving a 4px band.
  */
+@property --about-ring {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.about-hero__avatar {
+  display: grid;
+  place-items: center;
+  width: clamp(7rem, 18vw, 9.5rem);
+  aspect-ratio: 1;
+  padding: 4px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from var(--about-ring),
+    var(--spotlight-1),
+    var(--spotlight-2),
+    var(--spotlight-3),
+    var(--spotlight-1)
+  );
+  box-shadow: 0 0 60px -10px rgba(129, 140, 248, 0.7);
+  animation: about-ring-spin 8s linear infinite;
+}
+
+@keyframes about-ring-spin {
+  to {
+    --about-ring: 360deg;
+  }
+}
+
+.about-hero__avatar span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--hero-bg);
+  font-size: clamp(2.25rem, 6vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--hero-text);
+}
+
+.about-hero__eyebrow {
+  margin: 0;
+  color: var(--hero-accent);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.about-hero__name {
+  margin: 0.4rem 0 0;
+  font-size: var(--step-5);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--hero-text);
+  background: var(--spotlight-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about-hero__role {
+  margin: 0.6rem 0 0;
+  color: var(--hero-text);
+  font-size: var(--step-2);
+  font-weight: 500;
+}
+
+.about-hero__lead {
+  max-width: 55ch;
+  margin: 1rem 0 0;
+  color: var(--hero-muted);
+  font-size: var(--step-1);
+  line-height: 1.6;
+}
+
+.about-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.about-hero .button--primary,
+.about-hero .button--primary:hover {
+  background: var(--spotlight-gradient);
+  border-color: transparent;
+  color: var(--spotlight-contrast);
+  font-weight: 700;
+}
+
+.about-hero .button--ghost {
+  background: transparent;
+  border-color: var(--hero-border);
+  color: var(--hero-text);
+}
+
+.about-hero .button--ghost:hover {
+  border-color: var(--hero-accent);
+  color: var(--hero-accent);
+}
+
+.about-hero__socials {
+  margin-top: 1.5rem;
+}
+
+.about-hero .social-links a {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--hero-border);
+  color: var(--hero-muted);
+}
+
+.about-hero .social-links a:hover {
+  color: var(--hero-accent);
+  border-color: var(--hero-accent);
+}
+
+/* ---------------------------------------------------------------------------
+   Facts row — pulled up over the header's bottom edge
+   --------------------------------------------------------------------------- */
+
+.about-facts {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 0.75rem;
+  margin: calc(-1 * clamp(2rem, 6vw, 4rem) - 1.5rem) 0 3rem;
+  padding: 0;
+  list-style: none;
+}
+
+.about-facts__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-lg);
+  transition:
+    transform var(--speed) var(--ease),
+    border-color var(--speed) var(--ease);
+}
+
+.about-facts__item:hover {
+  transform: translateY(-3px);
+  border-color: var(--spotlight-2);
+}
+
+.about-facts__label {
+  color: var(--spotlight-text);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.about-facts__value {
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.about-facts__note {
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------------------
+   Body
+   --------------------------------------------------------------------------- */
+
+/* Section headings are numbered with a CSS counter, so reordering the
+   markdown keeps the numbers right. */
+.prose--about {
+  counter-reset: about-section;
+}
+
+.prose--about h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  counter-increment: about-section;
+}
+
+.prose--about h2::before {
+  content: counter(about-section, decimal-leading-zero);
+  color: var(--spotlight-text);
+  font-family: var(--font-mono);
+  font-size: 0.6em;
+  font-weight: 500;
+}
+
 .prose--about h2:first-of-type {
   margin-top: 0;
+}
+
+.prose--about ul:not([class]) > li::marker {
+  color: var(--spotlight-text);
+}
+
+/* Online-judge profiles, as a row of pills. */
+.prose--about .about-profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prose--about .about-profiles li {
+  margin: 0;
+}
+
+.prose--about .about-profiles a {
+  display: inline-block;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    transform var(--speed) var(--ease),
+    border-color var(--speed) var(--ease),
+    color var(--speed) var(--ease);
+}
+
+.prose--about .about-profiles a:hover {
+  transform: translateY(-2px);
+  border-color: var(--spotlight-2);
+  color: var(--spotlight-text);
+}
+
+/* Contests, as a compact list with the year in a badge. */
+.prose--about .about-contests {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prose--about .about-contests li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.prose--about .about-contests span {
+  flex: none;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--spotlight-soft);
+  color: var(--spotlight-text);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 700;
 }

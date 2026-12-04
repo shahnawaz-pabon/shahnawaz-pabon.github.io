@@ -1,27 +1,103 @@
 import React from "react";
-import { graphql } from "gatsby";
+import { graphql, Link } from "gatsby";
 
+import Icon from "../components/Icon";
 import Seo from "../components/Seo";
+import SocialLinks from "../components/SocialLinks";
 import config from "../data/config";
+import experience from "../data/experience";
 import "../styles/prose.css";
 import "../styles/about.css";
 
 /**
- * The standalone About page, rendered from `content/about.md`.
+ * The standalone About page: a header built from site data, then the narrative
+ * from `content/about.md`.
  *
- * The Lottie animation was dropped here: the page is text-heavy, and the
- * animation pushed the actual content below the fold.
+ * The facts row reads `src/data/experience.js`, so the About page, the home
+ * page and /experience/ can never disagree about the current job or degree.
+ *
+ * There is still no Lottie here: the page is text-heavy, and a player pushed
+ * the actual content below the fold. The monogram's ring is plain CSS.
  */
 export default function About({ data }) {
   const page = data.markdownRemark;
+  const job = experience.work.find((entry) => entry.current);
+  const study = experience.education.find((entry) => entry.current);
+
+  const initials = config.author
+    .split(" ")
+    .map((word) => word[0])
+    .join("");
+
+  const facts = [
+    job && { label: "Now", value: job.company, note: job.role },
+    study && {
+      label: "Studying",
+      value: study.qualification,
+      note: study.institution,
+    },
+    {
+      label: "Experience",
+      value: "6 years in industry",
+      note: "+ security research since 2024",
+    },
+    {
+      label: "Based in",
+      value: "Hesse, Germany",
+      note: "Darmstadt · Frankfurt",
+    },
+  ].filter(Boolean);
 
   return (
-    <div className="container container--narrow">
-      <article className="prose prose--about">
-        <h1 className="about__title">{page.frontmatter.title}</h1>
-        <div dangerouslySetInnerHTML={{ __html: page.html }} />
-      </article>
-    </div>
+    <>
+      <header className="about-hero">
+        <div className="about-hero__inner">
+          <div className="about-hero__avatar" aria-hidden="true">
+            <span>{initials}</span>
+          </div>
+
+          <div>
+            <p className="about-hero__eyebrow">{page.frontmatter.title}</p>
+            <h1 className="about-hero__name">{config.author}</h1>
+            <p className="about-hero__role">{config.authorRole}</p>
+            {page.frontmatter.lead && (
+              <p className="about-hero__lead">{page.frontmatter.lead}</p>
+            )}
+
+            <div className="about-hero__actions">
+              <Link className="button button--primary" to="/experience/">
+                See my experience
+                <Icon name="arrow-right" />
+              </Link>
+              <Link className="button button--ghost" to="/contact/">
+                Get in touch
+              </Link>
+            </div>
+
+            <div className="about-hero__socials">
+              <SocialLinks socials={config.socials} />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div className="container container--narrow">
+        <ul className="about-facts" aria-label="At a glance">
+          {facts.map((fact) => (
+            <li className="about-facts__item" key={fact.label}>
+              <span className="about-facts__label">{fact.label}</span>
+              <span className="about-facts__value">{fact.value}</span>
+              <span className="about-facts__note">{fact.note}</span>
+            </li>
+          ))}
+        </ul>
+
+        <article
+          className="prose prose--about"
+          dangerouslySetInnerHTML={{ __html: page.html }}
+        />
+      </div>
+    </>
   );
 }
 
@@ -45,6 +121,7 @@ export const query = graphql`
       }
       frontmatter {
         title
+        lead
       }
     }
   }
