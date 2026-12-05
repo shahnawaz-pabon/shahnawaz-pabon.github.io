@@ -185,63 +185,6 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Stats strip
-   --------------------------------------------------------------------------- */
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  /* The 1px gap shows this colour through, drawing hairlines between cells. */
-  background: var(--border);
-  list-style: none;
-}
-
-@media (min-width: 760px) {
-  .stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.stats__item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding: 1.25rem 1.4rem;
-  background: var(--surface);
-}
-
-.stats__value {
-  font-size: var(--step-4);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  /* Gradient numerals, falling back to the readable spotlight colour. */
-  color: var(--spotlight-text);
-  background: var(--spotlight-text-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.stats__value small {
-  margin-left: 0.2rem;
-  font-size: 0.45em;
-  font-weight: 500;
-  letter-spacing: 0;
-}
-
-.stats__label {
-  color: var(--text-muted);
-  font-size: var(--step--1);
-}
-
-/* ---------------------------------------------------------------------------
    Latest post
    --------------------------------------------------------------------------- */
 
@@ -313,4 +256,10 @@
 
 .featured-card:hover .featured-card__cta {
   text-decoration: underline;
+}
+
+/* The stack band follows the hero directly; the hero's bottom border already
+   separates them, so drop the band's own top border to avoid a double line. */
+.hero + .stack {
+  border-top: 0;
 }

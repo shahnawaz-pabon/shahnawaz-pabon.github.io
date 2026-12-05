@@ -2,7 +2,6 @@ import React from "react";
 import { graphql, Link } from "gatsby";
 
 import Seo, { personJsonLd } from "../components/Seo";
-import ExperiencePreview from "../components/ExperiencePreview";
 import Icon from "../components/Icon";
 import LottieAnimation from "../components/LottieAnimation";
 import PostListing from "../components/PostListing";
@@ -10,7 +9,7 @@ import SocialLinks from "../components/SocialLinks";
 import StackShowcase from "../components/StackShowcase";
 import Typewriter from "../components/Typewriter";
 import config from "../data/config";
-import experience, { totals } from "../data/experience";
+import experience from "../data/experience";
 import stack from "../data/stack";
 import toPostCard from "../utilities/post";
 import editorAnimation from "../../static/assets/lottie/code-editor.json";
@@ -19,26 +18,6 @@ import "./index.css";
 /* The hero's animation only shows beside the text; below this width CSS hides
    it, and the player is not even downloaded. */
 const HERO_VISUAL_MEDIA = "(min-width: 900px)";
-
-/* Every technology named in stack.js, counted once. */
-const TECH_COUNT = new Set(stack.flatMap((group) => group.items)).size;
-
-/* Headline numbers under the hero. Each is backed by experience.js, stack.js
-   or about.md; update them together. */
-const STATS = [
-  {
-    value: totals.years,
-    unit: "yrs",
-    label: `of experience in total (${totals.inGermany} in Germany)`,
-  },
-  { value: "4", unit: "", label: "teams across two countries" },
-  {
-    value: String(TECH_COUNT),
-    unit: "",
-    label: "technologies used in production and research",
-  },
-  { value: "1,000+", unit: "", label: "algorithm problems solved" },
-];
 
 export default function Home({ data }) {
   const posts = data.allMarkdownRemark.nodes.map(toPostCard);
@@ -109,25 +88,9 @@ export default function Home({ data }) {
         </div>
       </section>
 
-      <div className="container">
-        <ul className="stats reveal" aria-label="At a glance">
-          {STATS.map((stat) => (
-            <li className="stats__item" key={stat.label}>
-              <span className="stats__value">
-                {stat.value}
-                {stat.unit && <small>{stat.unit}</small>}
-              </span>
-              <span className="stats__label">{stat.label}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
       <StackShowcase groups={stack} />
 
       <div className="container">
-        <ExperiencePreview work={experience.work} />
-
         {latest && (
           <section
             aria-labelledby="featured-heading"
