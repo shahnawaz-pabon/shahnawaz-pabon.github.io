@@ -93,6 +93,7 @@ const experience = {
     {
       role: "Senior Software Engineer",
       company: "Ethics Advance Technology Limited",
+      companyUrl: "https://www.eatlbd.com/",
       location: "Dhaka, Bangladesh",
       period: "Apr 2022 – Mar 2024",
       summary:
@@ -120,6 +121,7 @@ const experience = {
     {
       role: "Senior Software Engineer",
       company: "Maya",
+      companyUrl: "https://en.wikipedia.org/wiki/Mayalogy",
       location: "Dhaka, Bangladesh",
       period: "Apr 2021 – Mar 2022",
       summary:
@@ -145,6 +147,7 @@ const experience = {
     {
       role: "Full-Stack Software Engineer",
       company: "Byte Trek Limited",
+      companyUrl: "https://www.bytetrek.com/",
       location: "Dhaka, Bangladesh",
       period: "Mar 2018 – Mar 2021",
       summary:
