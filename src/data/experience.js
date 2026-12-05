@@ -14,7 +14,6 @@
  *   role         (required) job title — the heading
  *   company      (required) employer — shown in the accent colour
  *   companyUrl   (optional) link on the company name
- *   companyNote  (optional) one quiet line under the company, e.g. a ranking
  *   location     (optional) shown quietly next to the company
  *   period       (required) e.g. "Mar 2022 – Present"
  *   current      (optional) true for the job you are in now; marks its dot
@@ -22,6 +21,7 @@
  *   highlights   (optional) array of bullet points; lead with the outcome
  *   projects     (optional) array of { name, points } for roles that span
  *                several distinct projects; rendered as sub-sections
+ *   also         (optional) one small line for lesser work, after the projects
  *   stack        (optional) array of short tags, rendered as chips
  *
  * An education entry:
@@ -39,7 +39,7 @@
  * only page components import it, so nothing requires it at build time.
  */
 /**
- * Total experience, shown on the home page, About and /experience/.
+ * Total experience, shown on About, /experience/ and the site description.
  * Full-time Mar 2018 – Mar 2024 (6 years) plus TU Darmstadt since Sep 2024.
  * Update `years` and `inGermany` as time passes.
  */
@@ -54,26 +54,11 @@ const experience = {
       role: "Student Assistant",
       company: "System Security Lab, TU Darmstadt",
       companyUrl: "https://www.informatik.tu-darmstadt.de/systemsecurity/",
-      companyNote:
-        "TU Darmstadt Computer Science: #73 worldwide, #5 in Germany (THE World University Rankings 2025)",
       location: "Darmstadt, Germany · Hybrid",
       period: "Sep 2024 – Present",
       current: true,
-      summary:
-        "Security research and platform engineering across EU-funded projects — from attacking Kubernetes and IoT testbeds to building the platforms and dashboards around the lab's security work.",
+      summary: "Security research on EU-funded edge-cloud and IoT projects.",
       projects: [
-        {
-          name: "Hack the Silicon — security challenge platform",
-          points: [
-            "Built the Hack the Silicon site, which hosts the lab's security challenges.",
-          ],
-        },
-        {
-          name: "AI bug statistics dashboards",
-          points: [
-            "Built dashboards, together with their backend, that show statistics of the bugs found in different AI models.",
-          ],
-        },
         {
           name: "ACES — EU-funded secure edge-cloud infrastructure",
           points: [
@@ -93,6 +78,7 @@ const experience = {
           ],
         },
       ],
+      also: "Also built the Hack the Silicon security-challenge site, dashboards and backend for bug statistics across AI models, etc.",
       stack: [
         "Kubernetes",
         "Penetration testing",

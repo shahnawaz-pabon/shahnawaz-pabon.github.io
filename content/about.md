@@ -8,7 +8,7 @@ lead: "I have spent 8+ years building software — 2+ of them in Germany — fro
 
 I'm **Shahnawaz Hossan**, a software engineer and security researcher based in Germany, with **8+ years of experience in total (2+ in Germany)**.
 
-I work as a student assistant at the **System Security Lab at TU Darmstadt** — a university ranked **#73 worldwide and #5 in Germany for Computer Science** (Times Higher Education World University Rankings 2025). There I built the **Hack the Silicon** site, which hosts security challenges, and dashboards with their backend that show statistics of bugs found in different AI models. I also work on EU-funded research, attacking Kubernetes and IoT testbeds so that ML-based threat detection learns from real attacks.
+I work as a student assistant at the **System Security Lab at TU Darmstadt**. There I built the **Hack the Silicon** site, which hosts security challenges, and dashboards with their backend that show statistics of bugs found in different AI models. I also work on EU-funded research, attacking Kubernetes and IoT testbeds so that ML-based threat detection learns from real attacks.
 
 Alongside that, I'm studying for an **M.Sc. in High Integrity Systems at Frankfurt University of Applied Sciences**, with coursework in cloud computing, data analysis, data mining, learning from data and machine learning.
 

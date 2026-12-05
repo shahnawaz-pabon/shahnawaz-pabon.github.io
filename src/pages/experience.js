@@ -18,10 +18,10 @@ function TimelineEntry({
   subtitle,
   subtitleUrl,
   meta,
-  badge,
   note,
   points,
   groups,
+  also,
   chips,
   current = false,
 }) {
@@ -47,8 +47,6 @@ function TimelineEntry({
         </p>
       )}
 
-      {badge && <p className="timeline__badge">{badge}</p>}
-
       {note && <p className="timeline__note">{note}</p>}
 
       {points?.length > 0 && (
@@ -69,6 +67,8 @@ function TimelineEntry({
           </ul>
         </div>
       ))}
+
+      {also && <p className="timeline__also">{also}</p>}
 
       {chips?.length > 0 && (
         <ul className="timeline__chips">
@@ -115,10 +115,10 @@ export default function Experience() {
                 subtitle={entry.company}
                 subtitleUrl={entry.companyUrl}
                 meta={entry.location}
-                badge={entry.companyNote}
                 note={entry.summary}
                 points={entry.highlights}
                 groups={entry.projects}
+                also={entry.also}
                 chips={entry.stack}
                 current={entry.current}
               />
