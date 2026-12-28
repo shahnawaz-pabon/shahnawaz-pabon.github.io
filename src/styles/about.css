@@ -1,6 +1,6 @@
 /*
- * The About page. The header shares the home hero's palette — dark in both
- * themes — so the two pages read as one site; the body uses the page tokens.
+ * The About page. The header uses the home hero's still, theme-aware wash, so
+ * the two pages read as one site; the body uses the page tokens.
  */
 
 /* ---------------------------------------------------------------------------
@@ -8,31 +8,14 @@
    --------------------------------------------------------------------------- */
 
 .about-hero {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(3rem, 8vw, 5rem) 0;
-  background: var(--hero-bg);
-  color: var(--hero-text);
-  isolation: isolate;
-}
-
-.about-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+  padding: clamp(3rem, 8vw, 5rem) 0 clamp(4.5rem, 10vw, 6.5rem);
+  border-bottom: 1px solid var(--border);
   background:
-    radial-gradient(
-      ellipse 50% 70% at 10% 20%,
-      var(--hero-aurora-1),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 45% 60% at 90% 90%,
-      var(--hero-aurora-2),
-      transparent 70%
-    );
-  opacity: 0.7;
+    radial-gradient(60% 70% at 12% 8%, var(--home-wash-1), transparent 70%),
+    radial-gradient(50% 60% at 92% 28%, var(--home-wash-2), transparent 70%),
+    radial-gradient(55% 60% at 55% 105%, var(--home-wash-3), transparent 70%),
+    var(--home-hero-bg);
+  color: var(--text);
 }
 
 .about-hero__inner {
@@ -76,7 +59,7 @@
     var(--spotlight-3),
     var(--spotlight-1)
   );
-  box-shadow: 0 0 60px -10px rgba(129, 140, 248, 0.7);
+  box-shadow: var(--shadow-lg);
   animation: about-ring-spin 8s linear infinite;
 }
 
@@ -92,16 +75,16 @@
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: var(--hero-bg);
+  background: var(--home-hero-bg);
   font-size: clamp(2.25rem, 6vw, 3rem);
   font-weight: 700;
   letter-spacing: -0.03em;
-  color: var(--hero-text);
+  color: var(--text);
 }
 
 .about-hero__eyebrow {
   margin: 0;
-  color: var(--hero-accent);
+  color: var(--spotlight-text);
   font-size: var(--step--1);
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -113,8 +96,8 @@
   font-size: var(--step-5);
   line-height: 1.05;
   letter-spacing: -0.03em;
-  color: var(--hero-text);
-  background: var(--spotlight-gradient);
+  color: var(--text);
+  background: var(--spotlight-text-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -122,7 +105,7 @@
 
 .about-hero__role {
   margin: 0.6rem 0 0;
-  color: var(--hero-text);
+  color: var(--text);
   font-size: var(--step-2);
   font-weight: 500;
 }
@@ -130,7 +113,7 @@
 .about-hero__lead {
   max-width: 55ch;
   margin: 1rem 0 0;
-  color: var(--hero-muted);
+  color: var(--text-muted);
   font-size: var(--step-1);
   line-height: 1.6;
 }
@@ -142,38 +125,8 @@
   margin-top: 1.75rem;
 }
 
-.about-hero .button--primary,
-.about-hero .button--primary:hover {
-  background: var(--spotlight-gradient);
-  border-color: transparent;
-  color: var(--spotlight-contrast);
-  font-weight: 700;
-}
-
-.about-hero .button--ghost {
-  background: transparent;
-  border-color: var(--hero-border);
-  color: var(--hero-text);
-}
-
-.about-hero .button--ghost:hover {
-  border-color: var(--hero-accent);
-  color: var(--hero-accent);
-}
-
 .about-hero__socials {
   margin-top: 1.5rem;
-}
-
-.about-hero .social-links a {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: var(--hero-border);
-  color: var(--hero-muted);
-}
-
-.about-hero .social-links a:hover {
-  color: var(--hero-accent);
-  border-color: var(--hero-accent);
 }
 
 /* ---------------------------------------------------------------------------
