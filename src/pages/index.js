@@ -1,25 +1,21 @@
 import React from "react";
 import { graphql, Link } from "gatsby";
 
+import AyahWindow from "../components/AyahWindow";
 import Seo, { personJsonLd } from "../components/Seo";
 import Icon from "../components/Icon";
-import LottieAnimation from "../components/LottieAnimation";
 import PostListing from "../components/PostListing";
 import SocialLinks from "../components/SocialLinks";
 import StackShowcase from "../components/StackShowcase";
 import Typewriter from "../components/Typewriter";
+import ayahs from "../data/ayahs";
 import config from "../data/config";
 import experience from "../data/experience";
 import projects from "../data/projects";
 import stack from "../data/stack";
 import toPostCard from "../utilities/post";
 import stackCloud from "../utilities/stackCloud";
-import editorAnimation from "../../static/assets/lottie/code-editor.json";
 import "./index.css";
-
-/* The hero's animation only shows beside the text; below this width CSS hides
-   it, and the player is not even downloaded. */
-const HERO_VISUAL_MEDIA = "(min-width: 900px)";
 
 const STACK_WORDS = stackCloud(stack, experience.work, projects);
 
@@ -84,10 +80,7 @@ export default function Home({ data }) {
           </div>
 
           <div className="hero__visual">
-            <LottieAnimation
-              animationData={editorAnimation}
-              media={HERO_VISUAL_MEDIA}
-            />
+            <AyahWindow ayahs={ayahs} />
           </div>
         </div>
       </section>
