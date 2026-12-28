@@ -80,7 +80,7 @@ const config = {
     "Turning AI bug data into dashboards",
     "Backends that push millions of notifications",
     "GIS platforms for national education data",
-    "Studying High Integrity Systems in Frankfurt",
+    "Studying at Frankfurt University of Applied Sciences",
   ],
 
   /**

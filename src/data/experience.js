@@ -181,8 +181,12 @@ const experience = {
       period: "In progress",
       current: true,
       detail:
-        "Coursework across cloud computing, data analysis, data mining, learning from data and machine learning.",
+        "Coursework across safety critical systems, advanced IT security, IoT, human machine interface, cloud computing, data analysis, data mining, learning from data and machine learning.",
       focus: [
+        "Safety Critical Systems",
+        "Advanced IT Security",
+        "IoT",
+        "Human Machine Interface",
         "Cloud Computing",
         "Data Analysis",
         "Data Mining",
