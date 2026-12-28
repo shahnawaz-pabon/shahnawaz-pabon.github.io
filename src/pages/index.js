@@ -10,14 +10,18 @@ import StackShowcase from "../components/StackShowcase";
 import Typewriter from "../components/Typewriter";
 import config from "../data/config";
 import experience from "../data/experience";
+import projects from "../data/projects";
 import stack from "../data/stack";
 import toPostCard from "../utilities/post";
+import stackCloud from "../utilities/stackCloud";
 import editorAnimation from "../../static/assets/lottie/code-editor.json";
 import "./index.css";
 
 /* The hero's animation only shows beside the text; below this width CSS hides
    it, and the player is not even downloaded. */
 const HERO_VISUAL_MEDIA = "(min-width: 900px)";
+
+const STACK_WORDS = stackCloud(stack, experience.work, projects);
 
 export default function Home({ data }) {
   const posts = data.allMarkdownRemark.nodes.map(toPostCard);
@@ -88,7 +92,7 @@ export default function Home({ data }) {
         </div>
       </section>
 
-      <StackShowcase groups={stack} />
+      <StackShowcase words={STACK_WORDS} groups={stack} />
 
       <div className="container">
         {latest && (
