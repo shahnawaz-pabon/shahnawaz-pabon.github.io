@@ -1,10 +1,10 @@
 /**
- * Technologies used in production or research, grouped by domain — rendered
+ * Technologies used at work, in research, in studies or in side projects,
+ * grouped by domain — rendered
  * as the "Stack" section on the home page.
  *
- * Every item here is backed by a role in `experience.js` or a project in
- * `projects.js`; keep them in step so the home page never claims something the
- * CV does not support.
+ * Items are backed by a role in `experience.js`, a project in `projects.js`, or
+ * the owner's own word (the data science libraries). Never add one on a guess.
  */
 const stack = [
   {
@@ -73,6 +73,22 @@ const stack = [
       "Rasa",
       "Dialogflow",
       "Text summarisation",
+    ],
+  },
+  {
+    title: "Data Science",
+    blurb: "Libraries for data, models and charts.",
+    items: [
+      "Python",
+      "scikit-learn",
+      "PyTorch",
+      "TensorFlow",
+      "pandas",
+      "NumPy",
+      "spaCy",
+      "Streamlit",
+      "Seaborn",
+      "Matplotlib",
     ],
   },
 ];

@@ -22,12 +22,12 @@ export default function StackShowcase({ words, groups }) {
           <div>
             <p className="stack__eyebrow">Tech stack</p>
             <h2 className="stack__title" id="stack-heading">
-              {words.length} technologies, shipped in production and research
+              {words.length} technologies I build and experiment with
             </h2>
             <p className="stack__lede">
               From Spring Boot and FastAPI backends to geospatial platforms,
-              mobile apps and Kubernetes security — the tools I have actually
-              delivered with.
+              mobile apps, Kubernetes security and machine learning — used
+              across jobs, research, studies and side projects.
             </p>
           </div>
           <StackLayers />
