@@ -1,0 +1,111 @@
+.post-nav {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 640px) {
+  .post-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.post-nav__card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(80% 120% at 0% 0%, var(--home-wash-1), transparent 70%),
+    var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--speed) var(--ease),
+    border-color var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease);
+}
+
+/* The newer post mirrors the older one, so the two point away from each
+   other. */
+.post-nav__card--next {
+  flex-direction: row-reverse;
+  background:
+    radial-gradient(80% 120% at 100% 0%, var(--home-wash-2), transparent 70%),
+    var(--surface);
+  text-align: right;
+}
+
+.post-nav__card:hover {
+  transform: translateY(var(--card-hover-lift));
+  border-color: var(--accent);
+  color: var(--text);
+  box-shadow: var(--glow);
+}
+
+.post-nav__media {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  color: var(--spotlight-text);
+  font-size: 1.5rem;
+}
+
+.post-nav__img {
+  object-fit: contain;
+}
+
+.post-nav__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.post-nav__label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.post-nav__card--next .post-nav__label {
+  justify-content: flex-end;
+}
+
+.post-nav__arrow {
+  transition: transform var(--speed) var(--ease);
+}
+
+.post-nav__card--previous .post-nav__arrow {
+  transform: rotate(180deg);
+}
+
+.post-nav__card--previous:hover .post-nav__arrow {
+  transform: translateX(-4px) rotate(180deg);
+}
+
+.post-nav__card--next:hover .post-nav__arrow {
+  transform: translateX(4px);
+}
+
+.post-nav__title {
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.post-nav__date {
+  color: var(--text-faint);
+  font-size: var(--step--1);
+}

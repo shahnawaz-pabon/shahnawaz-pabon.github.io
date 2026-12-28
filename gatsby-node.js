@@ -190,11 +190,16 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
     });
   };
 
-  result.data.posts.nodes.forEach((node) => {
+  result.data.posts.nodes.forEach((node, index, nodes) => {
     createPage({
       path: node.fields.slug,
       component: postTemplate,
-      context: { slug: node.fields.slug },
+      // Newest first, so the older neighbour comes after this post.
+      context: {
+        slug: node.fields.slug,
+        previousSlug: nodes[index + 1]?.fields.slug ?? null,
+        nextSlug: nodes[index - 1]?.fields.slug ?? null,
+      },
     });
 
     collect(tags, node.frontmatter.tags);
