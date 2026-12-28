@@ -25,11 +25,10 @@ const config = {
   author: "Shahnawaz Hossan",
   /**
    * The one-line professional identity: used in the hero, footer, page titles
-   * and JSON-LD `jobTitle`. It names both halves of the work — years of
-   * building software, and the security research of the current role —
-   * without narrowing either to one stack.
+   * and JSON-LD `jobTitle`. Kept broad on purpose, so it does not narrow the
+   * work to one stack; the current role itself lives in `experience.js`.
    */
-  authorRole: "Software Engineer & Security Researcher",
+  authorRole: "Software & AI Engineer",
   /*
    * Deliberately no `email` here. It used to be in this file, printed on
    * /contact/ and emitted in the home page's JSON-LD, which put it in front of
