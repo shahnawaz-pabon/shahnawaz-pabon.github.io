@@ -3,19 +3,22 @@ import React from "react";
 import Seo from "../components/Seo";
 import config from "../data/config";
 import experience, { totals } from "../data/experience";
+import commitHash from "../utilities/commitHash";
 import "../styles/experience.css";
 
 /**
- * One row of the timeline. Work and education entries have different fields but
+ * One entry of the log. Work and education entries have different fields but
  * the same shape on screen, so both map onto this.
  *
  * `points` and `chips` only render when non-empty, which is how the same
  * component serves a role with three bullet points and a degree with none.
  */
-function TimelineEntry({
+function LogEntry({
+  branch,
   period,
   title,
   subtitle,
+  subtitleLabel,
   subtitleUrl,
   meta,
   note,
@@ -26,31 +29,50 @@ function TimelineEntry({
   current = false,
 }) {
   return (
-    <li className={`timeline__item reveal${current ? " is-current" : ""}`}>
-      <p className="timeline__period">{period}</p>
+    <li className={`log__entry reveal${current ? " is-current" : ""}`}>
+      <p className="log__commit">
+        <span aria-hidden="true">
+          commit {commitHash(title, subtitle, period)}
+        </span>
+        {current && (
+          <span className="log__ref">
+            <span aria-hidden="true">HEAD → {branch}</span>
+            <span className="visually-hidden">Current</span>
+          </span>
+        )}
+      </p>
 
-      <h3 className="timeline__title">
-        {title}
-        {current && <span className="timeline__now">Now</span>}
-      </h3>
+      <h3 className="log__title">{title}</h3>
 
-      {(subtitle || meta) && (
-        <p className="timeline__subtitle">
-          {subtitleUrl ? (
-            <a href={subtitleUrl} target="_blank" rel="noopener noreferrer">
-              {subtitle}
-            </a>
-          ) : (
-            subtitle
-          )}
-          {meta && <span className="timeline__meta">{meta}</span>}
-        </p>
-      )}
+      <dl className="log__fields">
+        <div>
+          <dt>{subtitleLabel}:</dt>
+          <dd>
+            {subtitleUrl ? (
+              <a href={subtitleUrl} target="_blank" rel="noopener noreferrer">
+                {subtitle}
+              </a>
+            ) : (
+              subtitle
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt>Date:</dt>
+          <dd>{period}</dd>
+        </div>
+        {meta && (
+          <div>
+            <dt>Location:</dt>
+            <dd>{meta}</dd>
+          </div>
+        )}
+      </dl>
 
-      {note && <p className="timeline__note">{note}</p>}
+      {note && <p className="log__note">{note}</p>}
 
       {points?.length > 0 && (
-        <ul className="timeline__points">
+        <ul className="log__points">
           {points.map((point) => (
             <li key={point}>{point}</li>
           ))}
@@ -58,9 +80,9 @@ function TimelineEntry({
       )}
 
       {groups?.map((group) => (
-        <div className="timeline__group" key={group.name}>
-          <h4 className="timeline__group-title">{group.name}</h4>
-          <ul className="timeline__points">
+        <div className="log__group" key={group.name}>
+          <h4 className="log__group-title">{group.name}</h4>
+          <ul className="log__points">
             {group.points.map((point) => (
               <li key={point}>{point}</li>
             ))}
@@ -68,10 +90,10 @@ function TimelineEntry({
         </div>
       ))}
 
-      {also && <p className="timeline__also">{also}</p>}
+      {also && <p className="log__also">{also}</p>}
 
       {chips?.length > 0 && (
-        <ul className="timeline__chips">
+        <ul className="log__chips">
           {chips.map((chip) => (
             <li className="chip" key={chip}>
               {chip}
@@ -84,7 +106,7 @@ function TimelineEntry({
 }
 
 /**
- * Work history and education.
+ * Work history and education, laid out like the output of `git log --graph`.
  *
  * Content lives in `src/data/experience.js`; this file only decides how it is
  * laid out, so adding a job or a degree never means touching JSX.
@@ -105,13 +127,18 @@ export default function Experience() {
 
       {work?.length > 0 && (
         <>
-          <h2 className="experience__heading">Work</h2>
-          <ol className="timeline">
+          <h2 className="experience__heading">
+            <span aria-hidden="true">$ git log --graph </span>
+            Work
+          </h2>
+          <ol className="log">
             {work.map((entry) => (
-              <TimelineEntry
+              <LogEntry
                 key={`${entry.role}-${entry.company}`}
                 period={entry.period}
                 title={entry.role}
+                branch="work"
+                subtitleLabel="Company"
                 subtitle={entry.company}
                 subtitleUrl={entry.companyUrl}
                 meta={entry.location}
@@ -129,13 +156,18 @@ export default function Experience() {
 
       {education?.length > 0 && (
         <>
-          <h2 className="experience__heading">Education</h2>
-          <ol className="timeline">
+          <h2 className="experience__heading">
+            <span aria-hidden="true">$ git log --graph </span>
+            Education
+          </h2>
+          <ol className="log">
             {education.map((entry) => (
-              <TimelineEntry
+              <LogEntry
                 key={entry.qualification}
                 period={entry.period}
                 title={entry.qualification}
+                branch="education"
+                subtitleLabel="School"
                 subtitle={entry.institution}
                 subtitleUrl={entry.institutionUrl}
                 meta={entry.location}
