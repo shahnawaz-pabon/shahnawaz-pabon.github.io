@@ -4,7 +4,7 @@ import Icon from "../Icon";
 import "./social-links.css";
 
 /** Maps the `icon` names in src/data/config.js to icons in the local set. */
-const ICON_NAMES = {
+export const ICON_NAMES = {
   github: "github",
   linkedin: "linkedin",
   stackoverflow: "stack-overflow",
@@ -12,11 +12,11 @@ const ICON_NAMES = {
 };
 
 /**
- * Used in the footer and on the contact page. `rel="me"` marks these as
+ * Used in the footer, the hero, the About page and the mobile menu. `rel="me"` marks these as
  * profiles belonging to the same person, which is what IndieAuth and several
  * search engines read.
  */
-export default function SocialLinks({ socials, withLabels = false }) {
+export default function SocialLinks({ socials }) {
   return (
     <ul className="social-links">
       {socials.map((social) => (
@@ -28,11 +28,7 @@ export default function SocialLinks({ socials, withLabels = false }) {
             title={social.name}
           >
             <Icon name={ICON_NAMES[social.icon] || "github"} />
-            {withLabels ? (
-              <span className="social-links__label">{social.name}</span>
-            ) : (
-              <span className="visually-hidden">{social.name}</span>
-            )}
+            <span className="visually-hidden">{social.name}</span>
           </a>
         </li>
       ))}

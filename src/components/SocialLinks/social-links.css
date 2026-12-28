@@ -32,16 +32,3 @@
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
 }
-
-.social-links__label {
-  font-size: var(--step--1);
-}
-
-/* With labels the link is a pill rather than a circle. */
-.social-links a:has(.social-links__label) {
-  width: auto;
-  height: auto;
-  padding: 0.6rem 1rem;
-  border-radius: 999px;
-  justify-content: flex-start;
-}

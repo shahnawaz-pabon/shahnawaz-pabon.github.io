@@ -1,0 +1,12 @@
+/* Sized up front, so nothing moves when the player arrives. */
+.paper-plane {
+  flex: none;
+  width: 340px;
+  height: 240px;
+}
+
+@media (max-width: 759px) {
+  .paper-plane {
+    display: none;
+  }
+}

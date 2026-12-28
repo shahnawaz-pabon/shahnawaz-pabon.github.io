@@ -1,63 +1,130 @@
-.contact__header {
-  margin-bottom: 2.5rem;
-  text-align: center;
+/* The header uses the same still, theme-aware wash as Home and About. */
+.contact-hero {
+  padding: clamp(3rem, 7vw, 4.5rem) 0;
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(60% 70% at 12% 8%, var(--home-wash-1), transparent 70%),
+    radial-gradient(50% 60% at 92% 28%, var(--home-wash-2), transparent 70%),
+    radial-gradient(55% 60% at 55% 105%, var(--home-wash-3), transparent 70%),
+    var(--home-hero-bg);
 }
 
-.contact__animation {
-  width: 140px;
-  height: 140px;
-  margin: 0 auto 0.5rem;
+.contact-hero__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
 }
 
-.contact__header h1 {
+.contact-hero__eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--spotlight-text);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.contact-hero__title {
   margin: 0;
+  color: var(--text);
+  background: var(--spotlight-text-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: clamp(2.25rem, 6vw, 3.25rem);
+  /* `background-clip` would cut the tail of the "g" at a tighter height. */
+  line-height: 1.25;
 }
 
-.contact__lede {
-  max-width: 46ch;
-  margin: 0.75rem auto 0;
+.contact-hero__lede {
+  max-width: 50ch;
+  margin: 0.75rem 0 1.75rem;
   color: var(--text-muted);
+  font-size: var(--step-1);
 }
 
 /* ---------------------------------------------------------------------------
    Profiles
    ---------------------------------------------------------------------------
-   There is no email block here any more — see the note in src/data/config.js.
-   The profiles are the whole of the page's call to action, so they sit a little
-   larger and more spaced than they do in the footer. */
+   There is no email block here — see the note in src/data/config.js. */
 
-.contact__socials {
-  margin-top: 0.5rem;
+.contact__heading {
+  margin: 0 0 1.25rem;
+  font-size: var(--step-2);
 }
 
-.contact__socials h2 {
-  margin-top: 0;
-  color: var(--text-faint);
-  font-size: 0.75rem;
+.contact__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--speed) var(--ease),
+    border-color var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease);
+}
+
+.contact-card:hover {
+  transform: translateY(var(--card-hover-lift));
+  border-color: var(--accent);
+  color: var(--text);
+  box-shadow: var(--glow);
+}
+
+.contact-card__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 12px;
+  background: var(--spotlight-soft);
+  color: var(--spotlight-text);
+  font-size: 1.35rem;
+}
+
+.contact-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.contact-card__name {
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-align: center;
-  text-transform: uppercase;
 }
 
-.contact__socials .social-links {
-  justify-content: center;
-  gap: 0.6rem;
+.contact-card__note {
+  color: var(--text-muted);
+  font-size: var(--step--1);
 }
 
-.contact__socials .social-links a {
-  padding: 0.75rem 1.25rem;
-  font-size: var(--step-0);
+.contact-card__arrow {
+  flex: none;
+  color: var(--text-faint);
+  font-size: 0.875rem;
 }
 
-/* Stack the labelled pills on narrow screens so none is clipped. */
-@media (max-width: 520px) {
-  .contact__socials .social-links {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .contact__socials .social-links a {
-    justify-content: center;
-  }
+.contact-card:hover .contact-card__arrow {
+  color: var(--accent);
 }
