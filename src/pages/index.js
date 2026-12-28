@@ -151,7 +151,7 @@ export const pageQuery = graphql`
   query HomePage {
     allMarkdownRemark(
       limit: 7
-      sort: { frontmatter: { date: DESC } }
+      sort: [{ frontmatter: { date: DESC } }, { fields: { slug: DESC } }]
       filter: { frontmatter: { template: { eq: "post" } } }
     ) {
       nodes {

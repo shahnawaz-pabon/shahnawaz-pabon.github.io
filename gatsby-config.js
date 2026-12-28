@@ -114,7 +114,7 @@ module.exports = {
               {
                 allMarkdownRemark(
                   filter: { frontmatter: { template: { eq: "post" } } }
-                  sort: { frontmatter: { date: DESC } }
+                  sort: [{ frontmatter: { date: DESC } }, { fields: { slug: DESC } }]
                 ) {
                   nodes {
                     excerpt

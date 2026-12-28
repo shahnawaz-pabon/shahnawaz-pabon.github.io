@@ -50,7 +50,7 @@ export const Head = () => (
 export const pageQuery = graphql`
   query PostsPage {
     allMarkdownRemark(
-      sort: { frontmatter: { date: DESC } }
+      sort: [{ frontmatter: { date: DESC } }, { fields: { slug: DESC } }]
       filter: { frontmatter: { template: { eq: "post" } } }
     ) {
       nodes {

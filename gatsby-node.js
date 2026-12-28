@@ -139,7 +139,7 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
     {
       posts: allMarkdownRemark(
         filter: { frontmatter: { template: { eq: "post" } } }
-        sort: { frontmatter: { date: DESC } }
+        sort: [{ frontmatter: { date: DESC } }, { fields: { slug: DESC } }]
       ) {
         nodes {
           fields {
