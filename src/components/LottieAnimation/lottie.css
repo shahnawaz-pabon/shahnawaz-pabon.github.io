@@ -3,3 +3,21 @@
   height: 100%;
   display: block;
 }
+
+/* Theme colours for layers that opt in with a class. CSS wins over the colour
+   attributes the player writes, so the theme toggle recolours them at once. */
+.lottie .lottie-line path {
+  stroke: var(--border-strong);
+}
+
+.lottie .lottie-accent path {
+  stroke: var(--spotlight-text);
+}
+
+.lottie .lottie-node path {
+  fill: var(--text-muted);
+}
+
+.lottie .lottie-accent-node path {
+  fill: var(--spotlight-text);
+}

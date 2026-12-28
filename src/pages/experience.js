@@ -1,5 +1,6 @@
 import React from "react";
 
+import CommitGraph from "../components/CommitGraph";
 import Seo from "../components/Seo";
 import config from "../data/config";
 import experience, { totals } from "../data/experience";
@@ -94,6 +95,8 @@ export default function Experience() {
 
   return (
     <div className="container container--narrow">
+      <CommitGraph />
+
       <div className="section-heading">
         <h1>Experience</h1>
         <p className="experience__intro">

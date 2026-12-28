@@ -1,0 +1,6 @@
+/* Sized up front, so nothing moves when the player arrives. */
+.commit-graph {
+  width: 168px;
+  height: 60px;
+  margin-bottom: 0.75rem;
+}
