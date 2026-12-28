@@ -5,6 +5,8 @@
  * star/fork counts at build time — see `sourceNodes` in gatsby-node.js.
  *
  * `demo` and `guide` are optional; their buttons only render when present.
+ *
+ * `featured: true` marks the one project shown large at the start of the grid.
  */
 const projects = [
   {
@@ -13,6 +15,7 @@ const projects = [
       "An open-source documentation template for TypeScript projects: runtime MDX, ⌘K fuzzy search, dark mode and WCAG AA, with no framework lock-in.",
     repo: "shahnawaz-pabon/open-docs",
     demo: "https://shahnawaz-pabon.github.io/open-docs/",
+    featured: true,
     tags: ["Next.js", "TypeScript", "MDX", "Tailwind CSS"],
   },
   {

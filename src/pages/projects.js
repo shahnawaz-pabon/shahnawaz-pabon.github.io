@@ -22,6 +22,12 @@ export default function Projects({ data }) {
     return accumulator;
   }, {});
 
+  // The featured project leads; everything else keeps the order of the data.
+  const featured = projects.find((project) => project.featured);
+  const ordered = featured
+    ? [featured, ...projects.filter((project) => project !== featured)]
+    : projects;
+
   return (
     <div className="container">
       <div className="section-heading">
@@ -32,10 +38,11 @@ export default function Projects({ data }) {
       </div>
 
       <div className="projects-grid">
-        {projects.map((project) => (
+        {ordered.map((project) => (
           <ProjectCard
             key={project.repo}
             project={project}
+            isFeatured={project === featured}
             stats={stats[project.repo]}
           />
         ))}
