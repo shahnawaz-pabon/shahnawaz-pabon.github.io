@@ -3,11 +3,12 @@ import { graphql, Link } from "gatsby";
 import { GatsbyImage, getImage } from "gatsby-plugin-image";
 
 import Comments from "../components/Comments";
+import PostNavigation from "../components/PostNavigation";
 import ReadingProgress from "../components/ReadingProgress";
 import Seo, { blogPostingJsonLd } from "../components/Seo";
 import TableOfContents from "../components/TableOfContents";
 import useCodeCopy from "../hooks/useCodeCopy";
-import { toArray } from "../utilities/post";
+import toPostCard, { toArray } from "../utilities/post";
 import slugify from "../utilities/slugify";
 import "../styles/prose.css";
 import "../styles/post.css";
@@ -117,6 +118,11 @@ export default function Post({ data }) {
           />
         </article>
 
+        <PostNavigation
+          previous={data.previous && toPostCard(data.previous)}
+          next={data.next && toPostCard(data.next)}
+        />
+
         <section className="post__comments" aria-labelledby="comments-heading">
           <h2 id="comments-heading">Comments</h2>
           <Comments />
@@ -151,7 +157,7 @@ export const Head = ({ data }) => {
 };
 
 export const query = graphql`
-  query PostBySlug($slug: String!) {
+  query PostBySlug($slug: String!, $previousSlug: String, $nextSlug: String) {
     markdownRemark(fields: { slug: { eq: $slug } }) {
       html
       rawMarkdownBody
@@ -182,6 +188,12 @@ export const query = graphql`
           }
         }
       }
+    }
+    previous: markdownRemark(fields: { slug: { eq: $previousSlug } }) {
+      ...PostCardFields
+    }
+    next: markdownRemark(fields: { slug: { eq: $nextSlug } }) {
+      ...PostCardFields
     }
   }
 `;

@@ -60,7 +60,7 @@ export const Head = ({ pageContext }) => (
 export const pageQuery = graphql`
   query ArchivePage {
     allMarkdownRemark(
-      sort: { frontmatter: { date: DESC } }
+      sort: [{ frontmatter: { date: DESC } }, { fields: { slug: DESC } }]
       filter: { frontmatter: { template: { eq: "post" } } }
     ) {
       nodes {
