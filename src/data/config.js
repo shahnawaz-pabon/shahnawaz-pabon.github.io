@@ -45,27 +45,34 @@ const config = {
     { name: "Contact", link: "/contact/" },
   ],
 
-  /** Shown in the hero and footer, and as `sameAs` in the site's JSON-LD. */
+  /**
+   * Shown in the hero and footer, and as `sameAs` in the site's JSON-LD.
+   * `note` says what each one is for, on the contact page.
+   */
   socials: [
     {
       name: "GitHub",
       url: "https://github.com/shahnawaz-pabon",
       icon: "github",
+      note: "Browse my code, or open an issue if you spot a bug.",
     },
     {
       name: "LinkedIn",
       url: "https://www.linkedin.com/in/backtoschool/",
       icon: "linkedin",
+      note: "The best place for a direct message.",
     },
     {
       name: "Stack Overflow",
       url: "https://stackoverflow.com/users/6174271/shahnawaz-hossan?tab=profile",
       icon: "stackoverflow",
+      note: "My questions and answers on programming.",
     },
     {
       name: "Programming Blog (Bengali)",
       url: "https://shahnawaz-pabon.blogspot.com/",
       icon: "blogger",
+      note: "Algorithms and problem solving, written in Bengali.",
     },
   ],
 
