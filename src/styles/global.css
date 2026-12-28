@@ -199,6 +199,16 @@ img {
   font-size: var(--step-3);
 }
 
+/* A page heading with a small animation on its right. */
+.section-heading--illustrated {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.section-heading--illustrated h1 {
+  margin-bottom: 0.4rem;
+}
+
 .chip {
   display: inline-flex;
   align-items: center;

@@ -21,3 +21,21 @@
 .lottie .lottie-accent-node path {
   fill: var(--spotlight-text);
 }
+
+.lottie .lottie-surface path {
+  fill: var(--surface);
+  stroke: var(--border-strong);
+  stroke-width: 1.5px;
+}
+
+.lottie .lottie-fill-1 path {
+  fill: var(--art-1);
+}
+
+.lottie .lottie-fill-2 path {
+  fill: var(--art-2);
+}
+
+.lottie .lottie-fill-3 path {
+  fill: var(--art-3);
+}

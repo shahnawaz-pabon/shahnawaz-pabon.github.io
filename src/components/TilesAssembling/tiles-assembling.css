@@ -1,0 +1,12 @@
+/* Sized up front, so nothing moves when the player arrives. */
+.tiles-assembling {
+  flex: none;
+  width: 207px;
+  height: 119px;
+}
+
+@media (max-width: 639px) {
+  .tiles-assembling {
+    display: none;
+  }
+}

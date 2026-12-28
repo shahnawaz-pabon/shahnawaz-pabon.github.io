@@ -1,0 +1,12 @@
+/* Sized up front, so nothing moves when the player arrives. */
+.stack-layers {
+  flex: none;
+  width: 260px;
+  height: 220px;
+}
+
+@media (max-width: 759px) {
+  .stack-layers {
+    display: none;
+  }
+}
