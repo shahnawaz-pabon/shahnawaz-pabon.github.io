@@ -1,7 +1,7 @@
+/* A wide, short code window: title bar, the ayah, and a status bar. */
 .ayah-window {
   width: 100%;
-  max-width: 360px;
-  margin: 0;
+  max-width: 460px;
   overflow: hidden;
   border: 1px solid var(--editor-border);
   border-radius: var(--radius);
@@ -13,7 +13,7 @@
 .ayah-window__bar {
   display: flex;
   gap: 7px;
-  padding: 11px 14px;
+  padding: 10px 14px;
   background: var(--editor-bar);
 }
 
@@ -32,27 +32,29 @@
   background: var(--editor-green);
 }
 
+/* As tall as the longest ayah; shorter ones sit in the middle. */
 .ayah-window__code {
-  min-height: 210px;
-  padding: 1rem 0.9rem 1.1rem 0;
-  counter-reset: ayah-line;
+  --ayah-line: 1.5rem;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(var(--ayah-rows) * var(--ayah-line) + 1.75rem);
+  padding: 0.875rem 0.75rem 0.875rem 0;
+  font-size: 0.875rem;
+  line-height: var(--ayah-line);
 }
 
 .ayah-window__row {
   display: grid;
-  grid-template-columns: 2.4rem minmax(0, 1fr);
-  align-items: baseline;
-  min-height: 1.65em;
+  grid-template-columns: 2.1rem minmax(0, 1fr);
   color: var(--editor-violet);
-  font-size: var(--step-1);
-  line-height: 1.65;
-  counter-increment: ayah-line;
 }
 
 .ayah-window__row::before {
-  content: counter(ayah-line);
+  content: attr(data-line);
   color: var(--editor-line-number);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   text-align: center;
 }
 
@@ -62,14 +64,6 @@
 
 .ayah-window__row:nth-child(3n) {
   color: var(--editor-pink);
-}
-
-.ayah-window__row.ayah-window__row--reference {
-  color: var(--editor-muted);
-}
-
-.ayah-window__row--reference > span {
-  font-size: 0.95rem;
 }
 
 .ayah-window__rest {
@@ -84,4 +78,48 @@
   margin-right: -2px;
   vertical-align: -0.15em;
   background: var(--editor-cyan);
+}
+
+.ayah-window__status {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem 0.25rem 0.9rem;
+  border-top: 1px solid var(--editor-border);
+  background: var(--editor-bar);
+  color: var(--editor-muted);
+  font-size: 0.8125rem;
+}
+
+.ayah-window__reference {
+  margin-right: auto;
+  color: var(--editor-cyan);
+}
+
+.ayah-window__button {
+  min-height: 28px;
+  padding: 0.15rem 0.5rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ayah-window__button:hover {
+  color: var(--editor-cyan);
+}
+
+.ayah-window__button:focus-visible {
+  outline-color: var(--editor-cyan);
+  outline-offset: -2px;
+}
+
+@media (min-width: 1040px) {
+  .ayah-window__code {
+    --ayah-line: 1.75rem;
+
+    font-size: 1.125rem;
+  }
 }

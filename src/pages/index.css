@@ -28,7 +28,7 @@
    ones. */
 @media (min-width: 900px) {
   .hero__inner {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   }
 
   .hero__visual {

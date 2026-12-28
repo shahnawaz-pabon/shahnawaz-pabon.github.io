@@ -8,7 +8,7 @@ import PostListing from "../components/PostListing";
 import SocialLinks from "../components/SocialLinks";
 import StackShowcase from "../components/StackShowcase";
 import Typewriter from "../components/Typewriter";
-import ayah from "../data/ayah";
+import ayahs from "../data/ayahs";
 import config from "../data/config";
 import experience from "../data/experience";
 import projects from "../data/projects";
@@ -80,7 +80,7 @@ export default function Home({ data }) {
           </div>
 
           <div className="hero__visual">
-            <AyahWindow lines={ayah.lines} reference={ayah.reference} />
+            <AyahWindow ayahs={ayahs} />
           </div>
         </div>
       </section>
