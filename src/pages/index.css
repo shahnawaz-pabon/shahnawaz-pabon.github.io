@@ -80,6 +80,7 @@
 .hero__role {
   /* Two lines reserved, so a long typewriter line wrapping on a phone does
      not push the content below it up and down. */
+  display: flex;
   min-height: 3.2em;
   margin: 0.5rem 0 0;
   color: var(--text-muted);
@@ -94,7 +95,8 @@
 }
 
 .hero__role::before {
-  content: "> ";
+  content: ">";
+  margin-right: 1ch;
   color: var(--accent);
 }
 

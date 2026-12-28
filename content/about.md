@@ -10,7 +10,7 @@ I'm **MD. SHAHNAWAZ HOSSAN**, a software and AI engineer based in Germany, with 
 
 I work as a student assistant at the **System Security Lab at TU Darmstadt**. There I built the **Hack the Silicon** site, which hosts security challenges, and dashboards with their backend that show statistics of bugs found in different AI models. I also work on EU-funded research, attacking Kubernetes and IoT testbeds so that ML-based threat detection learns from real attacks.
 
-Alongside that, I'm studying for an **M.Sc. in High Integrity Systems at Frankfurt University of Applied Sciences**, with coursework in cloud computing, data analysis, data mining, learning from data and machine learning.
+Alongside that, I'm studying for an **M.Sc. in High Integrity Systems at Frankfurt University of Applied Sciences**, with coursework in safety critical systems, advanced IT security, IoT, human machine interface, cloud computing, data analysis, data mining, learning from data and machine learning.
 
 ## What I care about
 
