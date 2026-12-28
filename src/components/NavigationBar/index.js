@@ -77,12 +77,21 @@ export default function NavigationBar({ pathname = "/" }) {
   return (
     <header className={`navbar ${isScrolled ? "is-scrolled" : ""}`}>
       <nav className="navbar__inner" aria-label="Main">
-        {/* The wordmark is hidden below 420px, which would leave the link with
-            only a decorative image and no accessible name, so it is labelled
-            explicitly rather than relying on the text. */}
-        <Link to="/" className="navbar__brand" aria-label={config.siteTitle}>
-          <img src={bookReader} alt="" width="36" height="36" />
-          <span className="navbar__name">{config.siteTitle}</span>
+        {/* The wordmark is hidden on very narrow screens, which would leave the
+            link with only a decorative image and no accessible name, so it is
+            labelled explicitly rather than relying on the text. */}
+        <Link
+          to="/"
+          className="navbar__brand"
+          aria-label={`${config.siteTitle}, ${config.authorRole}`}
+        >
+          <span className="navbar__logo">
+            <img src={bookReader} alt="" width="30" height="30" />
+          </span>
+          <span className="navbar__wordmark">
+            <span className="navbar__name">{config.siteTitle}</span>
+            <span className="navbar__role">{config.authorRole}</span>
+          </span>
         </Link>
 
         <div className="navbar__links">
