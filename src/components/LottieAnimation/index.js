@@ -16,6 +16,13 @@ import "./lottie.css";
  * `media` is an optional media query. When it does not match, the library is
  * never fetched — for an animation that CSS hides on small screens, so phones
  * do not download a player for something they will not show.
+ *
+ * `loop` takes `false`, `true`, or the number of repeats. `stillFrame` is the
+ * frame shown with reduced motion; set it when the first frame is empty, as in
+ * an animation that draws itself.
+ *
+ * Animations made for this site give their layers `lottie-*` classes, which
+ * lottie.css colours from the design tokens so they follow the theme.
  */
 export default function LottieAnimation({
   animationData,
@@ -23,6 +30,7 @@ export default function LottieAnimation({
   className = "",
   label,
   media,
+  stillFrame = 0,
 }) {
   const containerRef = useRef(null);
 
@@ -51,7 +59,7 @@ export default function LottieAnimation({
 
         if (reducedMotion.matches) {
           animation.addEventListener("DOMLoaded", () => {
-            animation.goToAndStop(0, true);
+            animation.goToAndStop(stillFrame, true);
           });
         }
       })
@@ -63,7 +71,7 @@ export default function LottieAnimation({
       isCancelled = true;
       if (animation) animation.destroy();
     };
-  }, [animationData, loop, media]);
+  }, [animationData, loop, media, stillFrame]);
 
   return (
     <div
