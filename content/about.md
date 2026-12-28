@@ -6,7 +6,7 @@ lead: "I have spent 8+ years building software — 2+ of them in Germany — fro
 
 ## Who I am
 
-I'm **Shahnawaz Hossan**, a software and AI engineer based in Germany, with **8+ years of experience in total (2+ in Germany)**.
+I'm **MD. SHAHNAWAZ HOSSAN**, a software and AI engineer based in Germany, with **8+ years of experience in total (2+ in Germany)**.
 
 I work as a student assistant at the **System Security Lab at TU Darmstadt**. There I built the **Hack the Silicon** site, which hosts security challenges, and dashboards with their backend that show statistics of bugs found in different AI models. I also work on EU-funded research, attacking Kubernetes and IoT testbeds so that ML-based threat detection learns from real attacks.
 
