@@ -1,0 +1,87 @@
+.ayah-window {
+  width: 100%;
+  max-width: 360px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--editor-border);
+  border-radius: var(--radius);
+  background: var(--editor-bg);
+  box-shadow: var(--shadow-lg);
+  font-family: var(--font-mono);
+}
+
+.ayah-window__bar {
+  display: flex;
+  gap: 7px;
+  padding: 11px 14px;
+  background: var(--editor-bar);
+}
+
+.ayah-window__bar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--editor-red);
+}
+
+.ayah-window__bar span:nth-child(2) {
+  background: var(--editor-amber);
+}
+
+.ayah-window__bar span:nth-child(3) {
+  background: var(--editor-green);
+}
+
+.ayah-window__code {
+  min-height: 210px;
+  padding: 1rem 0.9rem 1.1rem 0;
+  counter-reset: ayah-line;
+}
+
+.ayah-window__row {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  align-items: baseline;
+  min-height: 1.65em;
+  color: var(--editor-violet);
+  font-size: var(--step-1);
+  line-height: 1.65;
+  counter-increment: ayah-line;
+}
+
+.ayah-window__row::before {
+  content: counter(ayah-line);
+  color: var(--editor-line-number);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.ayah-window__row:nth-child(3n + 2) {
+  color: var(--editor-cyan);
+}
+
+.ayah-window__row:nth-child(3n) {
+  color: var(--editor-pink);
+}
+
+.ayah-window__row.ayah-window__row--reference {
+  color: var(--editor-muted);
+}
+
+.ayah-window__row--reference > span {
+  font-size: 0.95rem;
+}
+
+.ayah-window__rest {
+  visibility: hidden;
+}
+
+/* Takes no width, so the text does not shift when the caret passes. */
+.ayah-window__caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-right: -2px;
+  vertical-align: -0.15em;
+  background: var(--editor-cyan);
+}

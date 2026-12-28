@@ -76,6 +76,20 @@
     #a21caf
   );
 
+  /* The code window in the home hero. It is a dark editor in both themes, so
+     these are deliberately not overridden in the dark block. */
+  --editor-bg: #0f172a;
+  --editor-bar: #1e293b;
+  --editor-border: #334155;
+  --editor-line-number: #64748b;
+  --editor-muted: #94a3b8;
+  --editor-violet: #a78bfa;
+  --editor-cyan: #67e8f9;
+  --editor-pink: #f9a8d4;
+  --editor-red: #f87171;
+  --editor-amber: #fbbf24;
+  --editor-green: #34d399;
+
   /* Specialised surfaces */
   --code-bg: #f3f5f7;
   --card-hover-lift: -4px;
