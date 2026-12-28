@@ -10,9 +10,27 @@
   grid-template-columns: 1fr;
 }
 
+/*
+ * The bento grid. The featured tile takes a full row in two columns and a 2x2
+ * block in three, so it plus eight single tiles fill both layouts exactly.
+ */
 @media (min-width: 760px) {
   .projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-card--featured {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1000px) {
+  .projects-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .project-card--featured {
+    grid-row: span 2;
   }
 }
 
@@ -132,4 +150,89 @@
 
 .project-card__actions .button {
   padding: 0.5rem 0.9rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Featured tile
+   --------------------------------------------------------------------------- */
+
+.project-card--featured {
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(70% 80% at 0% 0%, var(--home-wash-1), transparent 70%),
+    radial-gradient(60% 70% at 100% 100%, var(--home-wash-2), transparent 70%),
+    var(--surface);
+}
+
+.project-card__label {
+  margin: 0;
+  color: var(--spotlight-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.project-card--featured .project-card__title {
+  font-size: var(--step-3);
+}
+
+.project-card--featured .project-card__description {
+  max-width: 60ch;
+  font-size: var(--step-0);
+}
+
+/* A still sketch of a page with a sidebar. It takes whatever height the tile
+   has left over, so the tile never shows an empty middle. */
+.project-card__sketch {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: 1fr 3fr;
+  min-height: 8rem;
+  margin: 0.5rem 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.project-card__sketch-nav,
+.project-card__sketch-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1rem;
+}
+
+.project-card__sketch-nav {
+  border-right: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.project-card__sketch i {
+  display: block;
+  width: 90%;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+
+.project-card__sketch i:nth-child(3) {
+  width: 70%;
+}
+
+.project-card__sketch i:last-child {
+  width: 55%;
+}
+
+.project-card__sketch-nav i:nth-child(2) {
+  background: var(--spotlight-text);
+}
+
+.project-card__sketch-page i:first-child {
+  width: 45%;
+  height: 0.8rem;
+  background: var(--spotlight-gradient);
 }

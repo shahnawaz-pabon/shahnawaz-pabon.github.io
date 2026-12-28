@@ -17,14 +17,21 @@ const formatDate = (value) =>
  * `stats` comes from the `GitHubRepo` node built in gatsby-node.js. Its numeric
  * fields are nullable by design: when the API is unreachable at build time the
  * badges are omitted rather than showing a misleading zero.
+ *
+ * `isFeatured` renders the large tile of the bento grid, with a decorative
+ * page sketch filling the extra space.
  */
-export default function ProjectCard({ project, stats }) {
+export default function ProjectCard({ project, stats, isFeatured = false }) {
   const hasStats =
     stats && typeof stats.stars === "number" && typeof stats.forks === "number";
   const pushedAt = formatDate(stats?.pushedAt);
 
   return (
-    <article className="project-card reveal">
+    <article
+      className={`project-card reveal${isFeatured ? " project-card--featured" : ""}`}
+    >
+      {isFeatured && <p className="project-card__label">Featured project</p>}
+
       <header className="project-card__header">
         <h2 className="project-card__title">{project.title}</h2>
 
@@ -64,6 +71,23 @@ export default function ProjectCard({ project, stats }) {
         </ul>
       )}
 
+      {isFeatured && (
+        <div className="project-card__sketch" aria-hidden="true">
+          <span className="project-card__sketch-nav">
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="project-card__sketch-page">
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+        </div>
+      )}
+
       {(stats?.language || pushedAt) && (
         <p className="project-card__meta">
           {stats?.language && (
@@ -86,7 +110,7 @@ export default function ProjectCard({ project, stats }) {
 
         {project.demo && (
           <a
-            className="button button--ghost"
+            className={`button ${isFeatured ? "button--primary" : "button--ghost"}`}
             href={project.demo}
             target="_blank"
             rel="noopener noreferrer"
