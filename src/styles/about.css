@@ -93,14 +93,23 @@
 
 .about-hero__name {
   margin: 0.4rem 0 0;
-  font-size: var(--step-5);
-  line-height: 1.05;
+  /* Sized from the screen width so that the full name stays on one line. */
+  font-size: min(7vw, 2.9rem);
+  line-height: 1.15;
+  white-space: nowrap;
   letter-spacing: -0.03em;
   color: var(--text);
   background: var(--spotlight-text-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* Beside the monogram there is less room. */
+@media (min-width: 720px) {
+  .about-hero__name {
+    font-size: min(5.2vw, 2.9rem);
+  }
 }
 
 .about-hero__role {

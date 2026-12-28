@@ -9,7 +9,7 @@
  * comment provider — belongs here rather than hard-coded in a component.
  */
 const config = {
-  siteTitle: "Shahnawaz Hossan",
+  siteTitle: "MD. SHAHNAWAZ HOSSAN",
   /**
    * Used as the hero's lede and as the default meta description, so it has to
    * read well in a search result too — keep it under about 150 characters.
@@ -22,7 +22,7 @@ const config = {
   // The site is served from the domain root, so no path prefix is needed.
   pathPrefix: "/",
 
-  author: "Shahnawaz Hossan",
+  author: "MD. SHAHNAWAZ HOSSAN",
   /**
    * The one-line professional identity: used in the hero, footer, page titles
    * and JSON-LD `jobTitle`. Kept broad on purpose, so it does not narrow the

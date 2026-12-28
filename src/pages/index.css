@@ -49,8 +49,10 @@
 .hero__title {
   margin: 0;
   color: var(--text);
-  font-size: var(--step-5);
-  line-height: 1.05;
+  /* Sized from the screen width so that the full name stays on one line. */
+  font-size: min(7vw, 2.65rem);
+  line-height: 1.15;
+  white-space: nowrap;
   letter-spacing: -0.03em;
   /* The name carries the theme-aware text gradient; `color` above stays as
      the fallback for browsers without background-clip: text. */
@@ -58,6 +60,12 @@
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+@media (min-width: 900px) {
+  .hero__title {
+    font-size: min(3.8vw, 2.65rem);
+  }
 }
 
 .hero__headline {
