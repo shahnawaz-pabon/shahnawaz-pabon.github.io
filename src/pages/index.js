@@ -2,11 +2,14 @@ import React from "react";
 import { graphql, Link } from "gatsby";
 
 import AyahWindow from "../components/AyahWindow";
+/* Imported before PostListing on purpose: it brings in the Lottie styles, which
+   /posts/ also loads before the post cards. The same order on both pages stops
+   webpack reporting conflicting CSS. */
+import StackShowcase from "../components/StackShowcase";
 import Seo, { personJsonLd } from "../components/Seo";
 import Icon from "../components/Icon";
 import PostListing from "../components/PostListing";
 import SocialLinks from "../components/SocialLinks";
-import StackShowcase from "../components/StackShowcase";
 import Typewriter from "../components/Typewriter";
 import ayahs from "../data/ayahs";
 import config from "../data/config";

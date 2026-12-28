@@ -20,6 +20,13 @@
   padding: 0 var(--gutter);
 }
 
+.stack__intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
 .stack__eyebrow {
   margin: 0;
   color: var(--spotlight-text);

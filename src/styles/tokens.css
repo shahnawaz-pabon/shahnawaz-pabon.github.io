@@ -90,6 +90,11 @@
   --editor-amber: #fbbf24;
   --editor-green: #34d399;
 
+  /* Illustrations: the brand teal with two quiet indigos. */
+  --art-1: #5a57c9;
+  --art-2: #a9abe8;
+  --art-3: #5fb3a8;
+
   /* Specialised surfaces */
   --code-bg: #f3f5f7;
   --card-hover-lift: -4px;
@@ -161,6 +166,10 @@
     #a5b4fc 50%,
     #f0abfc
   );
+
+  --art-1: #8a8ff0;
+  --art-2: #4d5296;
+  --art-3: #3fa596;
 
   --code-bg: #0b0f14;
   --card-hover-lift: -4px;

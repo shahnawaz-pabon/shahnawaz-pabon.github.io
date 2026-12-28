@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 
+import StackLayers from "../StackLayers";
 import "./stack-showcase.css";
 
 /**
@@ -17,15 +18,20 @@ export default function StackShowcase({ words, groups }) {
   return (
     <section className="stack" aria-labelledby="stack-heading">
       <div className="stack__inner">
-        <p className="stack__eyebrow">Tech stack</p>
-        <h2 className="stack__title" id="stack-heading">
-          {words.length} technologies, shipped in production and research
-        </h2>
-        <p className="stack__lede">
-          From Spring Boot and FastAPI backends to geospatial platforms, mobile
-          apps and Kubernetes security — the tools I have actually delivered
-          with.
-        </p>
+        <div className="stack__intro">
+          <div>
+            <p className="stack__eyebrow">Tech stack</p>
+            <h2 className="stack__title" id="stack-heading">
+              {words.length} technologies, shipped in production and research
+            </h2>
+            <p className="stack__lede">
+              From Spring Boot and FastAPI backends to geospatial platforms,
+              mobile apps and Kubernetes security — the tools I have actually
+              delivered with.
+            </p>
+          </div>
+          <StackLayers />
+        </div>
 
         <div
           className="stack__areas"

@@ -21,6 +21,9 @@ import "./lottie.css";
  * frame shown with reduced motion; set it when the first frame is empty, as in
  * an animation that draws itself.
  *
+ * `playInView` waits until the animation is on screen, and plays it again each
+ * time it comes back into view. Use it below the fold.
+ *
  * Animations made for this site give their layers `lottie-*` classes, which
  * lottie.css colours from the design tokens so they follow the theme.
  */
@@ -31,6 +34,7 @@ export default function LottieAnimation({
   label,
   media,
   stillFrame = 0,
+  playInView = false,
 }) {
   const containerRef = useRef(null);
 
@@ -42,6 +46,7 @@ export default function LottieAnimation({
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let animation = null;
+    let observer = null;
     let isCancelled = false;
 
     import("lottie-web")
@@ -53,7 +58,7 @@ export default function LottieAnimation({
           container,
           renderer: "svg",
           loop,
-          autoplay: !reducedMotion.matches,
+          autoplay: !playInView && !reducedMotion.matches,
           animationData,
         });
 
@@ -61,6 +66,20 @@ export default function LottieAnimation({
           animation.addEventListener("DOMLoaded", () => {
             animation.goToAndStop(stillFrame, true);
           });
+        } else if (playInView) {
+          observer = new IntersectionObserver(
+            ([entry]) => {
+              if (entry.isIntersecting) {
+                // `stop` also resets the loop count, so it replays in full.
+                animation.stop();
+                animation.play();
+              } else {
+                animation.pause();
+              }
+            },
+            { threshold: 0.4 },
+          );
+          observer.observe(container);
         }
       })
       .catch(() => {
@@ -69,9 +88,10 @@ export default function LottieAnimation({
 
     return () => {
       isCancelled = true;
+      if (observer) observer.disconnect();
       if (animation) animation.destroy();
     };
-  }, [animationData, loop, media, stillFrame]);
+  }, [animationData, loop, media, stillFrame, playInView]);
 
   return (
     <div
