@@ -44,43 +44,27 @@
   --glow:
     0 0 0 1px rgba(15, 118, 110, 0.2), 0 8px 32px rgba(15, 118, 110, 0.16);
 
-  /* About header and the spotlight gradient ------------------------------
-     The About page header is a dark panel in both themes, so the `--hero-*`
-     values deliberately do not change with the theme. The home hero now uses
-     the theme-aware `--home-*` wash below instead. The site-wide teal
-     `--accent` above is untouched. */
-  --hero-bg: #070b1f;
-  --hero-text: #f8fafc;
-  --hero-muted: rgba(226, 232, 255, 0.76);
-  --hero-border: rgba(165, 180, 252, 0.2);
-  /* An opaque colour for hero *text*. The aurora colours below are translucent
-     washes meant for backgrounds — used as text they can land on top of a blob
-     of their own colour and vanish. It clears 10:1 on --hero-bg. */
-  --hero-accent: #67e8f9;
-  --hero-aurora-1: rgba(99, 102, 241, 0.5);
-  --hero-aurora-2: rgba(34, 211, 238, 0.3);
+  /* The spotlight gradient, for decorative fills and borders. */
   --spotlight-gradient: linear-gradient(
     110deg,
     #67e8f9 0%,
     #a5b4fc 45%,
     #f0abfc 100%
   );
-  /* Text placed on --spotlight-gradient (the hero's primary button). */
-  --spotlight-contrast: #070b1f;
   /* The gradient's three stops, for conic borders and glows. */
   --spotlight-1: #22d3ee;
   --spotlight-2: #818cf8;
   --spotlight-3: #e879f9;
 
-  /* Spotlight text on the page's own (theme-dependent) background: indigo-700
-     is 7.6:1 on white; the dark theme swaps in a light indigo. */
-  /* Home hero: a still, soft wash over an almost-white base. Unlike the old
-     dark hero these follow the theme. */
+  /* Home and About headers: a still, soft wash over an almost-white base that
+     follows the theme. */
   --home-hero-bg: #fcfbff;
   --home-wash-1: rgba(167, 139, 250, 0.2);
   --home-wash-2: rgba(110, 231, 183, 0.18);
   --home-wash-3: rgba(253, 186, 116, 0.14);
 
+  /* Spotlight text on the page's own (theme-dependent) background: indigo-700
+     is 7.6:1 on white; the dark theme swaps in a light indigo. */
   --spotlight-text: #4338ca;
   --spotlight-soft: rgba(99, 102, 241, 0.08);
   /* The gradient, for *text* on the page background: the -700 shades keep
@@ -169,7 +153,7 @@
 }
 
 /*
- * Honor the OS "reduce motion" setting: reveals and the aurora are decorative,
+ * Honor the OS "reduce motion" setting: reveals are decorative,
  * so they collapse to their finished state rather than animating.
  */
 @media (prefers-reduced-motion: reduce) {
