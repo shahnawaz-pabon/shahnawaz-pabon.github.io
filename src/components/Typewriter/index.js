@@ -11,15 +11,15 @@ import "./typewriter.css";
  *
  * The speeds are deliberately unhurried. At the original 65ms per character the
  * longest title was on screen for under three seconds and arrived faster than
- * it could comfortably be read, so the point of the sentence was lost. 90ms
- * types at roughly twelve characters a second, and the pause on a completed
- * title is long enough to actually read it.
+ * it could comfortably be read, so the point of the sentence was lost. 100ms
+ * types ten characters a second, and a completed title stays for two seconds
+ * before it is deleted.
  */
 export default function Typewriter({
   strings,
-  typeSpeed = 90,
+  typeSpeed = 100,
   deleteSpeed = 42,
-  holdTime = 2300,
+  holdTime = 2000,
 }) {
   const [text, setText] = useState("");
   const [index, setIndex] = useState(0);
@@ -38,7 +38,8 @@ export default function Typewriter({
     const isEmpty = text === "";
 
     let delay = isDeleting ? deleteSpeed : typeSpeed;
-    if (isComplete && !isDeleting) delay = holdTime;
+    // `isDeleting` is already true here: it is set with the last character.
+    if (isComplete) delay = holdTime;
     if (isEmpty && isDeleting) delay = typeSpeed / 2;
 
     const timer = window.setTimeout(() => {
