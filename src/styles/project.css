@@ -12,7 +12,7 @@
 
 /*
  * The bento grid. The featured tile takes a full row in two columns and a 2x2
- * block in three, so it plus eight single tiles fill both layouts exactly.
+ * block in three. With nine single tiles, the last one sits alone in its row.
  */
 @media (min-width: 760px) {
   .projects-grid {
@@ -59,6 +59,12 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
+}
+
+.project-card__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .project-card__title {
