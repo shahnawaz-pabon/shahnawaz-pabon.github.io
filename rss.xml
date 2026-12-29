@@ -1,31 +1,239 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[MD. SHAHNAWAZ HOSSAN — Posts]]></title><description><![CDATA[8+ years building software, 2+ of them in Germany — now doing security research at TU Darmstadt's System Security Lab.]]></description><link>https://shahnawaz-pabon.github.io</link><generator>GatsbyJS</generator><lastBuildDate>Tue, 29 Dec 2026 10:43:58 GMT</lastBuildDate><item><title><![CDATA[Getting Started with Vim]]></title><description><![CDATA[Table of Contents      🔰   Introduction 
-     🔰   Modes 
-     🔰   Movements 
-     🔰   Insert 
-     🔰   Find 
-     🔰   Go to…]]></description><link>https://shahnawaz-pabon.github.io/posts/2020-03-22-getting-started-with-vim/</link><guid isPermaLink="false">https://shahnawaz-pabon.github.io/posts/2020-03-22-getting-started-with-vim/</guid><category><![CDATA[vim]]></category><pubDate>Sun, 22 Mar 2020 00:00:00 GMT</pubDate><content:encoded>&lt;h2 id=&quot;table-of-contents&quot;&gt;Table of Contents&lt;/h2&gt;
-&lt;p&gt;     🔰   &lt;strong&gt;&lt;a href=&quot;#introduction&quot;&gt;Introduction&lt;/a&gt;&lt;/strong&gt; &lt;br/&gt;
-     🔰   &lt;strong&gt;&lt;a href=&quot;#modes&quot;&gt;Modes&lt;/a&gt;&lt;/strong&gt; &lt;br/&gt;
-     🔰   &lt;strong&gt;&lt;a href=&quot;#movements&quot;&gt;Movements&lt;/a&gt;&lt;/strong&gt; &lt;br/&gt;
-     🔰   &lt;strong&gt;&lt;a href=&quot;#insert&quot;&gt;Insert&lt;/a&gt;&lt;/strong&gt; &lt;br/&gt;
-     🔰   &lt;strong&gt;&lt;a href=&quot;#find&quot;&gt;Find&lt;/a&gt;&lt;/strong&gt; &lt;br/&gt;
-     🔰   &lt;strong&gt;&lt;a href=&quot;#goto&quot;&gt;Go to&lt;/a&gt;&lt;/strong&gt; &lt;br/&gt;
-     🔰   &lt;strong&gt;&lt;a href=&quot;#search&quot;&gt;Search&lt;/a&gt;&lt;/strong&gt; &lt;br/&gt;
-     🔰   &lt;strong&gt;&lt;a href=&quot;#remove-delete&quot;&gt;Remove and Delete&lt;/a&gt;&lt;/strong&gt; &lt;br/&gt;
-     🔰   &lt;strong&gt;&lt;a href=&quot;#replace-repetition&quot;&gt;Replace and Repetition&lt;/a&gt;&lt;/strong&gt; &lt;br/&gt;
-     🔰   &lt;strong&gt;&lt;a href=&quot;#visual-mode&quot;&gt;Visual Mode&lt;/a&gt;&lt;/strong&gt; &lt;br/&gt;
-     🔰   &lt;strong&gt;&lt;a href=&quot;#practice&quot;&gt;Practice&lt;/a&gt;&lt;/strong&gt; &lt;br/&gt;&lt;/p&gt;
-&lt;h3 id=&quot;introduction&quot; class=&quot;prose-accent&quot;&gt;🔰 Introduction&lt;/h3&gt;
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title><![CDATA[MD. SHAHNAWAZ HOSSAN — Posts]]></title><description><![CDATA[8+ years building software, 2+ of them in Germany — now doing security research at TU Darmstadt's System Security Lab.]]></description><link>https://shahnawaz-pabon.github.io</link><generator>GatsbyJS</generator><lastBuildDate>Tue, 29 Dec 2026 14:12:21 GMT</lastBuildDate><item><title><![CDATA[Own Chat: One Chat App for Ollama, OpenRouter and Any OpenAI-Compatible API]]></title><description><![CDATA[I published Own Chat, an open-source chat app for any OpenAI-compatible API. You bring your own key or your own server. There is no account…]]></description><link>https://shahnawaz-pabon.github.io/posts/2026-12-29-own-chat-any-openai-compatible-api/</link><guid isPermaLink="false">https://shahnawaz-pabon.github.io/posts/2026-12-29-own-chat-any-openai-compatible-api/</guid><category><![CDATA[own-chat]]></category><category><![CDATA[ollama]]></category><category><![CDATA[openrouter]]></category><category><![CDATA[docker]]></category><pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;I published &lt;a href=&quot;https://github.com/shahnawaz-pabon/own-chat&quot;&gt;Own Chat&lt;/a&gt;, an open-source chat app for any OpenAI-compatible API. You bring your own key or your own server. There is no account and no tracking, and your chats stay in your browser.&lt;/p&gt;
+&lt;p&gt;This guide shows how to start the app, how to run a model on your own computer with Ollama, and how to connect other providers.&lt;/p&gt;
+&lt;p&gt;&lt;span
+      class=&quot;gatsby-resp-image-wrapper&quot;
+      style=&quot;position: relative; display: block; margin-left: auto; margin-right: auto; max-width: 850px; &quot;
+    &gt;
+      &lt;span
+    class=&quot;gatsby-resp-image-background-image&quot;
+    style=&quot;padding-bottom: 67.13615023474178%; position: relative; bottom: 0; left: 0; background-image: url(&apos;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAANCAIAAAAmMtkJAAAACXBIWXMAAAsTAAALEwEAmpwYAAABuklEQVR42oWRS4tUMRCF+0eLi2G24l7wP+jeha+dIKJDqwwtzGg7jY/bj3tv512VVCqJdb3iRm0Ph4RAfVTq1GLzsrt4srp603VXYf3Jrdej7V3WOWvKjhmYqZTSiFrCBq4GVe3A3eew/4KLt/fePb39+tnd64dnm5ulb1TYc4XJBUsTzKblnYsXZ8vn56tH5x8f3Lp5fL83h6r3eWENWAcx5RhzDNS4kc4Ucsml1TapVLM2/QezW7mv7931K725DNLfj7wYDmY46GGvxt6kyFKcFJnReh8QMARAEWFIECn5EJz3CImgguWFGvDYg3g8SG0WuNYm9cYY7ycyiygTycWUcoqZUqkyTiwLc4xWJauTHiPKtwUu1RprjB2GUSlDRO1v4vwTni1fmDuLnPOIMWKUk7n8Kq+T5VlKPQkb1Aq9S84m58jbyeAzBtZH8C6egsHS9pvpOrXf2e1OHbZ27IM3FFwGlyPwKTgAKYVORTf1R5CsIckuZhOVf8KStsystVZKI8KsEAIz/z+wwlWWQYnnlfx24VZyY2oEf3TWA4KftiKnHoMaZMgUQ0HJaXbgiMUf6fulkbgzlR9YeOXGeToNkwAAAABJRU5ErkJggg==&apos;); background-size: cover; display: block;&quot;
+  &gt;&lt;/span&gt;
+  &lt;picture&gt;
+          &lt;source
+              srcset=&quot;/static/4f5b0624c349a0d51a4035ae27a47b78/5a690/chat-light.webp 213w,
+/static/4f5b0624c349a0d51a4035ae27a47b78/a8307/chat-light.webp 425w,
+/static/4f5b0624c349a0d51a4035ae27a47b78/af07f/chat-light.webp 850w,
+/static/4f5b0624c349a0d51a4035ae27a47b78/f6327/chat-light.webp 1275w,
+/static/4f5b0624c349a0d51a4035ae27a47b78/22e39/chat-light.webp 1700w,
+/static/4f5b0624c349a0d51a4035ae27a47b78/c58b7/chat-light.webp 1920w&quot;
+              sizes=&quot;(max-width: 850px) 100vw, 850px&quot;
+              type=&quot;image/webp&quot;
+            /&gt;
+          &lt;source
+            srcset=&quot;/static/4f5b0624c349a0d51a4035ae27a47b78/3488b/chat-light.png 213w,
+/static/4f5b0624c349a0d51a4035ae27a47b78/08311/chat-light.png 425w,
+/static/4f5b0624c349a0d51a4035ae27a47b78/89079/chat-light.png 850w,
+/static/4f5b0624c349a0d51a4035ae27a47b78/53888/chat-light.png 1275w,
+/static/4f5b0624c349a0d51a4035ae27a47b78/8ab92/chat-light.png 1700w,
+/static/4f5b0624c349a0d51a4035ae27a47b78/2b73a/chat-light.png 1920w&quot;
+            sizes=&quot;(max-width: 850px) 100vw, 850px&quot;
+            type=&quot;image/png&quot;
+          /&gt;
+          &lt;img
+            class=&quot;gatsby-resp-image-image&quot;
+            src=&quot;/static/4f5b0624c349a0d51a4035ae27a47b78/89079/chat-light.png&quot;
+            alt=&quot;A chat in Own Chat with a formula, a table and highlighted code&quot;
+            title=&quot;&quot;
+            loading=&quot;lazy&quot;
+            decoding=&quot;async&quot;
+            style=&quot;width:100%;height:100%;margin:0;vertical-align:middle;position:absolute;top:0;left:0;&quot;
+          /&gt;
+        &lt;/picture&gt;
+    &lt;/span&gt;&lt;/p&gt;
+&lt;h2 id=&quot;choose-how-to-run-it&quot;&gt;Choose how to run it&lt;/h2&gt;
+&lt;p&gt;You do not need Node.js. It is only one of three ways to run the app:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Way&lt;/th&gt;
+&lt;th&gt;What you need&lt;/th&gt;
+&lt;th&gt;Good for&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href=&quot;#in-the-browser&quot;&gt;Browser&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Nothing&lt;/td&gt;
+&lt;td&gt;Trying it with OpenRouter or DeepSeek&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href=&quot;#with-docker&quot;&gt;Docker&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Docker&lt;/td&gt;
+&lt;td&gt;Local models without installing Node.js&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;a href=&quot;#with-npx&quot;&gt;npx&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;Node.js 20 or later&lt;/td&gt;
+&lt;td&gt;Local models, with one command&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;In the terminal windows below, &lt;strong&gt;Copy&lt;/strong&gt; takes only the commands, so you can paste them straight into your own terminal.&lt;/p&gt;
+&lt;h3 id=&quot;in-the-browser&quot;&gt;In the browser&lt;/h3&gt;
+&lt;p&gt;Open &lt;a href=&quot;https://shahnawaz-pabon.github.io/own-chat/&quot;&gt;shahnawaz-pabon.github.io/own-chat&lt;/a&gt; and choose a provider. There is nothing to install.&lt;/p&gt;
+&lt;p&gt;This works well for providers on the internet. For a model on your own computer, Docker or npx is usually easier, because Ollama already accepts apps that run on &lt;code&gt;localhost&lt;/code&gt;.&lt;/p&gt;
+&lt;h3 id=&quot;with-docker&quot;&gt;With Docker&lt;/h3&gt;
+&lt;p&gt;Install &lt;a href=&quot;https://docs.docker.com/get-started/get-docker/&quot;&gt;Docker&lt;/a&gt;, then run:&lt;/p&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;docker&lt;/span&gt; run &lt;span class=&quot;token parameter variable&quot;&gt;-d&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;--name&lt;/span&gt; own-chat &lt;span class=&quot;token parameter variable&quot;&gt;-p&lt;/span&gt; &lt;span class=&quot;token number&quot;&gt;127.0&lt;/span&gt;.0.1:4141:8080 ghcr.io/shahnawaz-pabon/own-chat&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Open &lt;a href=&quot;http://localhost:4141&quot;&gt;localhost:4141&lt;/a&gt;. To stop the app, and to start it again later:&lt;/p&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;docker&lt;/span&gt; stop own-chat&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;docker&lt;/span&gt; start own-chat&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h3 id=&quot;with-npx&quot;&gt;With npx&lt;/h3&gt;
+&lt;p&gt;With &lt;a href=&quot;https://nodejs.org&quot;&gt;Node.js&lt;/a&gt; 20 or later, one command starts the app and opens it in your browser:&lt;/p&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;npx own-chat &lt;span class=&quot;token parameter variable&quot;&gt;--open&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;The app runs at &lt;a href=&quot;http://localhost:4141&quot;&gt;localhost:4141&lt;/a&gt;, and only your computer can reach it. Press &lt;code&gt;Ctrl+C&lt;/code&gt; in the terminal to stop it. If that port is taken, choose another one:&lt;/p&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;npx own-chat &lt;span class=&quot;token parameter variable&quot;&gt;--open&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;--port&lt;/span&gt; &lt;span class=&quot;token number&quot;&gt;4242&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Browsers store chats separately for each address, so use the same port each time.&lt;/p&gt;
+&lt;h2 id=&quot;run-a-local-model-with-ollama&quot;&gt;Run a local model with Ollama&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&quot;https://ollama.com&quot;&gt;Ollama&lt;/a&gt; runs models on your own computer. It needs no key, and your messages do not leave your machine when you use a local model.&lt;/p&gt;
+&lt;h3 id=&quot;1-install-ollama&quot;&gt;1. Install Ollama&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;macOS and Windows:&lt;/strong&gt; download the app from &lt;a href=&quot;https://ollama.com/download&quot;&gt;ollama.com/download&lt;/a&gt; and open it. It then runs in the background.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Linux:&lt;/strong&gt; use the official install script:&lt;/p&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;curl&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-fsSL&lt;/span&gt; https://ollama.com/install.sh &lt;span class=&quot;token operator&quot;&gt;|&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;sh&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h3 id=&quot;2-download-a-model&quot;&gt;2. Download a model&lt;/h3&gt;
+&lt;p&gt;&lt;code&gt;llama3.2&lt;/code&gt; is a 2 GB download:&lt;/p&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;ollama pull llama3.2&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;For an older or smaller computer, try the 1.3 GB version instead:&lt;/p&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;ollama pull llama3.2:1b&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Check that the model is there:&lt;/p&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;ollama list&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;If Ollama says it cannot connect, it is not running. Open the Ollama app, or run &lt;code&gt;ollama serve&lt;/code&gt; and leave that terminal open.&lt;/p&gt;
+&lt;h3 id=&quot;3-connect-own-chat&quot;&gt;3. Connect Own Chat&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Start Own Chat with Docker or npx, and open &lt;a href=&quot;http://localhost:4141&quot;&gt;localhost:4141&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Choose &lt;strong&gt;Ollama&lt;/strong&gt;. The address &lt;code&gt;http://localhost:11434/v1&lt;/code&gt; is already filled in.&lt;/li&gt;
+&lt;li&gt;Select &lt;strong&gt;Test connection&lt;/strong&gt;, then pick your model.&lt;/li&gt;
+&lt;li&gt;Select &lt;strong&gt;Connect&lt;/strong&gt; and send your first message.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;span
+      class=&quot;gatsby-resp-image-wrapper&quot;
+      style=&quot;position: relative; display: block; margin-left: auto; margin-right: auto; max-width: 850px; &quot;
+    &gt;
+      &lt;span
+    class=&quot;gatsby-resp-image-background-image&quot;
+    style=&quot;padding-bottom: 67.13615023474178%; position: relative; bottom: 0; left: 0; background-image: url(&apos;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAANCAIAAAAmMtkJAAAACXBIWXMAAAsTAAALEwEAmpwYAAAB4klEQVR42mWSTW4TQRCFfT3OwJYzsOEC7DkAe3aIVQQhQgQECcRKJEPiKIoTW7E9f/1f/VNdPdTYgLB5eprFTH2vX3fPaPbp4dvBZHr6MP9p5dKTTKlLKBJKRJMz5BwJYwlQQJMVpOosV7SehfWdH41fnL99evru+fTVs9ntme2RUGDWSJBLoIKlL33GPkIJtjhVTEuqIublCkeic50w4CNADC71uR/ECGM0kFsV6nn9TUTv9WDT5lFbWdF6LaJovAfkOXvRwa3dRmy1uNDLqXMWwaKRwaooGw8GR4ypLrBFBVzTnVQnjz4cPD5Pxv1es5TFpVreGK3AGS87AzZYA9HjaEsOcO0D5jiH4yeT8cuq/6OcqRMSILCdY3vvkpN5Bx6auCSdni8a66yxqq4rJRXDbaN4R8Gn4DGGHID7pxj+hdtgdTg7Gn85/D7+ePn16PL4/dn19Q3DotXVsuOn0R6GFI7AfRhMFFdC3rvV1N5PYH0XiaiU3npXNWsptOY+yoQQc84p5t3aNrVKVk3Tyc4HZ6wG8IXK1Zv51XFtrBFC8Z5TQj7Ffdg7bGtZV7WzjluB8zxUiH68Xlx/lj54ox1lYmekHVhs4M0w9f/r79+y0XALSPu1N5/3TZkTd96wMNEvdxHhzhpQyHkAAAAASUVORK5CYII=&apos;); background-size: cover; display: block;&quot;
+  &gt;&lt;/span&gt;
+  &lt;picture&gt;
+          &lt;source
+              srcset=&quot;/static/a62fbc898edb2f7dfe29eb6765b7f5ce/5a690/setup.webp 213w,
+/static/a62fbc898edb2f7dfe29eb6765b7f5ce/a8307/setup.webp 425w,
+/static/a62fbc898edb2f7dfe29eb6765b7f5ce/af07f/setup.webp 850w,
+/static/a62fbc898edb2f7dfe29eb6765b7f5ce/f6327/setup.webp 1275w,
+/static/a62fbc898edb2f7dfe29eb6765b7f5ce/22e39/setup.webp 1700w,
+/static/a62fbc898edb2f7dfe29eb6765b7f5ce/c58b7/setup.webp 1920w&quot;
+              sizes=&quot;(max-width: 850px) 100vw, 850px&quot;
+              type=&quot;image/webp&quot;
+            /&gt;
+          &lt;source
+            srcset=&quot;/static/a62fbc898edb2f7dfe29eb6765b7f5ce/3488b/setup.png 213w,
+/static/a62fbc898edb2f7dfe29eb6765b7f5ce/08311/setup.png 425w,
+/static/a62fbc898edb2f7dfe29eb6765b7f5ce/89079/setup.png 850w,
+/static/a62fbc898edb2f7dfe29eb6765b7f5ce/53888/setup.png 1275w,
+/static/a62fbc898edb2f7dfe29eb6765b7f5ce/8ab92/setup.png 1700w,
+/static/a62fbc898edb2f7dfe29eb6765b7f5ce/2b73a/setup.png 1920w&quot;
+            sizes=&quot;(max-width: 850px) 100vw, 850px&quot;
+            type=&quot;image/png&quot;
+          /&gt;
+          &lt;img
+            class=&quot;gatsby-resp-image-image&quot;
+            src=&quot;/static/a62fbc898edb2f7dfe29eb6765b7f5ce/89079/setup.png&quot;
+            alt=&quot;The first screen of Own Chat, with a choice of OpenRouter, Ollama, LM Studio and a custom server&quot;
+            title=&quot;&quot;
+            loading=&quot;lazy&quot;
+            decoding=&quot;async&quot;
+            style=&quot;width:100%;height:100%;margin:0;vertical-align:middle;position:absolute;top:0;left:0;&quot;
+          /&gt;
+        &lt;/picture&gt;
+    &lt;/span&gt;&lt;/p&gt;
+&lt;h3 id=&quot;run-both-with-docker&quot;&gt;Run both with Docker&lt;/h3&gt;
+&lt;p&gt;If you would rather not install Ollama either, Docker can run it next to Own Chat. If you already started Own Chat or Ollama on this computer, stop them first, because both setups use the same ports.&lt;/p&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;mkdir&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-p&lt;/span&gt; own-chat&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token builtin class-name&quot;&gt;cd&lt;/span&gt; own-chat&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;curl&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-fsSLO&lt;/span&gt; https://raw.githubusercontent.com/shahnawaz-pabon/own-chat/main/docker-compose.yml&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;docker&lt;/span&gt; compose &lt;span class=&quot;token parameter variable&quot;&gt;--profile&lt;/span&gt; ollama up &lt;span class=&quot;token parameter variable&quot;&gt;-d&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;docker&lt;/span&gt; compose &lt;span class=&quot;token builtin class-name&quot;&gt;exec&lt;/span&gt; ollama ollama pull llama3.2&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Then open &lt;a href=&quot;http://localhost:4141&quot;&gt;localhost:4141&lt;/a&gt; and connect to Ollama as above.&lt;/p&gt;
+&lt;h3 id=&quot;use-ollama-from-the-public-site&quot;&gt;Use Ollama from the public site&lt;/h3&gt;
+&lt;p&gt;Ollama refuses websites it does not know. To use it from the public Own Chat site, allow that address, then restart Ollama.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Linux&lt;/strong&gt;, when Ollama runs as a service:&lt;/p&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;mkdir&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-p&lt;/span&gt; /etc/systemd/system/ollama.service.d&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token builtin class-name&quot;&gt;printf&lt;/span&gt; &lt;span class=&quot;token string&quot;&gt;&apos;[Service]\nEnvironment=&quot;OLLAMA_ORIGINS=https://shahnawaz-pabon.github.io&quot;\n&apos;&lt;/span&gt; &lt;span class=&quot;token operator&quot;&gt;|&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;tee&lt;/span&gt; /etc/systemd/system/ollama.service.d/origins.conf&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; systemctl daemon-reload&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; systemctl restart ollama&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;macOS:&lt;/strong&gt; run this, then quit Ollama and open it again:&lt;/p&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;launchctl setenv OLLAMA_ORIGINS &lt;span class=&quot;token string&quot;&gt;&quot;https://shahnawaz-pabon.github.io&quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Windows:&lt;/strong&gt; run this in PowerShell, then quit Ollama from the taskbar and open it again:&lt;/p&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;PowerShell&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;PowerShell&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;powershell&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-powershell&quot;&gt;&lt;code class=&quot;language-powershell&quot;&gt;setx OLLAMA_ORIGINS &lt;span class=&quot;token string&quot;&gt;&quot;https://shahnawaz-pabon.github.io&quot;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Your browser may also ask for permission to reach your local network. Some browsers block it completely. If yours does, use Docker or npx.&lt;/p&gt;
+&lt;h2 id=&quot;connect-other-providers&quot;&gt;Connect other providers&lt;/h2&gt;
+&lt;p&gt;Choose a provider when the app first starts, or add one later under &lt;strong&gt;Settings → Connections&lt;/strong&gt;. &lt;strong&gt;Test connection&lt;/strong&gt; tells you what is wrong if it does not work.&lt;/p&gt;
+&lt;h3 id=&quot;openrouter&quot;&gt;OpenRouter&lt;/h3&gt;
+&lt;p&gt;OpenRouter gives you hundreds of models with one key, including free ones.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Create a key at &lt;a href=&quot;https://openrouter.ai/settings/keys&quot;&gt;openrouter.ai/settings/keys&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;In Own Chat, choose &lt;strong&gt;OpenRouter&lt;/strong&gt; and paste the key.&lt;/li&gt;
+&lt;li&gt;Select &lt;strong&gt;Test connection&lt;/strong&gt; and pick a model. The free ones end in &lt;code&gt;:free&lt;/code&gt;.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Free models may log your messages or train on them, so do not send them anything private.&lt;/p&gt;
+&lt;h3 id=&quot;deepseek&quot;&gt;DeepSeek&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Create a key at &lt;a href=&quot;https://platform.deepseek.com/api_keys&quot;&gt;platform.deepseek.com/api_keys&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Choose &lt;strong&gt;Custom server&lt;/strong&gt; and enter &lt;code&gt;https://api.deepseek.com&lt;/code&gt; as the address.&lt;/li&gt;
+&lt;li&gt;Paste the key, select &lt;strong&gt;Test connection&lt;/strong&gt; and pick a model.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&quot;lm-studio&quot;&gt;LM Studio&lt;/h3&gt;
+&lt;p&gt;Load a model in LM Studio. Then open the &lt;strong&gt;Developer&lt;/strong&gt; tab, start the server and turn on &lt;strong&gt;CORS&lt;/strong&gt; under &lt;strong&gt;Server Settings&lt;/strong&gt;. You can also do it from the terminal:&lt;/p&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;lms server start &lt;span class=&quot;token parameter variable&quot;&gt;--cors&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;In Own Chat, choose &lt;strong&gt;LM Studio&lt;/strong&gt; and test the connection.&lt;/p&gt;
+&lt;h3 id=&quot;vllm&quot;&gt;vLLM&lt;/h3&gt;
+&lt;p&gt;Start vLLM with the address of Own Chat in its allowed origins. Replace the model with the one you want:&lt;/p&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;vllm serve Qwen/Qwen3-0.6B --allowed-origins &lt;span class=&quot;token string&quot;&gt;&apos;[&quot;http://localhost:4141&quot;]&apos;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Then choose &lt;strong&gt;Custom server&lt;/strong&gt; and enter &lt;code&gt;http://localhost:8000/v1&lt;/code&gt;.&lt;/p&gt;
+&lt;h3 id=&quot;anything-else&quot;&gt;Anything else&lt;/h3&gt;
+&lt;p&gt;Choose &lt;strong&gt;Custom server&lt;/strong&gt; and enter the provider’s OpenAI-compatible address, which often ends in &lt;code&gt;/v1&lt;/code&gt;. Your browser talks to the provider directly, so the provider must allow requests from browsers.&lt;/p&gt;
+&lt;h2 id=&quot;if-something-does-not-work&quot;&gt;If something does not work&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Problem&lt;/th&gt;
+&lt;th&gt;What to do&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;The server “is running, but it does not allow this site”&lt;/td&gt;
+&lt;td&gt;Allow the address of Own Chat, as shown above for Ollama, LM Studio and vLLM.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;“Your browser blocked an insecure address”&lt;/td&gt;
+&lt;td&gt;The public site cannot reach plain &lt;code&gt;http://&lt;/code&gt; servers elsewhere. Use an &lt;code&gt;https://&lt;/code&gt; address, or run the app with Docker or npx.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;“You have reached a rate limit”&lt;/td&gt;
+&lt;td&gt;Free OpenRouter models have limits and are often busy. Wait a little, or try another model.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Your chats are gone&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;localhost:4141&lt;/code&gt; and &lt;code&gt;127.0.0.1:4141&lt;/code&gt; store chats separately. Go back to the address you used before.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;The app asks for your key again&lt;/td&gt;
+&lt;td&gt;Keys are forgotten when you close the tab. Turn on &lt;strong&gt;Remember me&lt;/strong&gt; to keep one.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&quot;where-your-data-goes&quot;&gt;Where your data goes&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Chats and settings&lt;/strong&gt; stay in your browser. The app has no server that receives them.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Messages&lt;/strong&gt; go straight to the provider you choose, and its privacy policy applies.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Keys&lt;/strong&gt; are forgotten when you close the tab. With &lt;strong&gt;Remember me&lt;/strong&gt;, they are stored unencrypted in that browser until you delete them.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Own Chat is open source under the MIT license. The code is &lt;a href=&quot;https://github.com/shahnawaz-pabon/own-chat&quot;&gt;on GitHub&lt;/a&gt;, and you can &lt;a href=&quot;https://github.com/shahnawaz-pabon/own-chat/issues&quot;&gt;open an issue&lt;/a&gt; if you find a problem.&lt;/p&gt;</content:encoded></item><item><title><![CDATA[Getting Started with Vim]]></title><description><![CDATA[🔰 Introduction Vim is one of the most powerful text editors I have ever used in CLI(Command Line Interface). There are so many files which…]]></description><link>https://shahnawaz-pabon.github.io/posts/2020-03-22-getting-started-with-vim/</link><guid isPermaLink="false">https://shahnawaz-pabon.github.io/posts/2020-03-22-getting-started-with-vim/</guid><category><![CDATA[vim]]></category><pubDate>Sun, 22 Mar 2020 00:00:00 GMT</pubDate><content:encoded>&lt;h3 id=&quot;introduction&quot;&gt;🔰 Introduction&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;&lt;code&gt;Vim&lt;/code&gt;&lt;/strong&gt; is one of the most powerful text editors I have ever used in CLI(Command Line Interface). There are so many files which need to be opened or edited. &lt;strong&gt;&lt;code&gt;Vim&lt;/code&gt;&lt;/strong&gt; can be the best choice because &lt;strong&gt;&lt;code&gt;Vim&lt;/code&gt;&lt;/strong&gt; is more than an editor. 😎&lt;/p&gt;
 &lt;p&gt;Installation commands on &lt;strong&gt;&lt;code&gt;Ubuntu&lt;/code&gt;:&lt;/strong&gt;&lt;/p&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt&lt;/span&gt; update
-$ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;install&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;vim&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-&lt;h3 id=&quot;modes&quot; class=&quot;prose-accent&quot;&gt;🔰 Modes&lt;/h3&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt&lt;/span&gt; update&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;install&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;vim&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h3 id=&quot;modes&quot;&gt;🔰 Modes&lt;/h3&gt;
 &lt;p&gt;There are two basic modes in &lt;strong&gt;&lt;code&gt;Vim&lt;/code&gt;&lt;/strong&gt;.&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;insert&lt;/code&gt; mode (&lt;code&gt;In this mode you can edit texts in your own way&lt;/code&gt;&lt;/strong&gt;).&lt;/li&gt;
@@ -33,7 +241,7 @@ $ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;&lt;code&gt;To switch between these modes&lt;/code&gt; you need to use &lt;code&gt;Esc&lt;/code&gt; for &lt;code&gt;normal&lt;/code&gt; mode and &lt;code&gt;i&lt;/code&gt; for &lt;code&gt;insert&lt;/code&gt; mode&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;There is another mode in vim called &lt;strong&gt;&lt;code&gt;visual mode&lt;/code&gt;&lt;/strong&gt;. It is described &lt;strong&gt;&lt;a href=&quot;#visual-mode&quot;&gt;here&lt;/a&gt;&lt;/strong&gt;.&lt;/p&gt;
-&lt;h3 id=&quot;movements&quot; class=&quot;prose-accent&quot;&gt;🔰 Movements&lt;/h3&gt;
+&lt;h3 id=&quot;movements&quot;&gt;🔰 Movements&lt;/h3&gt;
 &lt;h4 id=&quot;-basic-movements&quot;&gt;🚶 Basic Movements&lt;/h4&gt;
 &lt;p&gt;You can move the cursor using following keys instead of uding arrow keys:&lt;/p&gt;
 &lt;ul&gt;
@@ -50,7 +258,7 @@ $ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;e&lt;/code&gt; or &lt;code&gt;E&lt;/code&gt; for moving to the end of the next word from current cursor and will continue&lt;/strong&gt;.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;Use &lt;code&gt;number&lt;/code&gt; before these keys for moving fast e.g. &lt;code&gt;3w&lt;/code&gt; or &lt;code&gt;3W&lt;/code&gt; means cursor will move to the beginning of the &lt;code&gt;3rd next word&lt;/code&gt;&lt;/strong&gt;.&lt;/p&gt;
-&lt;h3 id=&quot;insert&quot; class=&quot;prose-accent&quot;&gt;🔰 Insert&lt;/h3&gt;
+&lt;h3 id=&quot;insert&quot;&gt;🔰 Insert&lt;/h3&gt;
 &lt;h4 id=&quot;-insert-text-repeatedly&quot;&gt;📝 Insert Text Repeatedly&lt;/h4&gt;
 &lt;p&gt;Suppose you want to insert &lt;strong&gt;&lt;code&gt;yes&lt;/code&gt;&lt;/strong&gt; 30 times consecutively. Steps will be as follows:&lt;/p&gt;
 &lt;ul&gt;
@@ -61,7 +269,7 @@ $ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=
 &lt;p&gt;You will see that &lt;strong&gt;&lt;code&gt;yes&lt;/code&gt;&lt;/strong&gt; has been written 30 times consecutively.&lt;/p&gt;
 &lt;h4 id=&quot;-insert-new-line&quot;&gt;📝 Insert New Line&lt;/h4&gt;
 &lt;p&gt;&lt;strong&gt;By pressing &lt;code&gt;o&lt;/code&gt; or &lt;code&gt;O&lt;/code&gt;, a new line will be inserted and &lt;code&gt;vim&lt;/code&gt; will be switched to &lt;code&gt;insert&lt;/code&gt; mode as well&lt;/strong&gt;.&lt;/p&gt;
-&lt;h3 id=&quot;find&quot; class=&quot;prose-accent&quot;&gt;🔰 Find&lt;/h3&gt;
+&lt;h3 id=&quot;find&quot;&gt;🔰 Find&lt;/h3&gt;
 &lt;h4 id=&quot;-find-a-character&quot;&gt;👓 Find a Character.&lt;/h4&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Press &lt;code&gt;fq&lt;/code&gt; to find next &lt;code&gt;q&lt;/code&gt;&lt;/strong&gt;.&lt;/li&gt;
@@ -74,7 +282,7 @@ $ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=
 &lt;li&gt;&lt;strong&gt;Press &lt;code&gt;*&lt;/code&gt; to find the next occurrence of the word under current cursor&lt;/strong&gt;.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Press &lt;code&gt;#&lt;/code&gt; to find the previous occurrence of the word under current cursor&lt;/strong&gt;.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id=&quot;goto&quot; class=&quot;prose-accent&quot;&gt;🔰 Go to&lt;/h3&gt;
+&lt;h3 id=&quot;goto&quot;&gt;🔰 Go to&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Go to matching parentheses (&lt;code&gt;(), {}, []&lt;/code&gt;) by simply pressing &lt;code&gt;%&lt;/code&gt;&lt;/strong&gt;.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Press &lt;code&gt;0&lt;/code&gt; to go to the start of the line&lt;/strong&gt;.&lt;/li&gt;
@@ -83,14 +291,14 @@ $ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=
 &lt;li&gt;&lt;strong&gt;Press &lt;code&gt;G&lt;/code&gt; to go to the end of the file&lt;/strong&gt;.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Press &lt;code&gt;G&lt;/code&gt; with &lt;code&gt;number before&lt;/code&gt; to go to the specific line &lt;code&gt;e.g.&lt;/code&gt; press &lt;code&gt;3G&lt;/code&gt; to go to the &lt;code&gt;3rd line&lt;/code&gt;&lt;/strong&gt;.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id=&quot;search&quot; class=&quot;prose-accent&quot;&gt;🔰 Search&lt;/h3&gt;
+&lt;h3 id=&quot;search&quot;&gt;🔰 Search&lt;/h3&gt;
 &lt;p&gt;You can search a specific text in a file i.e. for searching &lt;strong&gt;&lt;code&gt;text&lt;/code&gt;&lt;/strong&gt; in your file, steps will be as follows:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Write &lt;code&gt;/text&lt;/code&gt; and then hit &lt;code&gt;Enter&lt;/code&gt; button&lt;/strong&gt;.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;After that press &lt;code&gt;n&lt;/code&gt;, it will find the next &lt;code&gt;text&lt;/code&gt; from the file and so on&lt;/strong&gt;.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Press &lt;code&gt;N&lt;/code&gt;, it will find the previous &lt;code&gt;text&lt;/code&gt; from the file and so on&lt;/strong&gt;.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id=&quot;remove-delete&quot; class=&quot;prose-accent&quot;&gt;🔰 Remove and Delete&lt;/h3&gt;
+&lt;h3 id=&quot;remove-delete&quot;&gt;🔰 Remove and Delete&lt;/h3&gt;
 &lt;h4 id=&quot;️-removing-a-character&quot;&gt;✂️ Removing a Character&lt;/h4&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;By pressing &lt;code&gt;x&lt;/code&gt;, the character under the cursor will be removed&lt;/strong&gt;.&lt;/li&gt;
@@ -99,7 +307,7 @@ $ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=
 &lt;h4 id=&quot;️-deleting&quot;&gt;✂️ Deleting&lt;/h4&gt;
 &lt;p&gt;The delete key is &lt;strong&gt;&lt;code&gt;d&lt;/code&gt;&lt;/strong&gt;. You can use it with &lt;strong&gt;&lt;code&gt;movements&apos; keys&lt;/code&gt;&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;&lt;code&gt;E.g.&lt;/code&gt; &lt;code&gt;dw&lt;/code&gt; will delete the first word on the right side of the cursor&lt;/strong&gt;. It also copies the deleted content so that you can paste it to another location by pressing &lt;strong&gt;&lt;code&gt;p&lt;/code&gt;&lt;/strong&gt;.&lt;/p&gt;
-&lt;h3 id=&quot;replace-repetition&quot; class=&quot;prose-accent&quot;&gt;🔰 Replace and Repetition&lt;/h3&gt;
+&lt;h3 id=&quot;replace-repetition&quot;&gt;🔰 Replace and Repetition&lt;/h3&gt;
 &lt;h4 id=&quot;-replace&quot;&gt;🚜 Replace&lt;/h4&gt;
 &lt;p&gt;For replacing a letter under cursor:&lt;/p&gt;
 &lt;ul&gt;
@@ -112,14 +320,14 @@ $ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;d2w&lt;/code&gt; will delete next two words of current cursor&lt;/strong&gt;.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;After that if you press &lt;code&gt;.&lt;/code&gt;, the previous command i.e. next two words will also be deleted and so on&lt;/strong&gt;.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id=&quot;visual-mode&quot; class=&quot;prose-accent&quot;&gt;🔰 Visual Mode&lt;/h3&gt;
+&lt;h3 id=&quot;visual-mode&quot;&gt;🔰 Visual Mode&lt;/h3&gt;
 &lt;p&gt;To switch to &lt;strong&gt;&lt;code&gt;visual mode&lt;/code&gt;&lt;/strong&gt;, just press &lt;strong&gt;&lt;code&gt;v&lt;/code&gt;&lt;/strong&gt;. In this mode you can select a text via &lt;strong&gt;&lt;a href=&quot;#movements&quot;&gt;movement keys&lt;/a&gt;&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;&lt;code&gt;E.g.&lt;/code&gt;&lt;/strong&gt;&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Press &lt;code&gt;v&lt;/code&gt; and then &lt;code&gt;e&lt;/code&gt; to select a word&lt;/strong&gt;.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;After that press &lt;code&gt;d&lt;/code&gt; to delete that word&lt;/strong&gt;.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id=&quot;practice&quot; class=&quot;prose-accent&quot;&gt;🔰 Practice&lt;/h3&gt;
+&lt;h3 id=&quot;practice&quot;&gt;🔰 Practice&lt;/h3&gt;
 &lt;p&gt;When you change the file in vim you have to know these commands as well:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;:w&lt;/code&gt; (save)&lt;/strong&gt;&lt;/li&gt;
@@ -132,71 +340,39 @@ $ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;This article is written according to &lt;a href=&quot;https://www.openvim.com/&quot;&gt;this website&lt;/a&gt;. You can &lt;code&gt;practice above commands&lt;/code&gt; in realtime. 🎉🎉🎉&lt;/strong&gt;&lt;/p&gt;</content:encoded></item><item><title><![CDATA[Custom Fonts in React Native Android]]></title><description><![CDATA[Version of react-native > 0.60 Firstly download your fonts from Google Fonts. Suppose you have downloaded Lato font. Then create an assets…]]></description><link>https://shahnawaz-pabon.github.io/posts/2019-12-20-custom-fonts-in-react-native/</link><guid isPermaLink="false">https://shahnawaz-pabon.github.io/posts/2019-12-20-custom-fonts-in-react-native/</guid><category><![CDATA[react-native]]></category><category><![CDATA[android]]></category><pubDate>Fri, 20 Dec 2019 00:00:00 GMT</pubDate><content:encoded>&lt;h3 id=&quot;version-of-react-native--060&quot;&gt;Version of react-native &gt; 0.60&lt;/h3&gt;
 &lt;p&gt;Firstly download your fonts from &lt;strong&gt;&lt;a href=&quot;https://fonts.google.com/&quot;&gt;Google Fonts&lt;/a&gt;&lt;/strong&gt;. Suppose you have downloaded &lt;code&gt;Lato&lt;/code&gt; font. Then create an &lt;code&gt;assets&lt;/code&gt; folder, &lt;code&gt;react-native.config.js&lt;/code&gt; file into your react-native’s root directory and copy all the &lt;code&gt;.ttf&lt;/code&gt; files extracted from  downloaded &lt;code&gt;zip&lt;/code&gt; file. Add following codes into &lt;code&gt;react-native.config.js&lt;/code&gt; file.&lt;/p&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;javascript&quot;&gt;&lt;pre class=&quot;language-javascript&quot;&gt;&lt;code class=&quot;language-javascript&quot;&gt;module&lt;span class=&quot;token punctuation&quot;&gt;.&lt;/span&gt;exports &lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;{&lt;/span&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;JavaScript&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;JavaScript&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;javascript&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-javascript&quot;&gt;&lt;code class=&quot;language-javascript&quot;&gt;module&lt;span class=&quot;token punctuation&quot;&gt;.&lt;/span&gt;exports &lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;{&lt;/span&gt;
   &lt;span class=&quot;token literal-property property&quot;&gt;project&lt;/span&gt;&lt;span class=&quot;token operator&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;{&lt;/span&gt;
     &lt;span class=&quot;token literal-property property&quot;&gt;ios&lt;/span&gt;&lt;span class=&quot;token operator&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;{&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt;
     &lt;span class=&quot;token literal-property property&quot;&gt;android&lt;/span&gt;&lt;span class=&quot;token operator&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;{&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;}&lt;/span&gt;
   &lt;span class=&quot;token punctuation&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;,&lt;/span&gt;
   &lt;span class=&quot;token literal-property property&quot;&gt;assets&lt;/span&gt;&lt;span class=&quot;token operator&quot;&gt;:&lt;/span&gt; &lt;span class=&quot;token punctuation&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;token string&quot;&gt;&apos;./assets/fonts/&apos;&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;]&lt;/span&gt;
-&lt;span class=&quot;token punctuation&quot;&gt;}&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;span class=&quot;token punctuation&quot;&gt;}&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;Then run this command in your project’s directory.&lt;/p&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ react-native &lt;span class=&quot;token function&quot;&gt;link&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;react-native &lt;span class=&quot;token function&quot;&gt;link&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;Add &lt;strong&gt;&lt;code&gt;fontFamily: &apos;Lato-Bold&apos;&lt;/code&gt;&lt;/strong&gt; in your &lt;code&gt;StyleSheet&lt;/code&gt; and run&lt;/p&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ react-native run-android&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-&lt;p&gt;Hopefully you can see your added font.&lt;/p&gt;</content:encoded></item><item><title><![CDATA[Setup React Native environment on Ubuntu]]></title><description><![CDATA[⛵ Using Ubuntu ⛵ Using Debian, as root Download android studio. In my case downloaded file’s name was android-studio-ide-191.6010548-linux…]]></description><link>https://shahnawaz-pabon.github.io/posts/2019-12-11-setup-react-native-environment/</link><guid isPermaLink="false">https://shahnawaz-pabon.github.io/posts/2019-12-11-setup-react-native-environment/</guid><category><![CDATA[react-native]]></category><category><![CDATA[ubuntu]]></category><category><![CDATA[android]]></category><pubDate>Wed, 11 Dec 2019 00:00:00 GMT</pubDate><content:encoded>&lt;h3&gt;🔦 Install node and npm&lt;/h3&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;react-native run-android&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Hopefully you can see your added font.&lt;/p&gt;</content:encoded></item><item><title><![CDATA[Setup React Native environment on Ubuntu]]></title><description><![CDATA[🔦 Install node and npm ⛵ Using Ubuntu ⛵ Using Debian, as root 🔦 Install react-native-cli 🔦 Setup Android development environment Download…]]></description><link>https://shahnawaz-pabon.github.io/posts/2019-12-11-setup-react-native-environment/</link><guid isPermaLink="false">https://shahnawaz-pabon.github.io/posts/2019-12-11-setup-react-native-environment/</guid><category><![CDATA[react-native]]></category><category><![CDATA[ubuntu]]></category><category><![CDATA[android]]></category><pubDate>Wed, 11 Dec 2019 00:00:00 GMT</pubDate><content:encoded>&lt;h3 id=&quot;install-node-and-npm&quot;&gt;🔦 Install node and npm&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;⛵ Using Ubuntu&lt;/strong&gt;&lt;/p&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;install&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;curl&lt;/span&gt;
-$ &lt;span class=&quot;token function&quot;&gt;curl&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-sL&lt;/span&gt; https://deb.nodesource.com/setup_10.x &lt;span class=&quot;token operator&quot;&gt;|&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-E&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;bash&lt;/span&gt; -
-$ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt-get&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;install&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-y&lt;/span&gt; nodejs
-$ &lt;span class=&quot;token function&quot;&gt;node&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-v&lt;/span&gt;
-v10.17.0
-$ &lt;span class=&quot;token function&quot;&gt;npm&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-v&lt;/span&gt;
-&lt;span class=&quot;token number&quot;&gt;6.11&lt;/span&gt;.3&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;install&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;curl&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;curl&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-sL&lt;/span&gt; https://deb.nodesource.com/setup_10.x &lt;span class=&quot;token operator&quot;&gt;|&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-E&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;bash&lt;/span&gt; -&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt-get&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;install&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-y&lt;/span&gt; nodejs&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;node&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-v&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;v10.17.0&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;npm&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-v&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;6.11.3&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;&lt;strong&gt;⛵ Using Debian, as root&lt;/strong&gt;&lt;/p&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ &lt;span class=&quot;token function&quot;&gt;curl&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-sL&lt;/span&gt; https://deb.nodesource.com/setup_10.x &lt;span class=&quot;token operator&quot;&gt;|&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;bash&lt;/span&gt; -
-$ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt-get&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;install&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-y&lt;/span&gt; nodejs&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-&lt;br/&gt;
-&lt;h3&gt;🔦 Install react-native-cli&lt;/h3&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;npm&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;install&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-g&lt;/span&gt; react-native-cli
-$ react-native &lt;span class=&quot;token parameter variable&quot;&gt;--version&lt;/span&gt;
-react-native-cli: &lt;span class=&quot;token number&quot;&gt;2.0&lt;/span&gt;.1&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-&lt;br/&gt;
-&lt;h3&gt;🔦 Setup Android development environment&lt;/h3&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;curl&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-sL&lt;/span&gt; https://deb.nodesource.com/setup_10.x &lt;span class=&quot;token operator&quot;&gt;|&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;bash&lt;/span&gt; -&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt-get&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;install&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-y&lt;/span&gt; nodejs&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h3 id=&quot;install-react-native-cli&quot;&gt;🔦 Install react-native-cli&lt;/h3&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;npm&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;install&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-g&lt;/span&gt; react-native-cli&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;react-native &lt;span class=&quot;token parameter variable&quot;&gt;--version&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;react-native-cli: 2.0.1&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h3 id=&quot;setup-android-development-environment&quot;&gt;🔦 Setup Android development environment&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;&lt;a href=&quot;https://developer.android.com/studio/index.html&quot;&gt;Download android studio&lt;/a&gt;&lt;/strong&gt;. In my case downloaded file’s name was &lt;code&gt;android-studio-ide-191.6010548-linux.tar.gz&lt;/code&gt; and I kept it into my home directory. Then follow these steps&lt;/p&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ &lt;span class=&quot;token builtin class-name&quot;&gt;cd&lt;/span&gt; ~
-$ &lt;span class=&quot;token function&quot;&gt;tar&lt;/span&gt; xvzf android-studio-ide-191.6010548-linux.tar.gz
-$ &lt;span class=&quot;token builtin class-name&quot;&gt;cd&lt;/span&gt; android-studio/bin/
-$ ./studio.sh&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token builtin class-name&quot;&gt;cd&lt;/span&gt; ~&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;tar&lt;/span&gt; xvzf android-studio-ide-191.6010548-linux.tar.gz&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token builtin class-name&quot;&gt;cd&lt;/span&gt; android-studio/bin/&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;./studio.sh&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;After completing the installation of android studio, you need to install these from android studio.&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Android SDK&lt;/strong&gt;&lt;/li&gt;
@@ -205,67 +381,34 @@ $ ./studio.sh&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 &lt;/ul&gt;
 &lt;p&gt;To do that just go to &lt;code&gt;Appearance &amp;#x26; Behavior → System Settings → Android SDK&lt;/code&gt; from android studio and select your SDK platform and install.&lt;/p&gt;
 &lt;p&gt;Then you need to set up &lt;code&gt;ANDROID_HOME&lt;/code&gt; environment variables in order to build react native apps with native code. Now edit your &lt;code&gt;.bashrc&lt;/code&gt; file and add these lines into it.&lt;/p&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;token builtin class-name&quot;&gt;export&lt;/span&gt; &lt;span class=&quot;token assign-left variable&quot;&gt;ANDROID_HOME&lt;/span&gt;&lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;token environment constant&quot;&gt;$HOME&lt;/span&gt;/Android/Sdk
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;token builtin class-name&quot;&gt;export&lt;/span&gt; &lt;span class=&quot;token assign-left variable&quot;&gt;ANDROID_HOME&lt;/span&gt;&lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;token environment constant&quot;&gt;$HOME&lt;/span&gt;/Android/Sdk
 &lt;span class=&quot;token builtin class-name&quot;&gt;export&lt;/span&gt; &lt;span class=&quot;token assign-left variable&quot;&gt;&lt;span class=&quot;token environment constant&quot;&gt;PATH&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;token environment constant&quot;&gt;$PATH&lt;/span&gt;&lt;span class=&quot;token builtin class-name&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;token variable&quot;&gt;$ANDROID_HOME&lt;/span&gt;/emulator
 &lt;span class=&quot;token builtin class-name&quot;&gt;export&lt;/span&gt; &lt;span class=&quot;token assign-left variable&quot;&gt;&lt;span class=&quot;token environment constant&quot;&gt;PATH&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;token environment constant&quot;&gt;$PATH&lt;/span&gt;&lt;span class=&quot;token builtin class-name&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;token variable&quot;&gt;$ANDROID_HOME&lt;/span&gt;/tools
 &lt;span class=&quot;token builtin class-name&quot;&gt;export&lt;/span&gt; &lt;span class=&quot;token assign-left variable&quot;&gt;&lt;span class=&quot;token environment constant&quot;&gt;PATH&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;token environment constant&quot;&gt;$PATH&lt;/span&gt;&lt;span class=&quot;token builtin class-name&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;token variable&quot;&gt;$ANDROID_HOME&lt;/span&gt;/tools/bin
-&lt;span class=&quot;token builtin class-name&quot;&gt;export&lt;/span&gt; &lt;span class=&quot;token assign-left variable&quot;&gt;&lt;span class=&quot;token environment constant&quot;&gt;PATH&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;token environment constant&quot;&gt;$PATH&lt;/span&gt;&lt;span class=&quot;token builtin class-name&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;token variable&quot;&gt;$ANDROID_HOME&lt;/span&gt;/platform-tools&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;span class=&quot;token builtin class-name&quot;&gt;export&lt;/span&gt; &lt;span class=&quot;token assign-left variable&quot;&gt;&lt;span class=&quot;token environment constant&quot;&gt;PATH&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;token environment constant&quot;&gt;$PATH&lt;/span&gt;&lt;span class=&quot;token builtin class-name&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;token variable&quot;&gt;$ANDROID_HOME&lt;/span&gt;/platform-tools&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;After adding those lines save it and run &lt;code&gt;source .bashrc&lt;/code&gt; via terminal to keep running source to get the aliases working in any new login terminal instances.&lt;/p&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ &lt;span class=&quot;token builtin class-name&quot;&gt;source&lt;/span&gt; .bashrc&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-&lt;br/&gt;
-&lt;h3&gt;🔦 Install java on your Ubuntu system&lt;/h3&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt&lt;/span&gt; update
-$ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;install&lt;/span&gt; default-jdk
-$ &lt;span class=&quot;token function&quot;&gt;java&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-version&lt;/span&gt;
-&lt;span class=&quot;token comment&quot;&gt;# Output&lt;/span&gt;
-openjdk version &lt;span class=&quot;token string&quot;&gt;&quot;11.0.4&quot;&lt;/span&gt; &lt;span class=&quot;token number&quot;&gt;2019&lt;/span&gt;-07-16
-OpenJDK Runtime Environment &lt;span class=&quot;token punctuation&quot;&gt;(&lt;/span&gt;build &lt;span class=&quot;token number&quot;&gt;11.0&lt;/span&gt;.4+11-post-Ubuntu-1ubuntu218.04.3&lt;span class=&quot;token punctuation&quot;&gt;)&lt;/span&gt;
-OpenJDK &lt;span class=&quot;token number&quot;&gt;64&lt;/span&gt;-Bit Server VM &lt;span class=&quot;token punctuation&quot;&gt;(&lt;/span&gt;build &lt;span class=&quot;token number&quot;&gt;11.0&lt;/span&gt;.4+11-post-Ubuntu-1ubuntu218.04.3, mixed mode, sharing&lt;span class=&quot;token punctuation&quot;&gt;)&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token builtin class-name&quot;&gt;source&lt;/span&gt; .bashrc&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h3 id=&quot;install-java-on-your-ubuntu-system&quot;&gt;🔦 Install java on your Ubuntu system&lt;/h3&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt&lt;/span&gt; update&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;install&lt;/span&gt; default-jdk&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;java&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-version&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;terminal__comment&quot;&gt;# Output&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;openjdk version &amp;quot;11.0.4&amp;quot; 2019-07-16&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;OpenJDK Runtime Environment (build 11.0.4+11-post-Ubuntu-1ubuntu218.04.3)&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;OpenJDK 64-Bit Server VM (build 11.0.4+11-post-Ubuntu-1ubuntu218.04.3, mixed mode, sharing)&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;So you have successfully installed &lt;code&gt;java&lt;/code&gt; on your &lt;code&gt;Ubuntu&lt;/code&gt; system. My version was &lt;code&gt;Ubuntu 18.04.3 LTS&lt;/code&gt;. At this point you are all set of working with react-native.&lt;/p&gt;
-&lt;br/&gt;
-&lt;h3&gt;🔦 Test your first react-native app&lt;/h3&gt;
+&lt;h3 id=&quot;test-your-first-react-native-app&quot;&gt;🔦 Test your first react-native app&lt;/h3&gt;
 &lt;p&gt;First connect your android phone with a usb. Then run these commands&lt;/p&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ react-native init testReactApp
-$ &lt;span class=&quot;token builtin class-name&quot;&gt;cd&lt;/span&gt; testReactApp/
-$ react-native start
-
-&lt;span class=&quot;token comment&quot;&gt;# Open another terminal, go to testReactApp&apos;s directory and run this command&lt;/span&gt;
-$ react-native run-android&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;react-native init testReactApp&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token builtin class-name&quot;&gt;cd&lt;/span&gt; testReactApp/&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;react-native start&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Open another terminal, go to testReactApp’s directory and run this command:&lt;/p&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;react-native run-android&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;After a while, you will see your running app into your android phone.&lt;/p&gt;
-&lt;br/&gt;
-&lt;div align=&apos;center&apos;&gt;&lt;h3&gt; ~ Good Luck and Have fun ⛄ ~ &lt;/h3&gt;&lt;/div&gt;</content:encoded></item><item><title><![CDATA[Perceiving about Linux Distros]]></title><description><![CDATA[Table of Contents      ❓   What is Linux? 
-     ✊   How it differs from UNIX? 
-     🎬   Linux Distributions  One of the most-used and best…]]></description><link>https://shahnawaz-pabon.github.io/posts/2019-12-04-knowing-about-linux-distros/</link><guid isPermaLink="false">https://shahnawaz-pabon.github.io/posts/2019-12-04-knowing-about-linux-distros/</guid><category><![CDATA[linux]]></category><category><![CDATA[linux-distros]]></category><pubDate>Wed, 04 Dec 2019 00:00:00 GMT</pubDate><content:encoded>&lt;h2 id=&quot;table-of-contents&quot;&gt;Table of Contents&lt;/h2&gt;
-&lt;p&gt;     ❓   &lt;strong&gt;&lt;a href=&quot;#what-is-linux&quot;&gt;What is Linux?&lt;/a&gt;&lt;/strong&gt; &lt;br/&gt;
-     ✊   &lt;strong&gt;&lt;a href=&quot;#how-it-differs&quot;&gt;How it differs from UNIX?&lt;/a&gt;&lt;/strong&gt; &lt;br/&gt;
-     🎬   &lt;strong&gt;&lt;a href=&quot;#linux-distributions&quot;&gt;Linux Distributions&lt;/a&gt;&lt;/strong&gt; &lt;br/&gt;&lt;/p&gt;
-&lt;br/&gt;
-&lt;h3 id=&quot;what-is-linux&quot;&gt;❓ What is Linux?&lt;/h3&gt;
+&lt;div align=&apos;center&apos;&gt;&lt;h3&gt; ~ Good Luck and Have fun ⛄ ~ &lt;/h3&gt;&lt;/div&gt;</content:encoded></item><item><title><![CDATA[Perceiving about Linux Distros]]></title><description><![CDATA[❓ What is Linux? One of the most-used and best-known operating systems is Linux that distributed under an open source license. Technically…]]></description><link>https://shahnawaz-pabon.github.io/posts/2019-12-04-knowing-about-linux-distros/</link><guid isPermaLink="false">https://shahnawaz-pabon.github.io/posts/2019-12-04-knowing-about-linux-distros/</guid><category><![CDATA[linux]]></category><category><![CDATA[linux-distros]]></category><pubDate>Wed, 04 Dec 2019 00:00:00 GMT</pubDate><content:encoded>&lt;h3 id=&quot;what-is-linux&quot;&gt;❓ What is Linux?&lt;/h3&gt;
 &lt;p&gt;One of the most-used and best-known operating systems is &lt;strong&gt;&lt;code&gt;Linux&lt;/code&gt;&lt;/strong&gt; that distributed under an open source license. Technically it refers only to the &lt;code&gt;kernel&lt;/code&gt; of the operating system. &lt;code&gt;Kernel&lt;/code&gt; is the heart of any operating system which takes care of elementary stuffs. &lt;code&gt;Linux&lt;/code&gt; is largely compatible with the &lt;code&gt;UNIX&lt;/code&gt;.&lt;/p&gt;
-&lt;br/&gt;
 &lt;h3 id=&quot;how-it-differs&quot;&gt;✊ How it differs from UNIX?&lt;/h3&gt;
 &lt;p&gt;&lt;code&gt;UNIX&lt;/code&gt; is the mother of all operating systems. &lt;code&gt;Linux&lt;/code&gt; was basically created to be similar to &lt;code&gt;UNIX&lt;/code&gt;. So commands using on both operating systems are usually the same. Programming tools, other key components are similar as well. And main part is, you have to pay for a &lt;code&gt;UNIX&lt;/code&gt; kernel but &lt;code&gt;Linux&lt;/code&gt; is totally free and open source.&lt;/p&gt;
-&lt;br/&gt;
 &lt;h3 id=&quot;linux-distributions&quot;&gt;🎬 Linux Distributions&lt;/h3&gt;
 &lt;p&gt;After initial realeses of &lt;code&gt;Linux&lt;/code&gt; in the early &lt;code&gt;1990s&lt;/code&gt;, many bundles of software came to complement the &lt;code&gt;Linux kernel&lt;/code&gt; which were brought by many organizations. These bundles are called &lt;code&gt;distributions&lt;/code&gt;. These are about which version of what software. &lt;code&gt;Packages&lt;/code&gt; are softwares and applications that are bundled. So &lt;code&gt;Linux Distributions&lt;/code&gt; are classified by these package types. There are &lt;code&gt;three&lt;/code&gt; basic types of packages:&lt;/p&gt;
 &lt;ul&gt;
@@ -300,16 +443,7 @@ $ react-native run-android&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 &lt;li&gt;&lt;strong&gt;&lt;a href=&quot;https://lxde.org/get/&quot;&gt;LXDE (Desktop Manager)&lt;/a&gt;&lt;/strong&gt; &lt;code&gt;(e.g. Lubuntu)&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;&lt;a href=&quot;https://www.xfce.org/download&quot;&gt;XFCE (Desktop Manager)&lt;/a&gt;&lt;/strong&gt; &lt;code&gt;(e.g. Xubuntu)&lt;/code&gt; etc.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;br/&gt;
-&lt;p&gt;You can see various types of &lt;code&gt;Linux Distributions&lt;/code&gt; &lt;strong&gt;&lt;a href=&quot;https://distrowatch.com/dwres.php?resource=popularity&quot;&gt;here&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;</content:encoded></item><item><title><![CDATA[Getting Started with Snap]]></title><description><![CDATA[Table of Contents      ✋   Getting Started 
-     🔧   Setting Up 
-     🏃   Install and Run your first Snap 
-     💬   More Features Snap…]]></description><link>https://shahnawaz-pabon.github.io/posts/2019-11-27-getting-started-with-snap/</link><guid isPermaLink="false">https://shahnawaz-pabon.github.io/posts/2019-11-27-getting-started-with-snap/</guid><category><![CDATA[snap]]></category><category><![CDATA[ubuntu]]></category><pubDate>Wed, 27 Nov 2019 00:00:00 GMT</pubDate><content:encoded>&lt;h2 id=&quot;table-of-contents&quot;&gt;Table of Contents&lt;/h2&gt;
-&lt;p&gt;     ✋   &lt;strong&gt;&lt;a href=&quot;#getting-started&quot;&gt;Getting Started&lt;/a&gt;&lt;/strong&gt; &lt;br/&gt;
-     🔧   &lt;strong&gt;&lt;a href=&quot;#setting-up&quot;&gt;Setting Up&lt;/a&gt;&lt;/strong&gt; &lt;br/&gt;
-     🏃   &lt;strong&gt;&lt;a href=&quot;#install-and-run-your-first-snap&quot;&gt;Install and Run your first Snap&lt;/a&gt;&lt;/strong&gt; &lt;br/&gt;
-     💬   &lt;strong&gt;&lt;a href=&quot;#more-features&quot;&gt;More Features&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
-&lt;h3 id=&quot;getting-started&quot;&gt;✋ Getting Started&lt;/h3&gt;
+&lt;p&gt;You can see various types of &lt;code&gt;Linux Distributions&lt;/code&gt; &lt;strong&gt;&lt;a href=&quot;https://distrowatch.com/dwres.php?resource=popularity&quot;&gt;here&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;</content:encoded></item><item><title><![CDATA[Getting Started with Snap]]></title><description><![CDATA[✋ Getting Started Snap (or Snappy package manager) is one of the best software deployment and package management system which is built by…]]></description><link>https://shahnawaz-pabon.github.io/posts/2019-11-27-getting-started-with-snap/</link><guid isPermaLink="false">https://shahnawaz-pabon.github.io/posts/2019-11-27-getting-started-with-snap/</guid><category><![CDATA[snap]]></category><category><![CDATA[ubuntu]]></category><pubDate>Wed, 27 Nov 2019 00:00:00 GMT</pubDate><content:encoded>&lt;h3 id=&quot;getting-started&quot;&gt;✋ Getting Started&lt;/h3&gt;
 &lt;ol&gt;
 &lt;li&gt;Snap (or &lt;code&gt;Snappy&lt;/code&gt; package manager) is one of the best software deployment and package management system which is built by &lt;code&gt;Canonical&lt;/code&gt;.&lt;/li&gt;
 &lt;li&gt;A &lt;code&gt;snap&lt;/code&gt; is a bundle of an app and works across many different Linux distributions as well.&lt;/li&gt;
@@ -324,232 +458,115 @@ $ react-native run-android&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 &lt;li&gt;Cross-Platform&lt;/li&gt;
 &lt;li&gt;Dependency-free&lt;/li&gt;
 &lt;/ul&gt;
-&lt;br/&gt;
 &lt;h3 id=&quot;setting-up&quot;&gt;🔧 Setting Up&lt;/h3&gt;
 &lt;h4 id=&quot;-installing-snapd-on-ubuntu&quot;&gt;📝 Installing &lt;code&gt;snapd&lt;/code&gt; on Ubuntu&lt;/h4&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;install&lt;/span&gt; snapd&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;install&lt;/span&gt; snapd&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;It manages the snap environment on local the system and will include the snap tool for interacting with snaps as well. You can check whether snap is installed or not by running &lt;code&gt;snap version&lt;/code&gt; on the command line:&lt;/p&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ snap version
-snap    &lt;span class=&quot;token number&quot;&gt;2.42&lt;/span&gt;.1
-snapd   &lt;span class=&quot;token number&quot;&gt;2.42&lt;/span&gt;.1
-series  &lt;span class=&quot;token number&quot;&gt;16&lt;/span&gt;
-ubuntu  &lt;span class=&quot;token number&quot;&gt;18.04&lt;/span&gt;
-kernel  &lt;span class=&quot;token number&quot;&gt;5.0&lt;/span&gt;.0-36-generic&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-&lt;br/&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;snap version&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;snap    2.42.1&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;snapd   2.42.1&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;series  16&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;ubuntu  18.04&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;kernel  5.0.0-36-generic&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;h3 id=&quot;install-and-run-your-first-snap&quot;&gt;🏃 Install and Run your first Snap&lt;/h3&gt;
 &lt;h4 id=&quot;-finding-a-snap&quot;&gt;📝 Finding a &lt;code&gt;snap&lt;/code&gt;&lt;/h4&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ snap &lt;span class=&quot;token function&quot;&gt;find&lt;/span&gt; something
-Name                 Version       Publisher       Notes    Summary
-paintsupreme-3d      &lt;span class=&quot;token number&quot;&gt;1.0&lt;/span&gt;.41        braindistrict   -        PaintSupreme 3D
-syncthing            &lt;span class=&quot;token number&quot;&gt;1.3&lt;/span&gt;.1         syncthing✓      -        Open Source Continuous File Synchronization
-openscad-nightly     &lt;span class=&quot;token number&quot;&gt;0&lt;/span&gt;+git.eedfcc4 torsten-paul    -        The Programmers Solid 3D CAD Modeller
-step                 &lt;span class=&quot;token number&quot;&gt;19.08&lt;/span&gt;.0       kde✓            -        Simulate physics experiments
-draftman             &lt;span class=&quot;token number&quot;&gt;1.0&lt;/span&gt;.12        jsseidel        classic  A plain-text draft management tool &lt;span class=&quot;token keyword&quot;&gt;for&lt;/span&gt; novelists.
-spt                  v0.4.0        popey           -        Spotify TUI&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;snap &lt;span class=&quot;token function&quot;&gt;find&lt;/span&gt; something&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;Name                 Version       Publisher       Notes    Summary&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;paintsupreme-3d      1.0.41        braindistrict   -        PaintSupreme 3D&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;syncthing            1.3.1         syncthing✓      -        Open Source Continuous File Synchronization&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;openscad-nightly     0+git.eedfcc4 torsten-paul    -        The Programmers Solid 3D CAD Modeller&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;step                 19.08.0       kde✓            -        Simulate physics experiments&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;draftman             1.0.12        jsseidel        classic  A plain-text draft management tool for novelists.&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;spt                  v0.4.0        popey           -        Spotify TUI&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;&lt;code&gt;snap find &amp;#x3C;search keywords&gt;&lt;/code&gt; queries the store and list the results with their details. &lt;code&gt;✓&lt;/code&gt; indecates that publisher has been verified.&lt;/p&gt;
 &lt;h4 id=&quot;-learning-about-a-snap&quot;&gt;📝 Learning about a &lt;code&gt;snap&lt;/code&gt;&lt;/h4&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ snap info hello
-name:      hello
-summary:   GNU Hello, the &lt;span class=&quot;token string&quot;&gt;&quot;hello world&quot;&lt;/span&gt; snap
-publisher: Canonical✓
-contact:   snaps@canonical.com
-license:   GPL-3.0
-description: &lt;span class=&quot;token operator&quot;&gt;|&lt;/span&gt;
-  GNU hello prints a friendly greeting. This is part of the snapcraft tour at https://snapcraft.io/
-snap-id: mVyGrEwiqSi5PugCwyH7WgpoQLemtTd6
-channels:
-  stable:    &lt;span class=&quot;token number&quot;&gt;2.10&lt;/span&gt;    &lt;span class=&quot;token number&quot;&gt;2019&lt;/span&gt;-04-17 &lt;span class=&quot;token punctuation&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;token number&quot;&gt;38&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;)&lt;/span&gt; 98kB -
-  candidate: &lt;span class=&quot;token number&quot;&gt;2.10&lt;/span&gt;    &lt;span class=&quot;token number&quot;&gt;2017&lt;/span&gt;-05-17 &lt;span class=&quot;token punctuation&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;token number&quot;&gt;20&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;)&lt;/span&gt; 65kB -
-  beta:      &lt;span class=&quot;token number&quot;&gt;2.10&lt;/span&gt;.1  &lt;span class=&quot;token number&quot;&gt;2017&lt;/span&gt;-05-17 &lt;span class=&quot;token punctuation&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;token number&quot;&gt;29&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;)&lt;/span&gt; 65kB -
-  edge:      &lt;span class=&quot;token number&quot;&gt;2.10&lt;/span&gt;.42 &lt;span class=&quot;token number&quot;&gt;2017&lt;/span&gt;-05-17 &lt;span class=&quot;token punctuation&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;token number&quot;&gt;34&lt;/span&gt;&lt;span class=&quot;token punctuation&quot;&gt;)&lt;/span&gt; 65kB -
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;snap info hello&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;name:      hello&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;summary:   GNU Hello, the &amp;quot;hello world&amp;quot; snap&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;publisher: Canonical✓&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;contact:   snaps@canonical.com&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;license:   GPL-3.0&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;description: |&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;  GNU hello prints a friendly greeting. This is part of the snapcraft tour at https://snapcraft.io/&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;snap-id: mVyGrEwiqSi5PugCwyH7WgpoQLemtTd6&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;channels:&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;  stable:    2.10    2019-04-17 (38) 98kB -&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;  candidate: 2.10    2017-05-17 (20) 65kB -&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;  beta:      2.10.1  2017-05-17 (29) 65kB -&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;  edge:      2.10.42 2017-05-17 (34) 65kB -&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;You will know details about a package by running this command.&lt;/p&gt;
 &lt;h4 id=&quot;-install-and-execution&quot;&gt;📝 Install and execution&lt;/h4&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; snap &lt;span class=&quot;token function&quot;&gt;install&lt;/span&gt; hello
-hello &lt;span class=&quot;token number&quot;&gt;2.10&lt;/span&gt; from Canonical✓ installed&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; snap &lt;span class=&quot;token function&quot;&gt;install&lt;/span&gt; hello&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;hello 2.10 from Canonical✓ installed&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;For running the command simply write &lt;code&gt;hello&lt;/code&gt; in the command line.&lt;/p&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ hello
-Hello, world&lt;span class=&quot;token operator&quot;&gt;!&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;hello&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;Hello, world!&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;h4 id=&quot;-keep-tracking-installed-snaps&quot;&gt;📝 Keep tracking installed &lt;code&gt;snaps&lt;/code&gt;&lt;/h4&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ snap list
-Name                  Version                     Rev   Tracking  Publisher   Notes
-core                  &lt;span class=&quot;token number&quot;&gt;16&lt;/span&gt;-2.42.1                   &lt;span class=&quot;token number&quot;&gt;8039&lt;/span&gt;  stable    canonical✓  core
-core18                &lt;span class=&quot;token number&quot;&gt;20191030&lt;/span&gt;                    &lt;span class=&quot;token number&quot;&gt;1265&lt;/span&gt;  stable    canonical✓  base
-gnome-3-28-1804       &lt;span class=&quot;token number&quot;&gt;3.28&lt;/span&gt;.0-16-g27c9498.27c9498  &lt;span class=&quot;token number&quot;&gt;110&lt;/span&gt;   stable/…  canonical✓  -&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;snap list&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;Name                  Version                     Rev   Tracking  Publisher   Notes&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;core                  16-2.42.1                   8039  stable    canonical✓  core&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;core18                20191030                    1265  stable    canonical✓  base&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;gnome-3-28-1804       3.28.0-16-g27c9498.27c9498  110   stable/…  canonical✓  -&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;Installed snaps on your system will be listed by this command.&lt;/p&gt;
 &lt;h4 id=&quot;-refreshing-an-installed-snap&quot;&gt;📝 Refreshing an installed &lt;code&gt;snap&lt;/code&gt;&lt;/h4&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; snap refresh hello
-snap &lt;span class=&quot;token string&quot;&gt;&quot;hello&quot;&lt;/span&gt; has no updates available&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; snap refresh hello&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;snap &amp;quot;hello&amp;quot; has no updates available&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;Above command will check whether a newer version is available or not and it will be downloaded and installed automatically.&lt;/p&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; snap refresh &lt;span class=&quot;token parameter variable&quot;&gt;--channel&lt;/span&gt;&lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt;beta hello
-hello &lt;span class=&quot;token punctuation&quot;&gt;(&lt;/span&gt;beta&lt;span class=&quot;token punctuation&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;token number&quot;&gt;2.10&lt;/span&gt;.1 from Canonical✓ refreshed&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; snap refresh &lt;span class=&quot;token parameter variable&quot;&gt;--channel&lt;/span&gt;&lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt;beta hello&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;hello (beta) 2.10.1 from Canonical✓ refreshed&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;You can change the channel from which your snap will be tracked and refreshed with this single command.&lt;/p&gt;
-&lt;br/&gt;
-&lt;h3 id=&quot;more-features&quot;&gt;💬 More Features &lt;/h3&gt;
+&lt;h3 id=&quot;more-features&quot;&gt;💬 More Features&lt;/h3&gt;
 &lt;h4 id=&quot;-reverting-an-installed-snap&quot;&gt;📝 Reverting an installed &lt;code&gt;snap&lt;/code&gt;&lt;/h4&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; snap revert hello
-hello reverted to &lt;span class=&quot;token number&quot;&gt;2.10&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ snap list &lt;span class=&quot;token parameter variable&quot;&gt;--all&lt;/span&gt; hello
-Name   Version  Rev  Tracking  Publisher   Notes
-hello  &lt;span class=&quot;token number&quot;&gt;2.10&lt;/span&gt;     &lt;span class=&quot;token number&quot;&gt;38&lt;/span&gt;   beta      canonical✓  -
-hello  &lt;span class=&quot;token number&quot;&gt;2.10&lt;/span&gt;.1   &lt;span class=&quot;token number&quot;&gt;29&lt;/span&gt;   beta      canonical✓  disabled&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; snap revert hello&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;hello reverted to 2.10&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;snap list &lt;span class=&quot;token parameter variable&quot;&gt;--all&lt;/span&gt; hello&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;Name   Version  Rev  Tracking  Publisher   Notes&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;hello  2.10     38   beta      canonical✓  -&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;hello  2.10.1   29   beta      canonical✓  disabled&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;Above command will list all &lt;code&gt;revisions&lt;/code&gt; of hello.&lt;/p&gt;
 &lt;p&gt;&lt;em&gt;&lt;code&gt;Revision&lt;/code&gt; is the sequence number which is assigned by the store when it was uploaded&lt;/em&gt;&lt;/p&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ snap list &lt;span class=&quot;token parameter variable&quot;&gt;--all&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;snap list &lt;span class=&quot;token parameter variable&quot;&gt;--all&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;This will list all &lt;code&gt;revisions&lt;/code&gt; available for every installed snaps.&lt;/p&gt;
 &lt;h4 id=&quot;-enabling-and-disabling-a-snap&quot;&gt;📝 Enabling and Disabling a &lt;code&gt;snap&lt;/code&gt;&lt;/h4&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; snap disable hello
-hello disabled
-
-$ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; snap &lt;span class=&quot;token builtin class-name&quot;&gt;enable&lt;/span&gt; hello
-hello enabled&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; snap disable hello&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;hello disabled&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; snap &lt;span class=&quot;token builtin class-name&quot;&gt;enable&lt;/span&gt; hello&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;hello enabled&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;h4 id=&quot;-removing-a-snap&quot;&gt;📝 Removing a &lt;code&gt;snap&lt;/code&gt;&lt;/h4&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; snap remove hello
-hello removed&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-&lt;p&gt;After running this command, all snap’s revisions will be removed. To remove specific revision add &lt;code&gt;--revision=&amp;#x3C;revision-number&gt;&lt;/code&gt; to the remove command.&lt;/p&gt;</content:encoded></item><item><title><![CDATA[Remove files/folders from remote repository]]></title><description><![CDATA[If you want to remove a folder from your git repository then simply run these commands into your terminal.
- Run These commands will remove…]]></description><link>https://shahnawaz-pabon.github.io/posts/2019-11-20-remove-files-folders-from-remote-repo/</link><guid isPermaLink="false">https://shahnawaz-pabon.github.io/posts/2019-11-20-remove-files-folders-from-remote-repo/</guid><category><![CDATA[git]]></category><pubDate>Wed, 20 Nov 2019 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;If you want to remove a folder from your &lt;code&gt;git&lt;/code&gt; repository then simply run these commands into your terminal.
-&lt;br&gt;&lt;/p&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; snap remove hello&lt;/span&gt;
+&lt;span class=&quot;terminal__output&quot;&gt;hello removed&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;After running this command, all snap’s revisions will be removed. To remove specific revision add &lt;code&gt;--revision=&amp;#x3C;revision-number&gt;&lt;/code&gt; to the remove command.&lt;/p&gt;</content:encoded></item><item><title><![CDATA[Remove files/folders from remote repository]]></title><description><![CDATA[If you want to remove a folder from your git repository then simply run these commands into your terminal. Run These commands will remove…]]></description><link>https://shahnawaz-pabon.github.io/posts/2019-11-20-remove-files-folders-from-remote-repo/</link><guid isPermaLink="false">https://shahnawaz-pabon.github.io/posts/2019-11-20-remove-files-folders-from-remote-repo/</guid><category><![CDATA[git]]></category><pubDate>Wed, 20 Nov 2019 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;If you want to remove a folder from your &lt;code&gt;git&lt;/code&gt; repository then simply run these commands into your terminal.&lt;/p&gt;
 &lt;h3 id=&quot;run&quot;&gt;Run&lt;/h3&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ &lt;span class=&quot;token function&quot;&gt;rm&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-rf&lt;/span&gt; folder_name
-$ &lt;span class=&quot;token function&quot;&gt;git&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;add&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;--all&lt;/span&gt;
-$ &lt;span class=&quot;token function&quot;&gt;git&lt;/span&gt; commit &lt;span class=&quot;token parameter variable&quot;&gt;-m&lt;/span&gt; &lt;span class=&quot;token string&quot;&gt;&quot;Your commit message&quot;&lt;/span&gt;
-$ &lt;span class=&quot;token function&quot;&gt;git&lt;/span&gt; push origin &lt;span class=&quot;token string&quot;&gt;&quot;branch_name&quot;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;rm&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;-rf&lt;/span&gt; folder_name&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;git&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;add&lt;/span&gt; &lt;span class=&quot;token parameter variable&quot;&gt;--all&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;git&lt;/span&gt; commit &lt;span class=&quot;token parameter variable&quot;&gt;-m&lt;/span&gt; &lt;span class=&quot;token string&quot;&gt;&quot;Your commit message&quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;git&lt;/span&gt; push origin &lt;span class=&quot;token string&quot;&gt;&quot;branch_name&quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;These commands will remove that folder from your &lt;code&gt;git&lt;/code&gt; repository of that branch.&lt;/p&gt;</content:encoded></item><item><title><![CDATA[Install Jekyll on Ubuntu]]></title><description><![CDATA[Jekyll is one of the popular static site generators. To work with Jekyll, you need to have all the required dependencies. Setup gems…]]></description><link>https://shahnawaz-pabon.github.io/posts/2019-11-13-welcome-to-jekyll/</link><guid isPermaLink="false">https://shahnawaz-pabon.github.io/posts/2019-11-13-welcome-to-jekyll/</guid><category><![CDATA[jekyll]]></category><pubDate>Wed, 13 Nov 2019 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;&lt;code&gt;Jekyll&lt;/code&gt; is one of the popular static site generators. To work with &lt;code&gt;Jekyll&lt;/code&gt;, you need to have all the required dependencies.&lt;/p&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt-get&lt;/span&gt; update
-$ &lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt-get&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;install&lt;/span&gt; ruby-full build-essential zlib1g-dev&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt-get&lt;/span&gt; update&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;sudo&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;apt-get&lt;/span&gt; &lt;span class=&quot;token function&quot;&gt;install&lt;/span&gt; ruby-full build-essential zlib1g-dev&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;Setup gems installation directory for your user account to avoid installing Ruby Gems as the root user. You will found this informed on &lt;a href=&quot;https://jekyllrb.com/&quot;&gt;Jekyll’s website&lt;/a&gt;. So add environment variables to &lt;code&gt;~/.bashrc&lt;/code&gt; file to configure installation path.&lt;/p&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ &lt;span class=&quot;token builtin class-name&quot;&gt;echo&lt;/span&gt; &lt;span class=&quot;token string&quot;&gt;&apos;# Install Ruby Gems to ~/gems&apos;&lt;/span&gt; &lt;span class=&quot;token operator&quot;&gt;&gt;&gt;&lt;/span&gt; ~/.bashrc
-$ &lt;span class=&quot;token builtin class-name&quot;&gt;echo&lt;/span&gt; &lt;span class=&quot;token string&quot;&gt;&apos;export GEM_HOME=&quot;$HOME/gems&quot;&apos;&lt;/span&gt; &lt;span class=&quot;token operator&quot;&gt;&gt;&gt;&lt;/span&gt; ~/.bashrc
-$ &lt;span class=&quot;token builtin class-name&quot;&gt;echo&lt;/span&gt; &lt;span class=&quot;token string&quot;&gt;&apos;export PATH=&quot;$HOME/gems/bin:$PATH&quot;&apos;&lt;/span&gt; &lt;span class=&quot;token operator&quot;&gt;&gt;&gt;&lt;/span&gt; ~/.bashrc
-$ &lt;span class=&quot;token builtin class-name&quot;&gt;source&lt;/span&gt; ~/.bashrc&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token builtin class-name&quot;&gt;echo&lt;/span&gt; &lt;span class=&quot;token string&quot;&gt;&apos;# Install Ruby Gems to ~/gems&apos;&lt;/span&gt; &lt;span class=&quot;token operator&quot;&gt;&gt;&gt;&lt;/span&gt; ~/.bashrc&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token builtin class-name&quot;&gt;echo&lt;/span&gt; &lt;span class=&quot;token string&quot;&gt;&apos;export GEM_HOME=&quot;$HOME/gems&quot;&apos;&lt;/span&gt; &lt;span class=&quot;token operator&quot;&gt;&gt;&gt;&lt;/span&gt; ~/.bashrc&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token builtin class-name&quot;&gt;echo&lt;/span&gt; &lt;span class=&quot;token string&quot;&gt;&apos;export PATH=&quot;$HOME/gems/bin:$PATH&quot;&apos;&lt;/span&gt; &lt;span class=&quot;token operator&quot;&gt;&gt;&gt;&lt;/span&gt; ~/.bashrc&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token builtin class-name&quot;&gt;source&lt;/span&gt; ~/.bashrc&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;Now install Jekyll by running this&lt;/p&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ gem &lt;span class=&quot;token function&quot;&gt;install&lt;/span&gt; jekyll bundler&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;gem &lt;span class=&quot;token function&quot;&gt;install&lt;/span&gt; jekyll bundler&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;To create your own blog and test it, run the following&lt;/p&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ jekyll new myblog
-$ &lt;span class=&quot;token builtin class-name&quot;&gt;cd&lt;/span&gt; myblog
-$ bundle &lt;span class=&quot;token builtin class-name&quot;&gt;exec&lt;/span&gt; jekyll serve&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;jekyll new myblog&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token builtin class-name&quot;&gt;cd&lt;/span&gt; myblog&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;bundle &lt;span class=&quot;token builtin class-name&quot;&gt;exec&lt;/span&gt; jekyll serve&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;Your site will be running on &lt;a href=&quot;http://localhost:4000&quot;&gt;http://localhost:4000&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;Congratulations&lt;/code&gt; you’ve successfully run your own site. &lt;i class=&quot;far fa-grin&quot;&gt;&lt;/i&gt;&lt;/p&gt;</content:encoded></item><item><title><![CDATA[Save username and password in GIT]]></title><description><![CDATA[Run After running this command, when you push to your repository or pull from your repository, you’ll get asked username and password for…]]></description><link>https://shahnawaz-pabon.github.io/posts/2019-11-13-how-to-save-username-and-password-in-git/</link><guid isPermaLink="false">https://shahnawaz-pabon.github.io/posts/2019-11-13-how-to-save-username-and-password-in-git/</guid><category><![CDATA[git]]></category><category><![CDATA[git-config]]></category><pubDate>Wed, 13 Nov 2019 00:00:00 GMT</pubDate><content:encoded>&lt;h3 id=&quot;run&quot;&gt;Run&lt;/h3&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ &lt;span class=&quot;token function&quot;&gt;git&lt;/span&gt; config &lt;span class=&quot;token parameter variable&quot;&gt;--global&lt;/span&gt; credential.helper store&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;git&lt;/span&gt; config &lt;span class=&quot;token parameter variable&quot;&gt;--global&lt;/span&gt; credential.helper store&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;After running this command, when you &lt;strong&gt;push&lt;/strong&gt; to your repository or &lt;strong&gt;pull&lt;/strong&gt; from your repository, you’ll get asked &lt;code&gt;username&lt;/code&gt; and &lt;code&gt;password&lt;/code&gt; for first time.
-Then credentials will be stored into your home directory named &lt;code&gt;.git-credentials&lt;/code&gt; file in plaintext.
-&lt;br/&gt;&lt;/p&gt;
+Then credentials will be stored into your home directory named &lt;code&gt;.git-credentials&lt;/code&gt; file in plaintext.&lt;/p&gt;
 &lt;p&gt;You can use this command to store your credentials into cache memory for specific time(in seconds).&lt;/p&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ &lt;span class=&quot;token function&quot;&gt;git&lt;/span&gt; config &lt;span class=&quot;token parameter variable&quot;&gt;--global&lt;/span&gt; credential.helper &lt;span class=&quot;token string&quot;&gt;&apos;cache --timeout=14400&apos;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-&lt;p&gt;This command will remember your credentials for 4 hours. Your &lt;code&gt;username&lt;/code&gt; and &lt;code&gt;password&lt;/code&gt; will be asked for the first time during &lt;strong&gt;push&lt;/strong&gt; or &lt;strong&gt;pull&lt;/strong&gt; as well.
-&lt;br/&gt;&lt;/p&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;git&lt;/span&gt; config &lt;span class=&quot;token parameter variable&quot;&gt;--global&lt;/span&gt; credential.helper &lt;span class=&quot;token string&quot;&gt;&apos;cache --timeout=14400&apos;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;This command will remember your credentials for 4 hours. Your &lt;code&gt;username&lt;/code&gt; and &lt;code&gt;password&lt;/code&gt; will be asked for the first time during &lt;strong&gt;push&lt;/strong&gt; or &lt;strong&gt;pull&lt;/strong&gt; as well.&lt;/p&gt;
 &lt;p&gt;These commands will store your &lt;code&gt;username, password and email&lt;/code&gt; in &lt;code&gt;.gitconfig&lt;/code&gt; file into your home directory.&lt;/p&gt;
-&lt;div class=fakeMenu&gt;
-  &lt;div class=&quot;fakeButtons fakeClose&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeMinimize&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;fakeButtons fakeZoom&quot;&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;$ &lt;span class=&quot;token function&quot;&gt;git&lt;/span&gt; config &lt;span class=&quot;token parameter variable&quot;&gt;--global&lt;/span&gt; user.name &lt;span class=&quot;token string&quot;&gt;&quot;your username&quot;&lt;/span&gt;
-$ &lt;span class=&quot;token function&quot;&gt;git&lt;/span&gt; config &lt;span class=&quot;token parameter variable&quot;&gt;--global&lt;/span&gt; user.password &lt;span class=&quot;token string&quot;&gt;&quot;your password&quot;&lt;/span&gt;
-$ &lt;span class=&quot;token function&quot;&gt;git&lt;/span&gt; config &lt;span class=&quot;token parameter variable&quot;&gt;--global&lt;/span&gt; user.email &lt;span class=&quot;token string&quot;&gt;&quot;your email&quot;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;div class=&quot;terminal&quot; role=&quot;group&quot; aria-label=&quot;Terminal&quot;&gt;&lt;div class=&quot;terminal__bar&quot; data-label=&quot;Terminal&quot;&gt;&lt;span class=&quot;terminal__dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;gatsby-highlight&quot; data-language=&quot;bash&quot;&gt;&lt;pre tabindex=&quot;0&quot; class=&quot;language-bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;git&lt;/span&gt; config &lt;span class=&quot;token parameter variable&quot;&gt;--global&lt;/span&gt; user.name &lt;span class=&quot;token string&quot;&gt;&quot;your username&quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;git&lt;/span&gt; config &lt;span class=&quot;token parameter variable&quot;&gt;--global&lt;/span&gt; user.password &lt;span class=&quot;token string&quot;&gt;&quot;your password&quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;terminal__command&quot;&gt;&lt;span class=&quot;token function&quot;&gt;git&lt;/span&gt; config &lt;span class=&quot;token parameter variable&quot;&gt;--global&lt;/span&gt; user.email &lt;span class=&quot;token string&quot;&gt;&quot;your email&quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;p&gt;&lt;strong&gt;Storing global email would help you to &lt;a href=&quot;https://help.github.com/en/github/setting-up-and-managing-your-github-profile/why-are-my-contributions-not-showing-up-on-my-profile#contributions-that-are-counted&quot;&gt;count&lt;/a&gt; your github contribution during commits.&lt;/strong&gt;&lt;/p&gt;</content:encoded></item></channel></rss>
