@@ -14,22 +14,12 @@ import "../styles/prose.css";
 import "../styles/post.css";
 
 /**
- * A single post.
- *
- * Three of the older posts carry a hand-written "Table of Contents" section
- * with manually maintained anchors. The generated table of contents would
- * duplicate those, so it is only rendered when the markdown does not already
- * provide one — delete the hand-written section from a post and the generated
- * one takes over.
- */
-const HAS_OWN_TOC = /^#{2,3}[ \t]+table of contents[ \t]*$/im;
-
-/**
  * A one-entry table of contents is noise rather than navigation, so the
  * generated list only renders when there is something to navigate.
  */
 const countEntries = (html) => (html.match(/href="#/g) || []).length;
 
+/** A single post. */
 export default function Post({ data }) {
   const post = data.markdownRemark;
   const articleRef = useRef(null);
@@ -40,16 +30,19 @@ export default function Post({ data }) {
   const image = getImage(post.frontmatter.featuredImage);
   const tags = toArray(post.frontmatter.tags);
   const categories = toArray(post.frontmatter.category);
-  const hasOwnToc = HAS_OWN_TOC.test(post.rawMarkdownBody || "");
-  const showGeneratedToc =
-    !hasOwnToc && countEntries(post.tableOfContents || "") > 1;
+  const hasToc = countEntries(post.tableOfContents || "") > 1;
 
   return (
     <>
       <ReadingProgress targetRef={articleRef} />
 
-      <div className="container container--narrow">
-        <article className="post" ref={articleRef}>
+      <div
+        className={`container ${hasToc ? "container--with-rail" : "container--narrow"}`}
+      >
+        <article
+          className={`post${hasToc ? " post--with-toc" : ""}`}
+          ref={articleRef}
+        >
           <header className="post__header">
             {image && (
               <GatsbyImage
@@ -107,7 +100,7 @@ export default function Post({ data }) {
             )}
           </header>
 
-          {showGeneratedToc && <TableOfContents html={post.tableOfContents} />}
+          {hasToc && <TableOfContents html={post.tableOfContents} />}
 
           {/* Rendered from build-time markdown; the copy buttons are attached
               by useCodeCopy. */}
@@ -160,7 +153,6 @@ export const query = graphql`
   query PostBySlug($slug: String!, $previousSlug: String, $nextSlug: String) {
     markdownRemark(fields: { slug: { eq: $slug } }) {
       html
-      rawMarkdownBody
       tableOfContents(maxDepth: 6)
       timeToRead
       excerpt(pruneLength: 200)

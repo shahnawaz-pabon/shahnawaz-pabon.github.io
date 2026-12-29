@@ -121,9 +121,9 @@ URLs are public.
 ---
 template: post
 title: "Post title"
-featuredImage: "../featuredImages/vim.png"
+featuredImage: "../featuredImages/vim-editor.png"
 date: "2026-01-31"
-author: "Pabon"
+author: "Shahnawaz Hossan"
 profileUrl: "https://github.com/shahnawaz-pabon"
 category:
   - Vim
@@ -135,9 +135,8 @@ tags:
 Body text with `#:balloon:`, which renders an emoji.
 ```
 
-A table of contents is generated from the post's headings, and the card teaser
-comes from the first paragraph — or from an explicit `description:` in the
-frontmatter if you add one.
+A table of contents is generated from the post's headings. Add a `description:`
+to the frontmatter for search results and link previews.
 
 Drafts go in `content/upcoming/`, which is excluded from the build.
 

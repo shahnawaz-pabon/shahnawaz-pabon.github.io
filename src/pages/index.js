@@ -1,10 +1,8 @@
 import React from "react";
 import { graphql, Link } from "gatsby";
+import { GatsbyImage, getImage } from "gatsby-plugin-image";
 
 import AyahWindow from "../components/AyahWindow";
-/* Imported before PostListing on purpose: it brings in the Lottie styles, which
-   /posts/ also loads before the post cards. The same order on both pages stops
-   webpack reporting conflicting CSS. */
 import StackShowcase from "../components/StackShowcase";
 import Seo, { personJsonLd } from "../components/Seo";
 import Icon from "../components/Icon";
@@ -14,17 +12,14 @@ import Typewriter from "../components/Typewriter";
 import ayahs from "../data/ayahs";
 import config from "../data/config";
 import experience from "../data/experience";
-import projects from "../data/projects";
 import stack from "../data/stack";
 import toPostCard from "../utilities/post";
-import stackCloud from "../utilities/stackCloud";
 import "./index.css";
-
-const STACK_WORDS = stackCloud(stack, experience.work, projects);
 
 export default function Home({ data }) {
   const posts = data.allMarkdownRemark.nodes.map(toPostCard);
   const [latest, ...rest] = posts;
+  const latestImage = getImage(latest?.featuredImage);
   const currentJob = experience.work.find((job) => job.current);
   const currentStudy = experience.education.find((entry) => entry.current);
 
@@ -88,7 +83,7 @@ export default function Home({ data }) {
         </div>
       </section>
 
-      <StackShowcase words={STACK_WORDS} groups={stack} />
+      <StackShowcase groups={stack} />
 
       <div className="container">
         {latest && (
@@ -101,24 +96,34 @@ export default function Home({ data }) {
             </p>
 
             <Link to={latest.slug} className="featured-card reveal">
-              <span className="featured-card__eyebrow">
-                {latest.category[0] && (
-                  <span className="featured-card__category">
-                    {latest.category[0]}
-                  </span>
-                )}
-                <time dateTime={latest.dateISO}>{latest.date}</time>
-                <span aria-hidden="true">·</span>
-                <span>{latest.timeToRead} min read</span>
-              </span>
+              {latestImage && (
+                <span className="featured-card__media" aria-hidden="true">
+                  <GatsbyImage
+                    image={latestImage}
+                    alt=""
+                    className="featured-card__image"
+                  />
+                </span>
+              )}
 
-              <h2 className="featured-card__title">{latest.title}</h2>
+              <span className="featured-card__body">
+                <span className="featured-card__eyebrow">
+                  {latest.category[0] && (
+                    <span className="featured-card__category">
+                      {latest.category[0]}
+                    </span>
+                  )}
+                  <time dateTime={latest.dateISO}>{latest.date}</time>
+                  <span aria-hidden="true">·</span>
+                  <span>{latest.timeToRead} min read</span>
+                </span>
 
-              <p className="featured-card__excerpt">{latest.excerpt}</p>
+                <h2 className="featured-card__title">{latest.title}</h2>
 
-              <span className="featured-card__cta">
-                Read the post
-                <Icon name="arrow-right" />
+                <span className="featured-card__cta">
+                  Read the post
+                  <Icon name="arrow-right" />
+                </span>
               </span>
             </Link>
           </section>

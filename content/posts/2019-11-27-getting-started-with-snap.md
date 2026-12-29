@@ -1,9 +1,9 @@
 ---
 template: post
 title: 'Getting Started with Snap'
-featuredImage: '../featuredImages/terminal.png'
+featuredImage: '../featuredImages/snap-packages.png'
 date: '2019-11-27'
-author: 'Pabon'
+author: 'Shahnawaz Hossan'
 profileUrl: 'https://github.com/shahnawaz-pabon'
 category:
   - Ubuntu
@@ -12,13 +12,7 @@ tags:
   - ubuntu
 ---
 
-## Table of Contents
-&nbsp;&nbsp;&nbsp;&nbsp; #:hand: &nbsp; **[Getting Started](#getting-started)** <br/>
-&nbsp;&nbsp;&nbsp;&nbsp; #:wrench: &nbsp; **[Setting Up](#setting-up)** <br/>
-&nbsp;&nbsp;&nbsp;&nbsp; #:running: &nbsp; **[Install and Run your first Snap](#install-and-run-your-first-snap)** <br/>
-&nbsp;&nbsp;&nbsp;&nbsp; #:speech_balloon: &nbsp; **[More Features](#more-features)**
-
-<h3 id="getting-started">#:hand: Getting Started</h3>
+### #:hand: Getting Started {#getting-started}
 
 1. Snap (or `Snappy` package manager) is one of the best software deployment and package management system which is built by `Canonical`.
 2. A `snap` is a bundle of an app and works across many different Linux distributions as well.
@@ -26,35 +20,21 @@ tags:
 4. These are disclosable and installable from the `Snap Store`.
 5. `snapd` is the tool for using `snaps`.
 
-
 The system is actually designed for **IoT, Cloud and Desktop Computing** that are
 * Easy to install
 * Secured
 * Cross-Platform
 * Dependency-free
 
-<br/>
-<h3 id="setting-up">#:wrench: Setting Up</h3>
+### #:wrench: Setting Up {#setting-up}
 
 #### #:pencil: Installing `snapd` on Ubuntu
-
-<div class=fakeMenu>
-  <div class="fakeButtons fakeClose"></div>
-  <div class="fakeButtons fakeMinimize"></div>
-  <div class="fakeButtons fakeZoom"></div>
-</div>
 
 ```bash
 $ sudo apt install snapd
 ```
 
 It manages the snap environment on local the system and will include the snap tool for interacting with snaps as well. You can check whether snap is installed or not by running `snap version` on the command line:
-
-<div class=fakeMenu>
-  <div class="fakeButtons fakeClose"></div>
-  <div class="fakeButtons fakeMinimize"></div>
-  <div class="fakeButtons fakeZoom"></div>
-</div>
 
 ```bash
 $ snap version
@@ -65,16 +45,9 @@ ubuntu  18.04
 kernel  5.0.0-36-generic
 ```
 
-<br/>
-<h3 id="install-and-run-your-first-snap">#:running: Install and Run your first Snap</h3>
+### #:running: Install and Run your first Snap {#install-and-run-your-first-snap}
 
 #### #:pencil: Finding a `snap`
-
-<div class=fakeMenu>
-  <div class="fakeButtons fakeClose"></div>
-  <div class="fakeButtons fakeMinimize"></div>
-  <div class="fakeButtons fakeZoom"></div>
-</div>
 
 ```bash
 $ snap find something
@@ -89,14 +62,7 @@ spt                  v0.4.0        popey           -        Spotify TUI
 
 `snap find <search keywords>` queries the store and list the results with their details. `✓` indecates that publisher has been verified.
 
-
 #### #:pencil: Learning about a `snap`
-
-<div class=fakeMenu>
-  <div class="fakeButtons fakeClose"></div>
-  <div class="fakeButtons fakeMinimize"></div>
-  <div class="fakeButtons fakeZoom"></div>
-</div>
 
 ```bash
 $ snap info hello
@@ -118,14 +84,7 @@ channels:
 
 You will know details about a package by running this command.
 
-
 #### #:pencil: Install and execution
-
-<div class=fakeMenu>
-  <div class="fakeButtons fakeClose"></div>
-  <div class="fakeButtons fakeMinimize"></div>
-  <div class="fakeButtons fakeZoom"></div>
-</div>
 
 ```bash
 $ sudo snap install hello
@@ -134,25 +93,12 @@ hello 2.10 from Canonical✓ installed
 
 For running the command simply write `hello` in the command line.
 
-<div class=fakeMenu>
-  <div class="fakeButtons fakeClose"></div>
-  <div class="fakeButtons fakeMinimize"></div>
-  <div class="fakeButtons fakeZoom"></div>
-</div>
-
 ```bash
 $ hello
 Hello, world!
 ```
 
-
 #### #:pencil: Keep tracking installed `snaps`
-
-<div class=fakeMenu>
-  <div class="fakeButtons fakeClose"></div>
-  <div class="fakeButtons fakeMinimize"></div>
-  <div class="fakeButtons fakeZoom"></div>
-</div>
 
 ```bash
 $ snap list
@@ -164,14 +110,7 @@ gnome-3-28-1804       3.28.0-16-g27c9498.27c9498  110   stable/…  canonical✓
 
 Installed snaps on your system will be listed by this command.
 
-
 #### #:pencil: Refreshing an installed `snap`
-
-<div class=fakeMenu>
-  <div class="fakeButtons fakeClose"></div>
-  <div class="fakeButtons fakeMinimize"></div>
-  <div class="fakeButtons fakeZoom"></div>
-</div>
 
 ```bash
 $ sudo snap refresh hello
@@ -180,12 +119,6 @@ snap "hello" has no updates available
 
 Above command will check whether a newer version is available or not and it will be downloaded and installed automatically.
 
-<div class=fakeMenu>
-  <div class="fakeButtons fakeClose"></div>
-  <div class="fakeButtons fakeMinimize"></div>
-  <div class="fakeButtons fakeZoom"></div>
-</div>
-
 ```bash
 $ sudo snap refresh --channel=beta hello
 hello (beta) 2.10.1 from Canonical✓ refreshed
@@ -193,27 +126,14 @@ hello (beta) 2.10.1 from Canonical✓ refreshed
 
 You can change the channel from which your snap will be tracked and refreshed with this single command.
 
-<br/>
-<h3 id="more-features">#:speech_balloon: More Features </h3>
+### #:speech_balloon: More Features {#more-features}
 
 #### #:pencil: Reverting an installed `snap`
-
-<div class=fakeMenu>
-  <div class="fakeButtons fakeClose"></div>
-  <div class="fakeButtons fakeMinimize"></div>
-  <div class="fakeButtons fakeZoom"></div>
-</div>
 
 ```bash
 $ sudo snap revert hello
 hello reverted to 2.10
 ```
-
-<div class=fakeMenu>
-  <div class="fakeButtons fakeClose"></div>
-  <div class="fakeButtons fakeMinimize"></div>
-  <div class="fakeButtons fakeZoom"></div>
-</div>
 
 ```bash
 $ snap list --all hello
@@ -226,26 +146,13 @@ Above command will list all `revisions` of hello.
 
 *`Revision` is the sequence number which is assigned by the store when it was uploaded*
 
-<div class=fakeMenu>
-  <div class="fakeButtons fakeClose"></div>
-  <div class="fakeButtons fakeMinimize"></div>
-  <div class="fakeButtons fakeZoom"></div>
-</div>
-
 ```bash
 $ snap list --all
 ```
 
 This will list all `revisions` available for every installed snaps.
 
-
 #### #:pencil: Enabling and Disabling a `snap`
-
-<div class=fakeMenu>
-  <div class="fakeButtons fakeClose"></div>
-  <div class="fakeButtons fakeMinimize"></div>
-  <div class="fakeButtons fakeZoom"></div>
-</div>
 
 ```bash
 $ sudo snap disable hello
@@ -255,14 +162,7 @@ $ sudo snap enable hello
 hello enabled
 ```
 
-
 #### #:pencil: Removing a `snap`
-
-<div class=fakeMenu>
-  <div class="fakeButtons fakeClose"></div>
-  <div class="fakeButtons fakeMinimize"></div>
-  <div class="fakeButtons fakeZoom"></div>
-</div>
 
 ```bash
 $ sudo snap remove hello

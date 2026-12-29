@@ -1,0 +1,17 @@
+{
+  "name": "gatsby-remark-terminal",
+  "version": "1.0.0",
+  "description": "Renders fenced code blocks as terminal windows and marks the commands in shell sessions",
+  "main": "index.js",
+  "license": "MIT",
+  "keywords": [
+    "gatsby",
+    "gatsby-plugin",
+    "remark",
+    "terminal"
+  ],
+  "peerDependencies": {
+    "gatsby": "^5.0.0",
+    "gatsby-remark-prismjs": "^7.0.0"
+  }
+}

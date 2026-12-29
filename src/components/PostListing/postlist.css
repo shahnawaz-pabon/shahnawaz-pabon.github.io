@@ -6,10 +6,16 @@
   list-style: none;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 600px) {
   .post-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .post-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -23,9 +29,9 @@
 
 .post-card {
   display: flex;
-  gap: 1rem;
+  flex-direction: column;
   height: 100%;
-  padding: 1.25rem;
+  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
@@ -44,26 +50,35 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Featured image
+   Cover
    ---------------------------------------------------------------------------
-   The source images are small square icons (100-692px) with transparent
-   backgrounds, so they are shown as a modest tile rather than stretched across
-   a wide hero crop, and with no tint or placeholder behind them — anything
-   behind a transparent PNG reads as a shadow around the artwork. */
+   The art is a square icon, so it sits on a soft wash instead of being cropped
+   to fill the cover. */
 
 .post-card__media {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 72px;
-  height: 72px;
+  display: grid;
+  flex: none;
+  place-items: center;
+  height: 164px;
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(70% 110% at 0% 0%, var(--home-wash-1), transparent 70%),
+    radial-gradient(70% 110% at 100% 100%, var(--home-wash-2), transparent 70%),
+    var(--bg-subtle);
 }
 
 .post-card__image,
+.post-card__monogram {
+  width: 92px;
+  height: 92px;
+  transition: transform var(--speed) var(--ease);
+}
+
+.post-card:hover .post-card__image {
+  transform: scale(1.06);
+}
+
 .post-card__img {
-  width: 100%;
-  height: 100%;
   object-fit: contain;
 }
 
@@ -72,9 +87,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 100%;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius);
   background: var(--accent-soft);
   color: var(--accent);
   font-size: var(--step-3);
@@ -87,9 +100,11 @@
 
 .post-card__body {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.5rem;
   min-width: 0;
+  padding: 1.1rem 1.25rem 1.25rem;
 }
 
 .post-card__eyebrow {
@@ -118,17 +133,13 @@
   color: var(--accent);
 }
 
-.post-card__excerpt {
-  color: var(--text-muted);
-  font-size: var(--step--1);
-  line-height: 1.6;
-}
-
 .post-card__tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-  margin-top: 0.2rem;
+  /* Lines the tags up along the bottom of a row of cards. */
+  margin-top: auto;
+  padding-top: 0.35rem;
 }
 
 .post-card__tags .chip {

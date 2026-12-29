@@ -3,7 +3,7 @@ template: post
 title:  'React Native Signed APK'
 featuredImage: '../featuredImages/react-native.png'
 date: '2020-06-02'
-author: 'Pabon'
+author: 'Shahnawaz Hossan'
 profileUrl: 'https://github.com/shahnawaz-pabon'
 category:
   - ReactNative

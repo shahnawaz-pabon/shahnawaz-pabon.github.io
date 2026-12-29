@@ -20,13 +20,6 @@
   padding: 0 var(--gutter);
 }
 
-.stack__intro {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-}
-
 .stack__eyebrow {
   margin: 0;
   color: var(--spotlight-text);
@@ -51,86 +44,227 @@
   color: var(--text-muted);
 }
 
-/* ---------------------------------------------------------------------------
-   Area buttons
-   --------------------------------------------------------------------------- */
-
-.stack__areas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.75rem;
+.stack__board {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2.5rem;
 }
 
-.stack__areas .chip {
-  font-family: inherit;
+/* ---------------------------------------------------------------------------
+   Layers
+   --------------------------------------------------------------------------- */
+
+.stack__layers {
+  display: grid;
+  max-width: 420px;
+  /* Room for the bottom slab, which hangs below its row. */
+  padding-bottom: 1.5rem;
+}
+
+.stack__layer {
+  position: relative;
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.stack__slab {
+  align-self: start;
+  width: 124px;
+  height: auto;
+  margin-top: -11px;
+  overflow: visible;
+  stroke-linejoin: round;
+  transition: transform var(--speed) var(--ease);
+}
+
+.stack__slab g {
+  transition: opacity var(--speed) var(--ease);
+}
+
+.stack__slab-back {
+  fill: var(--bg-subtle);
+}
+
+.stack__slab g path {
+  fill: var(--layer);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.stack__slab-left {
+  filter: brightness(0.82);
+}
+
+.stack__slab-right {
+  filter: brightness(0.66);
+}
+
+.stack__layer-name {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.stack__layer-count {
+  min-width: 2rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--layer);
+  font-size: var(--step--1);
+  font-weight: 700;
+  text-align: center;
+}
+
+.stack__layer:hover .stack__slab,
+.stack__layer[aria-pressed="true"] .stack__slab {
+  transform: translateX(12px);
+}
+
+.stack__layer:hover .stack__layer-name,
+.stack__layer[aria-pressed="true"] .stack__layer-name {
+  color: var(--layer);
+}
+
+.stack__layer[aria-pressed="true"] .stack__layer-name {
+  font-weight: 700;
+}
+
+.has-selection .stack__layer[aria-pressed="false"] .stack__slab g {
+  opacity: 0.35;
+}
+
+.stack__note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  min-height: 2rem;
+  margin: 0.75rem 0 0;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+}
+
+.stack__reset {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
   cursor: pointer;
 }
 
 /* ---------------------------------------------------------------------------
-   Word cloud
+   Technologies
    --------------------------------------------------------------------------- */
 
-.stack__cloud {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem clamp(0.9rem, 2.5vw, 1.75rem);
-  max-width: 940px;
-  margin: 2.5rem auto 0;
+.stack__tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+  gap: 0.6rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.stack__word {
-  color: var(--text-muted);
-  font-weight: 500;
-  line-height: 1.25;
-  transition: opacity var(--speed) var(--ease);
-}
-
-.stack__word--1 {
-  font-size: clamp(1rem, 2vw, 1.25rem);
-}
-
-/* Alternate the quiet words, so the cloud has some texture. */
-.stack__word--1:nth-child(3n) {
-  color: var(--spotlight-text);
-}
-
-.stack__word--2 {
+.stack__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 88px;
+  padding: 0.6rem 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
   color: var(--text);
-  font-size: clamp(1.4rem, 3.2vw, 2rem);
-  font-weight: 700;
-}
-
-.stack__word--3,
-.stack__word--4 {
-  color: var(--spotlight-text);
-  background: var(--spotlight-text-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.stack__word--3 {
-  font-size: clamp(1.9rem, 4.6vw, 2.9rem);
-}
-
-.stack__word--4 {
-  font-size: clamp(2.3rem, 6vw, 3.8rem);
-}
-
-.stack__word.is-faded {
-  opacity: 0.22;
-}
-
-.stack__note {
-  margin: 2rem 0 0;
-  color: var(--text-muted);
-  font-size: var(--step--1);
+  font-size: 0.75rem;
+  line-height: 1.2;
   text-align: center;
+  transition:
+    opacity var(--speed) var(--ease),
+    border-color var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease);
+}
+
+.stack__logo {
+  width: 28px;
+  height: 28px;
+  color: var(--layer);
+}
+
+.stack__tile.is-lit {
+  border-color: var(--layer);
+  box-shadow: var(--shadow-md);
+}
+
+.stack__tile.is-faded {
+  opacity: 0.25;
+}
+
+/* Phones: small labels that flow, or the wall would take several screens. */
+@media (max-width: 599px) {
+  .stack__tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .stack__tile {
+    flex-direction: row;
+    gap: 0.4rem;
+    min-height: 0;
+    padding: 0.4rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+  }
+
+  .stack__logo {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (min-width: 960px) {
+  .stack__board {
+    grid-template-columns: 370px minmax(0, 1fr);
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  .stack__layer {
+    grid-template-columns: 146px minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    height: 58px;
+  }
+
+  .stack__slab {
+    width: 146px;
+    margin-top: -12px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .stack__board {
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .stack__tiles {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 }

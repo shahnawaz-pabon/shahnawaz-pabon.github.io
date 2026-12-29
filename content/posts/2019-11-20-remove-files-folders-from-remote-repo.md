@@ -1,9 +1,9 @@
 ---
 template: post
 title: 'Remove files/folders from remote repository'
-featuredImage: '../featuredImages/git.png'
+featuredImage: '../featuredImages/git-remove-folder.png'
 date: '2019-11-20'
-author: 'Pabon'
+author: 'Shahnawaz Hossan'
 profileUrl: 'https://github.com/shahnawaz-pabon'
 category:
     - Git
@@ -12,15 +12,8 @@ tags:
 ---
 
 If you want to remove a folder from your `git` repository then simply run these commands into your terminal.
-<br>
 
 ### Run
-
-<div class=fakeMenu>
-  <div class="fakeButtons fakeClose"></div>
-  <div class="fakeButtons fakeMinimize"></div>
-  <div class="fakeButtons fakeZoom"></div>
-</div>
 
 ```bash
 $ rm -rf folder_name

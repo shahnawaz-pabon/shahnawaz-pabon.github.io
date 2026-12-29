@@ -9,9 +9,6 @@ export const toArray = (value) => {
  * archive components work with, so none of them need to know the GraphQL
  * structure. Paired with the `PostCardFields` fragment in
  * src/components/PostListing/index.js.
- *
- * `cardExcerpt` is computed at build time in gatsby-node.js (see
- * src/utilities/excerpt.js) so no component has to sanitise raw excerpts.
  */
 export default function toPostCard(node) {
   return {
@@ -19,7 +16,6 @@ export default function toPostCard(node) {
     title: node.frontmatter.title,
     date: node.frontmatter.date,
     dateISO: node.frontmatter.dateISO,
-    excerpt: node.fields.cardExcerpt || "",
     timeToRead: node.timeToRead,
     category: toArray(node.frontmatter.category),
     tags: toArray(node.frontmatter.tags),

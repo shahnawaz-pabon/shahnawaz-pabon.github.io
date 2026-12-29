@@ -1,53 +1,174 @@
+/* Small screens: a card with the numbered main sections. */
 .toc {
-  padding: 1.25rem 1.5rem;
+  margin-bottom: 2.5rem;
+  padding: 1.25rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: var(--bg-subtle);
+  background:
+    radial-gradient(70% 120% at 0% 0%, var(--home-wash-1), transparent 70%),
+    radial-gradient(70% 120% at 100% 100%, var(--home-wash-2), transparent 70%),
+    var(--surface);
 }
 
 .toc__heading {
   margin: 0 0 0.75rem;
-  color: var(--text-faint);
-  font-size: var(--step--1);
+  color: var(--spotlight-text);
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+/* The track is only drawn beside the rail on wide screens. */
+.toc__line {
+  display: none;
 }
 
 .toc__body ul {
   margin: 0;
-  padding-left: 1.1rem;
+  padding: 0;
   list-style: none;
 }
 
-.toc__body li {
-  position: relative;
-  margin: 0.3rem 0;
+/* Items with children are wrapped in a paragraph. */
+.toc__body p {
+  margin: 0;
 }
 
-/* Custom marker so nested levels stay readable. */
-.toc__body li::before {
-  content: "";
-  position: absolute;
-  left: -0.85rem;
-  top: 0.7em;
-  width: 5px;
-  height: 1px;
-  background: var(--border-strong);
+.toc__body > ul {
+  display: grid;
+  gap: 0.15rem 1.5rem;
+  counter-reset: section;
+}
+
+.toc__body > ul > li {
+  counter-increment: section;
 }
 
 .toc__body ul ul {
-  margin-top: 0.3rem;
-  padding-left: 1rem;
+  display: none;
 }
 
 .toc__body a {
-  color: var(--text-muted);
+  position: relative;
+  display: block;
+  padding: 0.45rem 0 0.45rem 2rem;
+  color: var(--text);
   font-size: var(--step--1);
+  line-height: 1.45;
   text-decoration: none;
+  transition: color var(--speed) var(--ease);
+}
+
+.toc__body > ul > li > a::before,
+.toc__body > ul > li > p > a::before {
+  content: counter(section, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  color: var(--spotlight-text);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
 }
 
 .toc__body a:hover {
   color: var(--accent);
-  text-decoration: underline;
+}
+
+.toc__body code {
+  font-family: var(--font-mono);
+}
+
+@media (min-width: 600px) and (max-width: 1179px) {
+  .toc__body > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Wide screens: a quiet rail that follows the reader. */
+@media (min-width: 1180px) {
+  .toc {
+    position: sticky;
+    top: calc(var(--nav-height) + 2rem);
+    max-height: calc(100vh - var(--nav-height) - 4rem);
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    scrollbar-width: thin;
+  }
+
+  .toc__heading {
+    padding-left: 1rem;
+  }
+
+  .toc__track {
+    position: relative;
+  }
+
+  .toc__line {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--border-strong);
+    stroke-width: 2;
+    pointer-events: none;
+  }
+
+  .toc__snake {
+    stroke: var(--spotlight-text);
+    stroke-linecap: round;
+    stroke-width: 3.5;
+    opacity: 0;
+    transition:
+      stroke-dasharray 600ms var(--ease),
+      stroke-dashoffset 600ms var(--ease),
+      opacity var(--speed) var(--ease);
+  }
+
+  .toc__snake.is-visible {
+    opacity: 1;
+  }
+
+  .toc__body > ul {
+    gap: 0;
+  }
+
+  .toc__body ul ul {
+    display: block;
+  }
+
+  .toc__body a {
+    padding: 0.32rem 0.5rem 0.32rem 1.1rem;
+    color: var(--text-muted);
+  }
+
+  .toc__body > ul > li > a,
+  .toc__body > ul > li > p > a {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .toc__body > ul > li > a::before,
+  .toc__body > ul > li > p > a::before {
+    content: none;
+  }
+
+  .toc__body ul ul a {
+    padding-left: 2rem;
+    font-size: 0.8125rem;
+  }
+
+  .toc__body a[aria-current] {
+    color: var(--spotlight-text);
+  }
+
+  .toc__body a:focus-visible {
+    outline-offset: -2px;
+  }
 }

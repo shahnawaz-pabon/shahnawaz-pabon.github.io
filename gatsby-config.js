@@ -51,12 +51,15 @@ module.exports = {
           `gatsby-remark-smartypants`,
           {
             resolve: `gatsby-remark-autolink-headers`,
-            options: { icon: false, className: `heading-anchor` },
+            options: {
+              icon: false,
+              className: `heading-anchor`,
+              // `## Title {#id}` sets the anchor by hand.
+              enableCustomId: true,
+            },
           },
-          {
-            resolve: `gatsby-remark-prismjs`,
-            options: { noInlineHighlight: true },
-          },
+          // Local plugin. It runs gatsby-remark-prismjs itself.
+          `gatsby-remark-terminal`,
         ],
       },
     },
