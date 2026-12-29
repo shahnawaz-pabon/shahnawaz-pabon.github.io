@@ -3,7 +3,7 @@ import React from "react";
 import Icon from "../Icon";
 import OwnChatLogo from "../OwnChatLogo";
 
-/** Project logos, by the `logo` key in src/data/projects.js. */
+/** Logos that replace the title text, by the `logo` key in projects.js. */
 const LOGOS = { "own-chat": OwnChatLogo };
 
 const formatCount = (value) =>
@@ -38,14 +38,9 @@ export default function ProjectCard({ project, stats, isFeatured = false }) {
       {isFeatured && <p className="project-card__label">Featured project</p>}
 
       <header className="project-card__header">
-        {Logo ? (
-          <div className="project-card__brand">
-            <Logo />
-            <h2 className="project-card__title">{project.title}</h2>
-          </div>
-        ) : (
-          <h2 className="project-card__title">{project.title}</h2>
-        )}
+        <h2 className="project-card__title">
+          {Logo ? <Logo /> : project.title}
+        </h2>
 
         {hasStats && (
           <p className="project-card__stats">

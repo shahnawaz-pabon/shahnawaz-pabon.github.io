@@ -8,7 +8,8 @@
  *
  * `featured: true` marks the one project shown large at the start of the grid.
  *
- * `logo` is optional and names an entry in `LOGOS` in ProjectCard.
+ * `logo` is optional and names an entry in `LOGOS` in ProjectCard, which is
+ * shown in place of the title text.
  */
 const projects = [
   {
