@@ -1,6 +1,10 @@
 import React from "react";
 
 import Icon from "../Icon";
+import OwnChatLogo from "../OwnChatLogo";
+
+/** Project logos, by the `logo` key in src/data/projects.js. */
+const LOGOS = { "own-chat": OwnChatLogo };
 
 const formatCount = (value) =>
   value >= 1000 ? `${(value / 1000).toFixed(1)}k` : String(value);
@@ -25,6 +29,7 @@ export default function ProjectCard({ project, stats, isFeatured = false }) {
   const hasStats =
     stats && typeof stats.stars === "number" && typeof stats.forks === "number";
   const pushedAt = formatDate(stats?.pushedAt);
+  const Logo = LOGOS[project.logo];
 
   return (
     <article
@@ -33,7 +38,14 @@ export default function ProjectCard({ project, stats, isFeatured = false }) {
       {isFeatured && <p className="project-card__label">Featured project</p>}
 
       <header className="project-card__header">
-        <h2 className="project-card__title">{project.title}</h2>
+        {Logo ? (
+          <div className="project-card__brand">
+            <Logo />
+            <h2 className="project-card__title">{project.title}</h2>
+          </div>
+        ) : (
+          <h2 className="project-card__title">{project.title}</h2>
+        )}
 
         {hasStats && (
           <p className="project-card__stats">

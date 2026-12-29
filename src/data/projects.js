@@ -7,15 +7,26 @@
  * `demo` and `guide` are optional; their buttons only render when present.
  *
  * `featured: true` marks the one project shown large at the start of the grid.
+ *
+ * `logo` is optional and names an entry in `LOGOS` in ProjectCard.
  */
 const projects = [
+  {
+    title: "Own Chat",
+    description:
+      "A chat app for any OpenAI-compatible API, such as OpenRouter, Ollama or LM Studio. Bring your own key or server: no account, no tracking, and chats stay in your browser.",
+    repo: "shahnawaz-pabon/own-chat",
+    demo: "https://shahnawaz-pabon.github.io/own-chat/",
+    featured: true,
+    logo: "own-chat",
+    tags: ["Next.js", "TypeScript", "React", "Tailwind CSS"],
+  },
   {
     title: "Open Docs",
     description:
       "An open-source documentation template for TypeScript projects: runtime MDX, ⌘K fuzzy search, dark mode and WCAG AA, with no framework lock-in.",
     repo: "shahnawaz-pabon/open-docs",
     demo: "https://shahnawaz-pabon.github.io/open-docs/",
-    featured: true,
     tags: ["Next.js", "TypeScript", "MDX", "Tailwind CSS"],
   },
   {

@@ -1,0 +1,6 @@
+/* Sized up front, so nothing moves when the player arrives. */
+.own-chat-logo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
