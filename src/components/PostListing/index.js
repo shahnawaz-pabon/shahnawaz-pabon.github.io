@@ -14,7 +14,6 @@ export const postCardFields = graphql`
     timeToRead
     fields {
       slug
-      cardExcerpt
     }
     frontmatter {
       title
@@ -92,10 +91,6 @@ export default function PostListing({ posts, emptyMessage, titleLevel = 3 }) {
                 </span>
 
                 <Title className="post-card__title">{post.title}</Title>
-
-                {post.excerpt && (
-                  <span className="post-card__excerpt">{post.excerpt}</span>
-                )}
 
                 {tags.length > 0 && (
                   <span className="post-card__tags">

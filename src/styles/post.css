@@ -8,11 +8,48 @@
   border-bottom: 1px solid var(--border);
 }
 
+/* On wide screens the table of contents sits beside the article. */
+@media (min-width: 1180px) {
+  .container--with-rail {
+    max-width: 1240px;
+  }
+
+  .post--with-toc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    grid-template-rows: auto 1fr;
+    column-gap: 4rem;
+  }
+
+  .post--with-toc > .post__header,
+  .post--with-toc > .post__body {
+    grid-column: 1;
+    min-width: 0;
+  }
+
+  .post--with-toc > .toc {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: start;
+  }
+
+  /* Keeps what follows the article as wide as the article. */
+  .container--with-rail > :not(.post) {
+    margin-right: calc(250px + 4rem);
+  }
+}
+
+@media (max-width: 1179px) {
+  .container--with-rail {
+    max-width: var(--article-width);
+  }
+}
+
 /* Plain artwork on the page background: the source PNGs are transparent, so a
    tint or a blur placeholder behind them would read as a shadow. */
 .post__image {
-  width: 72px;
-  height: 72px;
+  width: 96px;
+  height: 96px;
   margin-bottom: 1.25rem;
 }
 

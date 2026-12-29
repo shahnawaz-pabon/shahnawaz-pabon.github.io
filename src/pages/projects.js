@@ -3,7 +3,6 @@ import { graphql } from "gatsby";
 
 import ProjectCard from "../components/ProjectCard";
 import Seo from "../components/Seo";
-import TilesAssembling from "../components/TilesAssembling";
 import config from "../data/config";
 import projects from "../data/projects";
 import "../styles/project.css";
@@ -31,14 +30,13 @@ export default function Projects({ data }) {
 
   return (
     <div className="container">
-      <div className="section-heading section-heading--illustrated">
+      <div className="section-heading">
         <div>
           <h1>Projects</h1>
           <p className="projects__count">
             {projects.length} things I have built, most of them open source.
           </p>
         </div>
-        <TilesAssembling />
       </div>
 
       <div className="projects-grid">

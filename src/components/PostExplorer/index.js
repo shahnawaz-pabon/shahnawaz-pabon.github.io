@@ -1,7 +1,6 @@
 import React, { useDeferredValue, useMemo, useState } from "react";
 import { Link } from "gatsby";
 
-import EmptySearch from "../EmptySearch";
 import Icon from "../Icon";
 import PostListing from "../PostListing";
 import slugify from "../../utilities/slugify";
@@ -57,12 +56,7 @@ export default function PostExplorer({
       if (tag && !post.tags.includes(tag)) return false;
       if (!needle) return true;
 
-      const haystack = [
-        post.title,
-        post.excerpt,
-        ...post.tags,
-        ...post.category,
-      ]
+      const haystack = [post.title, ...post.tags, ...post.category]
         .join(" ")
         .toLowerCase();
 
@@ -161,11 +155,11 @@ export default function PostExplorer({
       {/* The explorer only appears on the posts and archive pages, where it
           follows the page's <h1> directly — so the cards are <h2>s here,
           unlike the home page where they sit under an <h2> already. */}
-      {results.length > 0 ? (
-        <PostListing posts={results} titleLevel={2} />
-      ) : (
-        <EmptySearch message="No posts match your filters." />
-      )}
+      <PostListing
+        posts={results}
+        titleLevel={2}
+        emptyMessage="No posts match your filters."
+      />
 
       {facets.tags.length > 0 && showFacets && (
         <p className="explorer__browse">

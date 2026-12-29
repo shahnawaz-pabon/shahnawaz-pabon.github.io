@@ -1,40 +1,53 @@
 import { useEffect } from "react";
 
 /**
- * Adds a copy button to every code block inside `containerRef`.
+ * What a reader wants on their clipboard: only the commands of a shell session,
+ * without its output and comments, or the whole block for anything else.
+ */
+const textToCopy = (code) => {
+  const commands = [...code.querySelectorAll(".terminal__command")];
+
+  return commands.length > 0
+    ? commands.map((command) => command.textContent).join("\n")
+    : code.textContent.trimEnd();
+};
+
+/**
+ * Adds a copy button to the title bar of every terminal window inside
+ * `containerRef`. The windows are built by plugins/gatsby-remark-terminal.
  *
- * This replaces a global `onRouteUpdate` hook that appended a button to every
+ * This replaced a global `onRouteUpdate` hook that appended a button to every
  * `<pre>` on the page, unconditionally, on every navigation — so going back and
  * forth stacked duplicate buttons on the same block. Here the work is scoped to
- * one article, tagged with a `data-copy-ready` flag so a block is only enhanced
- * once, and the buttons are removed again on cleanup.
+ * one article, and the buttons are removed again on cleanup.
  */
 export default function useCodeCopy(containerRef, contentKey) {
   useEffect(() => {
     const container = containerRef.current;
     if (!container || typeof navigator === "undefined") return undefined;
 
-    container.querySelectorAll("pre").forEach((block) => {
-      if (block.dataset.copyReady === "true") return;
+    const buttons = [];
 
-      const code = block.querySelector("code");
-      if (!code) return;
-
-      block.dataset.copyReady = "true";
+    container.querySelectorAll(".terminal").forEach((terminal) => {
+      const bar = terminal.querySelector(".terminal__bar");
+      const code = terminal.querySelector("pre code");
+      if (!bar || !code) return;
 
       const button = document.createElement("button");
       button.type = "button";
       button.className = "code-copy";
       button.textContent = "Copy";
-      button.setAttribute("aria-label", "Copy code to clipboard");
+      // Announces "Copied" to screen readers.
+      button.setAttribute("aria-live", "polite");
 
       button.addEventListener("click", async () => {
         try {
-          await navigator.clipboard.writeText(code.innerText);
+          await navigator.clipboard.writeText(textToCopy(code));
           button.textContent = "Copied";
         } catch (error) {
-          // Clipboard access needs HTTPS and a user gesture; tell the reader
-          // what to do instead of failing silently.
+          // Clipboard access needs HTTPS and a user gesture; select the code so
+          // the reader can copy it by hand instead of failing silently.
+          window.getSelection()?.selectAllChildren(code);
           button.textContent = "Press Ctrl+C";
         }
 
@@ -43,16 +56,10 @@ export default function useCodeCopy(containerRef, contentKey) {
         }, 2000);
       });
 
-      block.appendChild(button);
+      bar.appendChild(button);
+      buttons.push(button);
     });
 
-    return () => {
-      container.querySelectorAll(".code-copy").forEach((button) => {
-        button.remove();
-      });
-      container.querySelectorAll("pre[data-copy-ready]").forEach((block) => {
-        delete block.dataset.copyReady;
-      });
-    };
+    return () => buttons.forEach((button) => button.remove());
   }, [containerRef, contentKey]);
 }

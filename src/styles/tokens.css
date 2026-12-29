@@ -76,11 +76,13 @@
     #a21caf
   );
 
-  /* The code window in the home hero. It is a dark editor in both themes, so
-     these are deliberately not overridden in the dark block. */
+  /* The code window in the home hero and the terminal windows in posts. They
+     are dark in both themes, so these are deliberately not overridden in the
+     dark block. */
   --editor-bg: #0f172a;
   --editor-bar: #1e293b;
   --editor-border: #334155;
+  --editor-text: #e2e8f0;
   --editor-line-number: #64748b;
   --editor-muted: #94a3b8;
   --editor-violet: #a78bfa;
@@ -94,6 +96,16 @@
   --art-1: #5a57c9;
   --art-2: #a9abe8;
   --art-3: #5fb3a8;
+
+  /* The layers of the tech stack on the home page, top to bottom. All are at
+     least 4.5:1 on the surface in both themes. */
+  --layer-1: #0369a1;
+  --layer-2: #6d28d9;
+  --layer-3: #a21caf;
+  --layer-4: #15803d;
+  --layer-5: #0f766e;
+  --layer-6: #b45309;
+  --layer-7: #be123c;
 
   /* Specialised surfaces */
   --code-bg: #f3f5f7;
@@ -170,6 +182,14 @@
   --art-1: #8a8ff0;
   --art-2: #4d5296;
   --art-3: #3fa596;
+
+  --layer-1: #38bdf8;
+  --layer-2: #a78bfa;
+  --layer-3: #e879f9;
+  --layer-4: #4ade80;
+  --layer-5: #2dd4bf;
+  --layer-6: #fbbf24;
+  --layer-7: #fb7185;
 
   --code-bg: #0b0f14;
   --card-hover-lift: -4px;
